@@ -30501,6 +30501,101 @@ function BeeSwarmSimulator(DATA){
     let fieldInfo={}
     let linkCollectionSoundBatch=null
     let activeTokenSpawnSound=null
+    const effectSoundContext=new (window.AudioContext||window.webkitAudioContext)()
+    const effectSoundGain=effectSoundContext.createGain()
+    effectSoundGain.gain.value=0.8
+    effectSoundGain.connect(effectSoundContext.destination)
+    const effectSoundBuffers=new Map()
+    const effectSoundLoads=new Map()
+    const effectSoundLoadFailed=new Set()
+    const effectSoundFiles={
+        token:['BabyLove','BeamStorm','Bomb','BombSync','Collect','FestiveBlessing','FestiveGift','Fetch','FlameFuel','Focus','FrogSummon','FuzzBomb','Glitch','GummyBarage','GummyBlob','Haste','Honey','Impale','Inferno','InflateBalloons','Inspire','MapCorruption','Mark','Melody','MindHack','PollenBoost','PollenHaze','Precision','Pulse','PuppyLove','Rage','RainCloud','Scratch','Snowflake','SurpriseParty','TabbyLove','TargetPractice','TokenSpawn','Triangulate'],
+        other:['Bubble','Cannon','Coconut','Ding','Dispenser','Honeystorm','MythicMeteorShower','QuestClaimed','QuestCompleted','Slingshot','Spike','Sprinkler','ViciousBeeDefeated','ViciousBeeSummoned'],
+        'other/beesmas':['Feast','GiftBox','Samovar'],
+        'other/beesmas/lights':['Lights1','Lights2','Lights3'],
+        'other/sprout':['SproutGrow1','SproutGrow2','SproutGrow3','SproutGrow4','SproutPop'],
+    }
+
+    function loadEffectSound(folder,fileName){
+
+        const key=folder+'/'+fileName
+
+        if(effectSoundBuffers.has(key))
+            return Promise.resolve(effectSoundBuffers.get(key))
+
+        if(effectSoundLoads.has(key))
+            return effectSoundLoads.get(key)
+
+        if(effectSoundLoadFailed.has(key))
+            return Promise.resolve(null)
+
+        const load=fetch('audio/effects/'+key+'.wav').then(function(response){
+
+            if(!response.ok)
+                throw new Error('HTTP '+response.status)
+
+            return response.arrayBuffer()
+
+        }).then(function(data){
+
+            return effectSoundContext.decodeAudioData(data)
+
+        }).then(function(buffer){
+
+            effectSoundBuffers.set(key,buffer)
+            effectSoundLoads.delete(key)
+
+            return buffer
+
+        }).catch(function(error){
+
+            effectSoundLoads.delete(key)
+            effectSoundLoadFailed.add(key)
+            console.warn('Unable to load effect sound '+key+':',error)
+
+            return null
+        })
+
+        effectSoundLoads.set(key,load)
+
+        return load
+    }
+
+    function preloadEffectSounds(){
+
+        for(let folder in effectSoundFiles){
+
+            for(let i in effectSoundFiles[folder])
+                loadEffectSound(folder,effectSoundFiles[folder][i])
+        }
+    }
+
+    function unlockEffectSounds(){
+
+        if(effectSoundContext.state!=='running'){
+
+            const resumePromise=effectSoundContext.resume()
+
+            if(resumePromise){
+
+                resumePromise.catch(function(error){
+
+                    console.warn('Unable to resume effect sound audio context:',error)
+                })
+            }
+        }
+    }
+
+    window.addEventListener('pointerdown',unlockEffectSounds)
+    window.addEventListener('keydown',unlockEffectSounds)
+
+    if(player.extraInfo.audioSetting!=='Off'){
+
+        if(document.readyState==='complete')
+            preloadEffectSounds()
+        else
+            window.addEventListener('load',preloadEffectSounds)
+    }
 
     function playEffectSound(fileName,pos,folder='token'){
 
@@ -30517,8 +30612,9 @@ function BeeSwarmSimulator(DATA){
                 return
         }
 
+        const soundKey=folder+'/'+fileName
+
         if(linkCollectionSoundBatch){
-            const soundKey=folder+'/'+fileName
 
             if(linkCollectionSoundBatch.has(soundKey))
                 return
@@ -30528,13 +30624,43 @@ function BeeSwarmSimulator(DATA){
 
         const isTokenSpawnSound=folder==='token'&&fileName==='TokenSpawn'
 
-        if(isTokenSpawnSound&&activeTokenSpawnSound&&!activeTokenSpawnSound.ended)
+        if(isTokenSpawnSound&&activeTokenSpawnSound)
             return
 
-        const sound=new Audio('audio/effects/'+folder+'/'+fileName+'.wav')
+        unlockEffectSounds()
+
+        const buffer=effectSoundBuffers.get(soundKey)
+
+        if(buffer){
+
+            const source=effectSoundContext.createBufferSource()
+            source.buffer=buffer
+            source.connect(effectSoundGain)
+
+            if(isTokenSpawnSound){
+
+                activeTokenSpawnSound=source
+
+                source.addEventListener('ended',function(){
+
+                    if(activeTokenSpawnSound===source)
+                        activeTokenSpawnSound=null
+                },{once:true})
+            }
+
+            source.start()
+
+            return
+        }
+
+        if(!effectSoundLoads.has(soundKey)&&!effectSoundLoadFailed.has(soundKey))
+            loadEffectSound(folder,fileName)
+
+        const sound=new Audio('audio/effects/'+soundKey+'.wav')
         sound.volume=0.8
 
         if(isTokenSpawnSound){
+
             activeTokenSpawnSound=sound
 
             const releaseTokenSpawnSound=function(){
@@ -35304,6 +35430,11 @@ function BeeSwarmSimulator(DATA){
     })
 
     function applyAudioSetting(){
+
+        if(player.extraInfo.audioSetting!=='Off'){
+
+            preloadEffectSounds()
+        }
 
         if(player.extraInfo.audioSetting==='On'){
 
