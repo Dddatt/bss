@@ -32,6 +32,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Make gear, particles, and effects on the player invisible when in first-person to avoid it being hard to see late-game.
 - [x] Make Chrome's current button styling consistent for every browser.
 - [x] Make message logs from the same source result in the same message log jumping back down as the most recent log.
+- [ ] Make bee models on top of gates, on the ticket tent, and on the red and blue HQs have collisions.
 
 ## Dialogue Revamp
 
