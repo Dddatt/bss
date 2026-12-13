@@ -35344,56 +35344,6 @@ function BeeSwarmSimulator(DATA){
 
     ctx.drawImage(gl.canvas,0,0)
 
-    // static bee models on gates, the ticket tent, the red/blue HQs, etc.
-    const STATIC_BEE_MODELS=[
-
-        -11,10.5,43,6,0.2,-0.2,-1,0.1,beeInfo.basic.u,beeInfo.basic.v,beeInfo.basic.meshPartId,
-        -58,20.5,63,6,0.1,-0.3,-1,0.1,beeInfo.brave.u,beeInfo.brave.v,beeInfo.brave.meshPartId,
-        24,20.3,63,6,-0.45,-0.1,-1,0,beeInfo.honey.u,beeInfo.honey.v,beeInfo.honey.meshPartId,
-        -31,40.8,68.25,6,-0.2,-0.2,-1,0,beeInfo.lion.u,beeInfo.lion.v,beeInfo.lion.meshPartId,
-        51.5,17,-19,6,-0.5,-0.1,0.5,0.2,beeInfo.windy.u,beeInfo.windy.v,beeInfo.windy.meshPartId,
-        -7,15,-41,3,-0.7,0,0.3,-0.1,beeInfo.gummy.u,beeInfo.gummy.v,beeInfo.gummy.meshPartId,
-        2,6.5,61,3,0,-0.2,-1,-0.2,beeInfo.vicious.u,beeInfo.vicious.v,beeInfo.vicious.meshPartId,
-        61,12,34,1.5,-1,0,0,BEE_FLY,beeInfo.digital.u,beeInfo.digital.v,beeInfo.digital.meshPartId,
-        35,8.5,22,6,-1,-0.2,-0.2,-0.08,beeInfo.riley.u,beeInfo.riley.v,beeInfo.riley.meshPartId,
-        51.75,16,22,3,-1,0,0,BEE_FLY,beeInfo.riley.u,beeInfo.riley.v+0.375,beeInfo.riley.meshPartId,
-        -61,5.5,35,6,1,-0.25,0.2,0.1,beeInfo.bucko.u,beeInfo.bucko.v,beeInfo.bucko.meshPartId,
-        -78.5,11,34,3,1,0,0,BEE_FLY,beeInfo.bucko.u,beeInfo.bucko.v+0.375,beeInfo.bucko.meshPartId,
-        53,20,91,3,-0.6,0,-1,BEE_FLY,beeInfo.honey.u,beeInfo.honey.v,beeInfo.honey.meshPartId,
-
-        28.25,3.64,-21.25,1,1,-0.1,0.2,0,beeInfo.puppy.u,beeInfo.puppy.v,beeInfo.puppy.meshPartId,
-        28.25,3.64,-23.25,1,1,0.1,-0.1,0.1,beeInfo.photon.u,beeInfo.photon.v,beeInfo.photon.meshPartId,
-        33.75,3.64,-17.25,1,-1,-0.2,-0.15,-0.1,beeInfo.cobalt.u,beeInfo.cobalt.v,beeInfo.cobalt.meshPartId,
-        33.75,3.64,-19.25,1,-1,0.2,-0.1,0.2,beeInfo.crimson.u,beeInfo.crimson.v,beeInfo.crimson.meshPartId,
-        33.75,3.64,-21.25,1,-1,-0.1,0.05,-0.1,beeInfo.festive.u,beeInfo.festive.v,beeInfo.festive.meshPartId,
-        33.75,3.64,-23.25,1,-1,0,0.1,0.2,beeInfo.tabby.u,beeInfo.tabby.v,beeInfo.tabby.meshPartId,
-
-        31,8.25,-15,4,-0.1,-0.15,0.8,0,beeInfo.photon.u,beeInfo.photon.v,beeInfo.photon.meshPartId,
-        34,7.3,-15,4,-0.1,-0.15,0.6,-0.3,beeInfo.tabby.u,beeInfo.tabby.v,beeInfo.tabby.meshPartId,
-        28,7.3,-15,4,0,-0.1,0.8,0.2,beeInfo.puppy.u,beeInfo.puppy.v,beeInfo.puppy.meshPartId,
-    ]
-
-    function addStaticBeeCollider(x,y,z,scale){
-        
-        let body=new CANNON.Body({
-            
-            shape:new CANNON.Box(new CANNON.Vec3(0.6*scale,0.5*scale,0.6*scale)),
-            mass:0,
-            position:new CANNON.Vec3(x,y,z),
-            collisionFilterGroup:STATIC_PHYSICS_GROUP,
-            collisionFilterMask:PLAYER_PHYSICS_GROUP|DYNAMIC_PHYSICS_GROUP,
-            
-        })
-        
-        body.isStaticBee=true
-        world.addBody(body)
-    }
-
-    for(let i=0;i<STATIC_BEE_MODELS.length;i+=11)
-        addStaticBeeCollider(STATIC_BEE_MODELS[i],STATIC_BEE_MODELS[i+1],STATIC_BEE_MODELS[i+2],STATIC_BEE_MODELS[i+3])
-
-    if(isBeesmas)
-        addStaticBeeCollider(-13,3,5,1.5)
 
     function loop(now){
 
@@ -35907,7 +35857,33 @@ function BeeSwarmSimulator(DATA){
         gl.vertexAttribDivisor(glCache.bee_instanceRotation,0)
         gl.vertexAttribDivisor(glCache.bee_instanceUV,0)
 
-        meshes.bees.instanceData=STATIC_BEE_MODELS.slice()
+        meshes.bees.instanceData=[
+
+            -11,10.5,43,6,0.2,-0.2,-1,0.1,beeInfo.basic.u,beeInfo.basic.v,beeInfo.basic.meshPartId,
+            -58,20.5,63,6,0.1,-0.3,-1,0.1,beeInfo.brave.u,beeInfo.brave.v,beeInfo.brave.meshPartId,
+            24,20.3,63,6,-0.45,-0.1,-1,0,beeInfo.honey.u,beeInfo.honey.v,beeInfo.honey.meshPartId,
+            -31,40.8,68.25,6,-0.2,-0.2,-1,0,beeInfo.lion.u,beeInfo.lion.v,beeInfo.lion.meshPartId,
+            51.5,17,-19,6,-0.5,-0.1,0.5,0.2,beeInfo.windy.u,beeInfo.windy.v,beeInfo.windy.meshPartId,
+            -7,15,-41,3,-0.7,0,0.3,-0.1,beeInfo.gummy.u,beeInfo.gummy.v,beeInfo.gummy.meshPartId,
+            2,6.5,61,3,0,-0.2,-1,-0.2,beeInfo.vicious.u,beeInfo.vicious.v,beeInfo.vicious.meshPartId,
+            61,12,34,1.5,-1,0,0,BEE_FLY,beeInfo.digital.u,beeInfo.digital.v,beeInfo.digital.meshPartId,
+            35,8.5,22,6,-1,-0.2,-0.2,-0.08,beeInfo.riley.u,beeInfo.riley.v,beeInfo.riley.meshPartId,
+            51.75,16,22,3,-1,0,0,BEE_FLY,beeInfo.riley.u,beeInfo.riley.v+0.375,beeInfo.riley.meshPartId,
+            -61,5.5,35,6,1,-0.25,0.2,0.1,beeInfo.bucko.u,beeInfo.bucko.v,beeInfo.bucko.meshPartId,
+            -78.5,11,34,3,1,0,0,BEE_FLY,beeInfo.bucko.u,beeInfo.bucko.v+0.375,beeInfo.bucko.meshPartId,
+            53,20,91,3,-0.6,0,-1,BEE_FLY,beeInfo.honey.u,beeInfo.honey.v,beeInfo.honey.meshPartId,
+
+            28.25,3.64,-21.25,1,1,-0.1,0.2,0,beeInfo.puppy.u,beeInfo.puppy.v,beeInfo.puppy.meshPartId,
+            28.25,3.64,-23.25,1,1,0.1,-0.1,0.1,beeInfo.photon.u,beeInfo.photon.v,beeInfo.photon.meshPartId,
+            33.75,3.64,-17.25,1,-1,-0.2,-0.15,-0.1,beeInfo.cobalt.u,beeInfo.cobalt.v,beeInfo.cobalt.meshPartId,
+            33.75,3.64,-19.25,1,-1,0.2,-0.1,0.2,beeInfo.crimson.u,beeInfo.crimson.v,beeInfo.crimson.meshPartId,
+            33.75,3.64,-21.25,1,-1,-0.1,0.05,-0.1,beeInfo.festive.u,beeInfo.festive.v,beeInfo.festive.meshPartId,
+            33.75,3.64,-23.25,1,-1,0,0.1,0.2,beeInfo.tabby.u,beeInfo.tabby.v,beeInfo.tabby.meshPartId,
+
+            31,8.25,-15,4,-0.1,-0.15,0.8,0,beeInfo.photon.u,beeInfo.photon.v,beeInfo.photon.meshPartId,
+            34,7.3,-15,4,-0.1,-0.15,0.6,-0.3,beeInfo.tabby.u,beeInfo.tabby.v,beeInfo.tabby.meshPartId,
+            28,7.3,-15,4,0,-0.1,0.8,0.2,beeInfo.puppy.u,beeInfo.puppy.v,beeInfo.puppy.meshPartId,
+        ]
 
         if(isBeesmas)
             meshes.bees.instanceData.push(-13,3,5,1.5,0.4,-0.1,-1,BEE_FLY,beeInfo.festive.u,beeInfo.festive.v,beeInfo.festive.meshPartId)
