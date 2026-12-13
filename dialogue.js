@@ -384,23 +384,22 @@ window.dialogue_blackBear_beesmas=function(player,items){
     }
 
     return [
-        'Hey there!',
-        "It\'s that wonderful time of the year again! The joy of Beesmas has struck down on this mountain!",
-        "Take a look at my wonderful Beesmas masterpiece!FOCUSON[31,6,-3.5,1.2,-0.25]",
-        "It's lacking quite a few beautifully sweet honey droplets.",
-        "Help me collect ingredients to finish my Honey Wreath, and I'll be sure to give you festive Beesmas rewards!FOCUSON",
-        'While you help me finish the Honey Wreath, be sure to also be working on my main questline!',
-        "If you don't already have one of my quests, you can claim it after I give you my Beesmas quest.",
-        "During the Beesmas season, you'll find some snowflakes falling through the air. Find a big chunky one which will drop a snowflake token when it lands. Collect it!",
+        "There's no better time than winter on the mountain! All season long, we celebrate <b>Beesmas</b>: A festival of bees and joy.",
+        "And we do that by putting up decorations that help you make honey faster!",
+        "For example, I just put up a Wreath to try to motivate everyone. But as you can see, it's pretty bland...FOCUSON[31,6,-3.5,1.2,-0.25]",
+        "But I think we can salvage it. If you're willing to collect some stuff!FOCUSON",
+        "Once it's done, we'll all be feeling really motivated I bet.",
+        "Here's what I'll need...",
         function(){player.addQuest("Black Bear's Honey Wreath",[['pollenFromMushroomField',250],['pollenFromBlueFlowerField',250],['snowflakeTokens',1]],'blackBear*');},
-        "Great work out there!",
-        "Now I can finally complete my Honey Wreath!FOCUSON[31,6,-3.5,1.2,-0.25]",
-        "*magical whooshing*COMPLETEMACHINE",
-        "WONDERFUL!! You can use the Honey Wreath once every 15 minutes to convert all the pollen inside your bag into much more valueable Honey Tokens!",
-        "Here are your rewards!FOCUSON",
-        function(){addReward([['honey',1000],['snowflake',5],['microConverter',1]])},
-
-        "Thanks for all your help with my Honey Wreath! Be sure to help the other bears on this mountain with their Beesmas adventures!"
+        "You gathered the supplies, now I'll do the hard work.",
+        "<em>*cut* *cut* *snip* *snip*</em>FOCUSON[31,6,-3.5,1.2,-0.25]",
+        "Ta-dah!COMPLETEMACHINE",
+        "It's the Honey Wreath! It's even more motivating than I imagined.",
+        "Now that it's done, you may admire it once every 30 minutes.FOCUSON",
+        "When you do, its splendor will instantly convert all pollen in your bag into Honey Tokens! That'll certainly speed up your honeymaking.",
+        "Things are starting to look festive around here! If you talk to the other bears, I'm sure they'll have other Beesmas decorations to work on. Merry Beesmas!",
+        "Here are some rewards for your hard work!",
+        function(){addReward([['honey',1000],['snowflake',5],['microConverter',1]])}
     ]
 }
 
