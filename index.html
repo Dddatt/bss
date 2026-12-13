@@ -13,6 +13,15 @@
 <canvas id='tex-canvas' width='2048' height='2048'></canvas>
 <style>
     
+    /* Chrome draws the default "outset ButtonBorder" control border with a
+       light top-left edge and a dark bottom-right edge. Other browsers resolve
+       ButtonBorder differently (Safari paints it almost white), so the colors
+       are written out explicitly to keep the bevel identical everywhere. */
+    :root {
+        --ui-bevel-light:rgb(168,168,168);
+        --ui-bevel-dark:rgb(84,84,84);
+    }
+
     body{
         
         overflow:hidden;
@@ -29,6 +38,8 @@
         border:none;
         transition-duration:0.4s;
         border-radius:5px;
+        appearance:none;
+        -webkit-appearance:none;
     }
     
     button {
@@ -40,6 +51,12 @@
         font-size:16px;
         background-color:rgb(255,255,255);
         transition: filter 0.2s ease;
+        appearance:none;
+        -webkit-appearance:none;
+        box-sizing:border-box;
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
     }
     
     button:hover {
@@ -50,7 +67,9 @@
     }
 
     .mainMenuWiki {
-        border:2px outset ButtonBorder;
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
         border-radius:8px;
         transition:filter 0.2s ease;
     }
@@ -64,7 +83,9 @@
     .settingsButton {
         cursor:pointer;
         background-color:rgb(170,170,170);
-        border:2px outset ButtonBorder;
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
         border-radius:8px;
         color:rgb(0,0,0);
         font-family:'Comic Sans MS', Comic Sans, trebuchet ms;
@@ -79,14 +100,17 @@
 
     .settingsField {
         background-color:rgb(170,170,170);
-        border:2px outset ButtonBorder;
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
         border-radius:8px;
         color:rgb(0,0,0);
         font-family:'Comic Sans MS', Comic Sans, trebuchet ms;
         text-align:center;
     }
 
-    /* Inset card border so item/entry containers keep their existing sizes. */
+    /* Inset card border so item/entry containers keep their existing sizes.
+       An explicit outline color keeps the bevel the same in every browser. */
     .uiCard,
     .inventoryPage > svg,
     .beequipPage > svg,
@@ -96,7 +120,7 @@
     .beequipDetailHeader,
     .beequipDetailText,
     .beequipWaxSlot {
-        outline:2px outset ButtonBorder;
+        outline:2px outset rgb(118,118,118);
         outline-offset:-2px;
         border-radius:8px !important;
     }
