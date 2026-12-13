@@ -31,7 +31,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Remove the introductory messages except for the initial "Welcome to Bee Swarm Simulator!" message.
 - [ ] Fix small stutter when opening a save.
 - [ ] Multiple "Inspire" effects not scaling?
-- [ ] Make gear, particles, effects on the player invisible when in first-person to avoid it being hard to see late-game.
+- [ ] Make gear, particles, and effects on the player invisible when in first-person to avoid it being hard to see late-game.
+- [ ] Make message logs from the same source result in the same message log jumping back down as the most recent log.
 
 ## Dialogue Revamp
 
