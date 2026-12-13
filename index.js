@@ -27237,7 +27237,7 @@ function BeeSwarmSimulator(DATA){
             
             out.toolCooldown-=dt
             
-            if(gear.tool[out.currentGear.tool].particles) gear.tool[out.currentGear.tool].particles()
+            if(out.zoom>1&&gear.tool[out.currentGear.tool].particles) gear.tool[out.currentGear.tool].particles()
             
             if((user.keys.j||user.mousePressed||touchPress)&&out.toolCooldown<=0){
 
@@ -35567,8 +35567,11 @@ function BeeSwarmSimulator(DATA){
                 gl.uniformMatrix4fv(glCache.dynamic_viewMatrix,gl.FALSE,shaMat)
                 gl.uniformMatrix4fv(glCache.dynamic_modelMatrix,gl.FALSE,player.modelMatrix)
                 playerMesh.render()
-                gl.uniformMatrix4fv(glCache.dynamic_modelMatrix,gl.FALSE,player.toolMatrix)
-                player.toolMesh.render()
+                if(player.zoom>1){
+
+                    gl.uniformMatrix4fv(glCache.dynamic_modelMatrix,gl.FALSE,player.toolMatrix)
+                    player.toolMesh.render()
+                }
                 player.computeFinalShadowMapBeforeEnteringField=0
             }
 
@@ -35595,10 +35598,9 @@ function BeeSwarmSimulator(DATA){
 
             gl.uniformMatrix4fv(glCache.dynamic_modelMatrix,gl.FALSE,player.modelMatrix)
             playerMesh.render()
+            gl.uniformMatrix4fv(glCache.dynamic_modelMatrix,gl.FALSE,player.toolMatrix)
+            player.toolMesh.render()
         }
-        
-        gl.uniformMatrix4fv(glCache.dynamic_modelMatrix,gl.FALSE,player.toolMatrix)
-        player.toolMesh.render()
 
         if(player.activeStickbug)
             player.activeStickbug.update()
@@ -36037,7 +36039,7 @@ function BeeSwarmSimulator(DATA){
         window.cancelAnimationFrame(window.parent.raf)
     }
 
-    loop(0)
+    loop(performance.now())
 
     window.exposeCheats=()=>{
         window.player=player

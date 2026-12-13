@@ -29,9 +29,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Fix descriptions of items/beequips/bees due to new borders and corner rounding.
 - [x] Very first quest in lists is partially overflowing out of the menu.
 - [x] Remove the introductory messages except for the initial "Welcome to Bee Swarm Simulator!" message.
-- [ ] Fix small stutter when opening a save.
-- [ ] Multiple "Inspire" effects not scaling?
-- [ ] Make gear, particles, and effects on the player invisible when in first-person to avoid it being hard to see late-game.
+- [x] Fix small stutter when opening a save.
+- [x] Make gear, particles, and effects on the player invisible when in first-person to avoid it being hard to see late-game.
 - [ ] Make message logs from the same source result in the same message log jumping back down as the most recent log.
 - [x] Make Chrome's current button styling consistent for every browser.
 
