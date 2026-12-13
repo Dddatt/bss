@@ -13208,13 +13208,13 @@ function BeeSwarmSimulator(DATA){
                             break
                         }
                         
-                        let radius=amountOfTokens*0.2+1.5,line=-amountOfTokens*2
+                        let radius=amountOfTokens*0.2+1.5,line=-amountOfTokens*2,DIS=this
                         let dropSource=MATH.doGrammar(this.type)
                         let spawnHoneyOrSnowflake=function(pos,honeyAmount){
 
                             let isSnowflake=isBeesmas&&Math.random()<0.5
 
-                            objects.tokens.push(new LootToken(45,pos,isSnowflake?'snowflake':'honey',isSnowflake?1:honeyAmount,true,dropSource))
+                            objects.tokens.push(new LootToken(45,pos,isSnowflake?'snowflake':'honey',isSnowflake?1:honeyAmount,true,dropSource,undefined,DIS))
                         }
 
                         for(let i=0,inc=MATH.TWO_PI/amountOfTokens;i<MATH.TWO_PI;i+=inc){
@@ -13229,7 +13229,7 @@ function BeeSwarmSimulator(DATA){
                                     
                                     let ty=dropTable[(Math.random()*dropTable.length)|0],am=dropAmountTable[ty][(Math.random()*dropAmountTable[ty].length)|0]
                                     
-                                    objects.tokens.push(new LootToken(45,[this.pos[0]+line,this.pos[1]-1,this.pos[2]],ty,am,true,MATH.doGrammar(this.type)))
+                                    objects.tokens.push(new LootToken(45,[this.pos[0]+line,this.pos[1]-1,this.pos[2]],ty,am,true,MATH.doGrammar(this.type),undefined,this))
                                     
                                 } else {
                                     
@@ -13243,7 +13243,7 @@ function BeeSwarmSimulator(DATA){
                                     
                                     let ty=dropTable[(Math.random()*dropTable.length)|0],am=dropAmountTable[ty][(Math.random()*dropAmountTable[ty].length)|0]
                                     
-                                    objects.tokens.push(new LootToken(45,[this.pos[0]+Math.cos(i)*radius,this.pos[1],this.pos[2]+Math.sin(i)*radius],ty,am,true,MATH.doGrammar(this.type)))
+                                    objects.tokens.push(new LootToken(45,[this.pos[0]+Math.cos(i)*radius,this.pos[1],this.pos[2]+Math.sin(i)*radius],ty,am,true,MATH.doGrammar(this.type),undefined,this))
                                     
                                 } else {
                                     
@@ -13550,7 +13550,7 @@ function BeeSwarmSimulator(DATA){
 
                                 let it=(Math.random()*loots.length)|0
 
-                                objects.tokens.push(new LootToken(15,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],loots[it],loots[it]==='honey'?(MATH.random(10000,50000)*decay)|0:MATH.random(1,4)|0,true,'Mondo Chick'))
+                                objects.tokens.push(new LootToken(15,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],loots[it],loots[it]==='honey'?(MATH.random(10000,50000)*decay)|0:MATH.random(1,4)|0,true,'Mondo Chick',undefined,DIS))
 
                                 loots.splice(it,1)
 
@@ -13759,7 +13759,7 @@ function BeeSwarmSimulator(DATA){
 
                                 let it=(Math.random()*loots.length)|0
 
-                                objects.tokens.push(new LootToken(30,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0)],loots[it],1,true,'Snow Bear'))
+                                objects.tokens.push(new LootToken(30,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0)],loots[it],1,true,'Snow Bear',undefined,DIS))
 
                                 loots.splice(it,1)
                             },i*50)
@@ -13770,7 +13770,7 @@ function BeeSwarmSimulator(DATA){
                     if(this.health/this.maxHealth<=this.quarterDrop){
                         this.quarterDrop-=0.25
                         for(let i=0;i<MATH.TWO_PI;i+=MATH.TWO_PI/7)
-                            objects.tokens.push(new LootToken(30,[this.pos[0]+Math.cos(i)*4,fieldInfo[this.field].y+1,this.pos[2]+Math.sin(i)*4],'snowflake',(this.level*this.level*0.07+1)|0,true,'Snow Bear'))
+                            objects.tokens.push(new LootToken(30,[this.pos[0]+Math.cos(i)*4,fieldInfo[this.field].y+1,this.pos[2]+Math.sin(i)*4],'snowflake',(this.level*this.level*0.07+1)|0,true,'Snow Bear',undefined,this))
                     }
                     
                     this.mindHacked-=dt
@@ -13984,8 +13984,8 @@ function BeeSwarmSimulator(DATA){
                         items.stinger.amount+=sm
 
                         textRenderer.add(am+'',[player.body.position.x,player.body.position.y+2,player.body.position.z],COLORS.honey,0,'+')
-                        player.addMessage('+'+MATH.addCommas(am+'')+' Honey (from Rogue Vicious Bee)')
-                        player.addMessage('+'+MATH.addCommas(sm+'')+' Stingers (from Rogue Vicious Bee)')
+                        player.addMessage('+'+MATH.addCommas(am+'')+' Honey (from Rogue Vicious Bee)',[30,70,255],this)
+                        player.addMessage('+'+MATH.addCommas(sm+'')+' Stingers (from Rogue Vicious Bee)',[30,70,255],this)
                         
                         player.updateInventory()
                         
@@ -14287,11 +14287,11 @@ function BeeSwarmSimulator(DATA){
                                 
                                 let ty=dropTable[(Math.random()*dropTable.length)|0]
                                 
-                                objects.tokens.push(new LootToken(45,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],ty,1,true,'Wild Windy Bee',['tokensFromWildWindyBee']))
+                                objects.tokens.push(new LootToken(45,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],ty,1,true,'Wild Windy Bee',['tokensFromWildWindyBee'],this))
                                 
                             } else {
                                 
-                                objects.tokens.push(new LootToken(45,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],'honey',(this.level-2)*10000+1000,true,'Wild Windy Bee',['tokensFromWildWindyBee']))
+                                objects.tokens.push(new LootToken(45,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],'honey',(this.level-2)*10000+1000,true,'Wild Windy Bee',['tokensFromWildWindyBee'],this))
                             }
                         }
 
@@ -14938,11 +14938,11 @@ function BeeSwarmSimulator(DATA){
                         
                         let ty=dropTable[(Math.pow(Math.random(),loot)*dropTable.length)|0]
                         
-                        objects.tokens.push(new LootToken(30,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],ty,1,true,'Stickbug',['tokensFromStickbug']))
+                        objects.tokens.push(new LootToken(30,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],ty,1,true,'Stickbug',['tokensFromStickbug'],this))
                         
                     } else {
                         
-                        objects.tokens.push(new LootToken(30,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],'honey',(this.level-2)*10000+1000,true,'Stickbug',['tokensFromStickbug']))
+                        objects.tokens.push(new LootToken(30,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],'honey',(this.level-2)*10000+1000,true,'Stickbug',['tokensFromStickbug'],this))
                     }
                 }
 
@@ -15028,11 +15028,11 @@ function BeeSwarmSimulator(DATA){
                         
                         let ty=dropTable[(Math.random()*dropTable.length)|0]
                         
-                        objects.tokens.push(new LootToken(30,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],ty,1,true,'Defense Totem'))
+                        objects.tokens.push(new LootToken(30,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],ty,1,true,'Defense Totem',undefined,this))
                         
                     } else {
                         
-                        objects.tokens.push(new LootToken(30,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],'honey',Math.ceil(this.amount*MATH.random(0.1,0.5)),true,'Defense Totem'))
+                        objects.tokens.push(new LootToken(30,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],'honey',Math.ceil(this.amount*MATH.random(0.1,0.5)),true,'Defense Totem',undefined,this))
                     }
                 }
             }
@@ -15210,11 +15210,11 @@ function BeeSwarmSimulator(DATA){
                         
                         let ty=dropTable[(Math.pow(Math.random(),loot)*dropTable.length)|0]
                         
-                        objects.tokens.push(new LootToken(10,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],ty,1,true,this.formalName,this.statsToAddToken))
+                        objects.tokens.push(new LootToken(10,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],ty,1,true,this.formalName,this.statsToAddToken,this))
                         
                     } else {
                         
-                        objects.tokens.push(new LootToken(10,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],'honey',200*this.level*this.level,true,this.formalName,this.statsToAddToken))
+                        objects.tokens.push(new LootToken(10,[center[0]+Math.cos(i)*radius,center[1],center[2]+Math.sin(i)*radius],'honey',200*this.level*this.level,true,this.formalName,this.statsToAddToken,this))
                     }
                 }
             }
@@ -15384,7 +15384,7 @@ function BeeSwarmSimulator(DATA){
 
                         let it=(Math.random()*loots.length)|0
 
-                        objects.tokens.push(new LootToken(30,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],loots[it],loots[it]==='coconut'?MATH.random(1,4)|0:1,true,'Coconut Crab'))
+                        objects.tokens.push(new LootToken(30,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],loots[it],loots[it]==='coconut'?MATH.random(1,4)|0:1,true,'Coconut Crab',undefined,DIS))
                         loots.splice(it,1)
 
                     },i*300)
@@ -15714,7 +15714,7 @@ function BeeSwarmSimulator(DATA){
 
                         let it=(Math.random()*loots.length)|0
 
-                        objects.tokens.push(new LootToken(30,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],loots[it],1,true,'Stump Snail'))
+                        objects.tokens.push(new LootToken(30,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],loots[it],1,true,'Stump Snail',undefined,DIS))
                         loots.splice(it,1)
 
                         loots.splice(it,0)
@@ -17117,7 +17117,7 @@ function BeeSwarmSimulator(DATA){
                 
                 for(let i=0,l=20+(this.value.toString().length);i<l;i++){
                     
-                    objects.tokens.push(new LootToken(30,[fieldInfo[player.fieldIn].x+((Math.random()*fieldInfo[player.fieldIn].width)|0),fieldInfo[player.fieldIn].y+1,fieldInfo[player.fieldIn].z+((Math.random()*fieldInfo[player.fieldIn].length)|0)],'honey',amountPerToken,false,'Gummy Star'))
+                    objects.tokens.push(new LootToken(30,[fieldInfo[player.fieldIn].x+((Math.random()*fieldInfo[player.fieldIn].width)|0),fieldInfo[player.fieldIn].y+1,fieldInfo[player.fieldIn].z+((Math.random()*fieldInfo[player.fieldIn].length)|0)],'honey',amountPerToken,false,'Gummy Star',undefined,this))
                     
                 }
             }
@@ -17581,7 +17581,7 @@ function BeeSwarmSimulator(DATA){
                             break
                         }
 
-                        objects.tokens.push(new LootToken(7,[dx*i*1.3+this.land[0],this.land[1]+0.5,dz*i*1.3+this.land[2]],it,am,false,'Mythic Meteor'))
+                        objects.tokens.push(new LootToken(7,[dx*i*1.3+this.land[0],this.land[1]+0.5,dz*i*1.3+this.land[2]],it,am,false,'Mythic Meteor',undefined,this))
 
                     },150*i)
                 }
@@ -17709,7 +17709,7 @@ function BeeSwarmSimulator(DATA){
                         if(hpt){
                             
                             for(let i=off;i<MATH.TWO_PI+off;i+=MATH.TWO_PI/3){
-                                objects.tokens.push(new LootToken(30,[this.pos[0]+Math.cos(i)*1.5,fieldInfo[b.field].y+1,this.pos[2]+Math.sin(i)*1.5],'honey',hpt,true,'Balloon'))
+                                objects.tokens.push(new LootToken(30,[this.pos[0]+Math.cos(i)*1.5,fieldInfo[b.field].y+1,this.pos[2]+Math.sin(i)*1.5],'honey',hpt,true,'Balloon',undefined,this))
                             }
                         }
                         
@@ -18052,7 +18052,7 @@ function BeeSwarmSimulator(DATA){
                     
                     for(let i=0;i<MATH.TWO_PI;i+=MATH.TWO_PI/5){
                         
-                        objects.tokens.push(new LootToken(30,[this.pos[0]+Math.cos(i)*this.displaySize*0.6,fieldInfo[this.field].y+1,this.pos[2]+Math.sin(i)*this.displaySize*0.6],'honey',Math.ceil(hpt),true,'Coconut'))
+                        objects.tokens.push(new LootToken(30,[this.pos[0]+Math.cos(i)*this.displaySize*0.6,fieldInfo[this.field].y+1,this.pos[2]+Math.sin(i)*this.displaySize*0.6],'honey',Math.ceil(hpt),true,'Coconut',undefined,this))
                     }
                 }
 
@@ -18928,7 +18928,7 @@ function BeeSwarmSimulator(DATA){
 
                 window.setTimeout(function(){
 
-                    objects.tokens.push(new LootToken(45,[DIS.pos[0]+f[0],DIS.pos[1]+0.5,DIS.pos[2]+f[1]],it,MATH.random(1,(({paper:5,plastic:6,candy:7,redClay:8,blueClay:8,tacky:9,pesticide:9.5,petal:13,plenty:15}[DIS.type]*(perc*0.5+0.5))/items[it].value)+1)|0,true,'Planter',['tokensFromPlanters']))
+                    objects.tokens.push(new LootToken(45,[DIS.pos[0]+f[0],DIS.pos[1]+0.5,DIS.pos[2]+f[1]],it,MATH.random(1,(({paper:5,plastic:6,candy:7,redClay:8,blueClay:8,tacky:9,pesticide:9.5,petal:13,plenty:15}[DIS.type]*(perc*0.5+0.5))/items[it].value)+1)|0,true,'Planter',['tokensFromPlanters'],DIS))
 
                 },225*i)
                 
@@ -19526,7 +19526,7 @@ function BeeSwarmSimulator(DATA){
                         
                         objects.tokens.push(new Token(15,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],'festiveBlessing',undefined,false,1,'Sprout'))
                     else
-                        objects.tokens.push(new LootToken(10,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],it,1,false,DIS.type==='moon'?'Moon Sprout':'Sprout',['tokensFromSprouts']))
+                        objects.tokens.push(new LootToken(10,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],it,1,false,DIS.type==='moon'?'Moon Sprout':'Sprout',['tokensFromSprouts'],DIS))
 
                 },200*i)
             }
@@ -19678,7 +19678,7 @@ function BeeSwarmSimulator(DATA){
             }
 
             if(this.type==='mythicPuffshroom'&&Math.random()<this.level/30)
-                objects.tokens.push(new LootToken(30,[DIS.pos[0],DIS.pos[1]+1,DIS.pos[2]],'turpentine',1,true,'Puffshroom'))
+                objects.tokens.push(new LootToken(30,[DIS.pos[0],DIS.pos[1]+1,DIS.pos[2]],'turpentine',1,true,'Puffshroom',undefined,DIS))
 
             let totalChance=0
 
@@ -19721,7 +19721,7 @@ function BeeSwarmSimulator(DATA){
                         break
                     }
 
-                    objects.tokens.push(new LootToken(30,[DIS.pos[0]+Math.cos(the)*rad,DIS.pos[1]+1,DIS.pos[2]+Math.sin(the)*rad],it,am,true,'Puffshroom'))
+                    objects.tokens.push(new LootToken(30,[DIS.pos[0]+Math.cos(the)*rad,DIS.pos[1]+1,DIS.pos[2]+Math.sin(the)*rad],it,am,true,'Puffshroom',undefined,DIS))
 
                 },150*i)
             }
@@ -26759,52 +26759,47 @@ function BeeSwarmSimulator(DATA){
 
         }
         
-        out.addMessage=function(m,color=[30,70,255]){
+        out.addMessage=function(m,color=[30,70,255],sourceKey){
             
             ctx.textAlign='center'
             ctx.textBaseline='middle'
             ctx.font='16px Arial'
-            let met=ctx.measureText(m)
             
-            met=Math.abs(met.actualBoundingBoxLeft)+Math.abs(met.actualBoundingBoxRight)
-            
-            let s=1
-            
-            if(met>232){
-                
-                s=232/met
-            }
-            
-            if(   false&&    m.indexOf('(from')>-1){
-                
-                let i=m.indexOf('(from')+6,f=m.substr(i,m.length).replace(')',''),v=m.indexOf('+')+1,vx=m.indexOf(' '),dis=m.substr(v,vx).replaceAll(',','')-1,found=false
-                
-                for(let i in out.messages){
-                    
-                    let t=out.messages[i]
-                    
-                    if(t.message.indexOf(f)>-1){
-                        
-                        found=true
-                        
-                        let _v=t.message.indexOf('+')+1,_vx=t.message.indexOf(' '),dat=t.message.substr(_v,_vx).replaceAll(',','')-1
-                        t.message=t.message.substr(0,_v)+MATH.addCommas((dis+dat)+'')+' (from '+f+')'
-                        t.life=5
-                        
+            let parsed=m.match(/^([+-]?[\d,.]+)\s+(.+?)\s+\(from (.+)\)$/),
+                messageSource=parsed&&parsed[3],
+                messageKey=parsed&&parsed[2],
+                messageSourceKey=sourceKey||messageSource
+
+            if(parsed&&messageSourceKey!==undefined){
+
+                for(let i=out.messages.length;i--;){
+
+                    let old=out.messages[i],
+                        oldParsed=old.message.match(/^([+-]?[\d,.]+)\s+(.+?)\s+\(from (.+)\)$/)
+
+                    if(oldParsed&&old.sourceKey===messageSourceKey&&oldParsed[2]===messageKey){
+
+                        let amount=Number(oldParsed[1].replaceAll(',',''))+Number(parsed[1].replaceAll(',',''))
+
+                        m=(amount<0?'':'+')+MATH.addCommas(amount+'')+' '+messageKey+' (from '+messageSource+')'
+                        out.messages.splice(i,1)
                         break
                     }
                 }
-                
-                if(!found){
-                    
-                    out.messages=[{message:m,color:'rgb('+color[0]+','+color[1]+','+color[2]+',',size:s*16,life:5},...out.messages]
-                }
-                
-            } else {
-                
-                out.messages=[{message:m,color:'rgb('+color[0]+','+color[1]+','+color[2]+',',size:s*16,life:5},...out.messages]
-                
             }
+
+            let met=ctx.measureText(m)
+
+            met=Math.abs(met.actualBoundingBoxLeft)+Math.abs(met.actualBoundingBoxRight)
+
+            let s=1
+
+            if(met>232){
+
+                s=232/met
+            }
+
+            out.messages=[{message:m,color:'rgb('+color[0]+','+color[1]+','+color[2]+',',size:s*16,life:5,sourceKey:messageSourceKey},...out.messages]
         }
         
         out.bodyDir=[]
@@ -30896,7 +30891,7 @@ function BeeSwarmSimulator(DATA){
 
     class LootToken {
         
-        constructor(life,pos,type,amount,canBeLinked=false,source,statsToAdd){
+        constructor(life,pos,type,amount,canBeLinked=false,source,statsToAdd,sourceKey){
             
             this.statsToAdd=statsToAdd||[]
             this.life=life
@@ -30906,6 +30901,7 @@ function BeeSwarmSimulator(DATA){
             this.rotation=Math.random()*MATH.TWO_PI
             this.canBeLinked=canBeLinked
             this.from=source
+            this.sourceKey=sourceKey
             this.glowColor=getTokenGlowColor(type,source)
             
             if(this.type==='honey'){
@@ -30959,13 +30955,13 @@ function BeeSwarmSimulator(DATA){
                     player.honey+=this.amount
                     if(player.extraInfo.enablePollenText)
                         textRenderer.add(this.amount+'',[player.body.position.x,player.body.position.y+2,player.body.position.z],COLORS.honey,0,'+')
-                    player.addMessage('+'+MATH.addCommas(this.amount+'')+' Honey'+(this.from?' (from '+this.from+')':''))
+                    player.addMessage('+'+MATH.addCommas(this.amount+'')+' Honey'+(this.from?' (from '+this.from+')':''),[30,70,255],this.sourceKey)
                     player.stats.honeyTokens++
                     
                 }else{
                     
                     player.addItem(this.type,this.amount)
-                    player.addMessage('+'+MATH.addCommas(this.amount+'')+' '+(this.amount>1?MATH.doPlural(MATH.doGrammar(this.type)):MATH.doGrammar(this.type))+(this.from?' (from '+this.from+')':''))
+                    player.addMessage('+'+MATH.addCommas(this.amount+'')+' '+(this.amount>1?MATH.doPlural(MATH.doGrammar(this.type)):MATH.doGrammar(this.type))+(this.from?' (from '+this.from+')':''),[30,70,255],this.sourceKey)
                 }
             }
         }
