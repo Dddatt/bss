@@ -2163,7 +2163,7 @@ function BeeSwarmSimulator(DATA){
                     for(let i=0;i<g.stuff.length;i++){
 
                         let a=rot+i*25*MATH.TO_RAD
-                        objects.tokens.push(new LootToken(99999,[g.pos[0]+Math.sin(a)*3,g.pos[1]-0.25,g.pos[2]+Math.cos(a)*3],g.stuff[i][0],g.stuff[i][1],false,g.name+' Gift Box'))
+                        objects.tokens.push(new LootToken(99999,[g.pos[0]+Math.sin(a)*3,g.pos[1]-0.25,g.pos[2]+Math.cos(a)*3],g.stuff[i][0],g.stuff[i][1],false,g.name+' Gift Box',undefined,g.name+' Gift Box'))
                     }
 
                     player.extraInfo.openedGifts[i]=1
@@ -2183,7 +2183,7 @@ function BeeSwarmSimulator(DATA){
 
                 for(let i=0;i<MATH.TWO_PI;i+=MATH.TWO_PI/8){
                     
-                    objects.tokens.push(new LootToken(30,[p[0]+Math.cos(i)*1.5,p[1],p[2]+Math.sin(i)*1.5],'honey',each,true,'Honey Wreath'))
+                    objects.tokens.push(new LootToken(30,[p[0]+Math.cos(i)*1.5,p[1],p[2]+Math.sin(i)*1.5],'honey',each,true,'Honey Wreath',undefined,'Honey Wreath'))
                 }
 
                 if(player.extraInfo.beesmasMachines.honeyBee){
@@ -2195,7 +2195,7 @@ function BeeSwarmSimulator(DATA){
             {name:'gingerbreadHouse',npc:'motherBear',cooldown:60*60,bounds:{minX:12.25,maxX:15.25,minY:-3,maxY:2,minZ:28.5,maxZ:33.5},func:function(){
                 
                 let am=MATH.random(1+objects.bees.length*0.05,4+objects.bees.length*0.1)|0
-                player.addMessage('+'+am+' Gingerbread Bear'+(am>1?'s':'')+' (from Gingerbread House)')
+                player.addMessage('+'+am+' Gingerbread Bear'+(am>1?'s':'')+' (from Gingerbread House)',[30,70,255],'Gingerbread House')
                 items.gingerbreadBear.amount+=am
                 player.updateInventory()
 
@@ -2254,12 +2254,12 @@ function BeeSwarmSimulator(DATA){
                                 }
                             }
 
-                            objects.tokens.push(new BeequipLootToken(30,p,beequipType))
+                            objects.tokens.push(new BeequipLootToken(30,p,beequipType,'Stockings'))
 
                         }else{
 
                             let it=(Math.random()*loots.length)|0
-                            objects.tokens.push(new LootToken(30,p,loots[it],1,false,'Stockings'))
+                            objects.tokens.push(new LootToken(30,p,loots[it],1,false,'Stockings',undefined,'Stockings'))
                         }
 
                         objects.explosions.push(new Explosion({col:[1,1,0],pos:p,life:0.3,size:4,speed:0.35,aftershock:0.05}))
@@ -2283,7 +2283,7 @@ function BeeSwarmSimulator(DATA){
                 }
                 
                 let p=[player.body.position.x-2.5,8.5,9]
-                objects.tokens.push(new LootToken(30,p,Math.random()<0.81?'softWax':Math.random()<16.3/18.7?'hardWax':Math.random()<0.67?'swirledWax':'causticWax',3,false,'Honeyday Candles'))
+                objects.tokens.push(new LootToken(30,p,Math.random()<0.81?'softWax':Math.random()<16.3/18.7?'hardWax':Math.random()<0.67?'swirledWax':'causticWax',3,false,'Honeyday Candles',undefined,'Honeyday Candles'))
                 
                 objects.explosions.push(new Explosion({col:[1,1,0],pos:p,life:0.3,size:4,speed:0.35,aftershock:0.05}))
 
@@ -2334,7 +2334,7 @@ function BeeSwarmSimulator(DATA){
                     
                     let it=(Math.random()*loots.length)|0,p=[pp[0]+Math.cos(i)*2.5,pp[1],pp[2]+Math.sin(i)*2.5]
 
-                    objects.tokens.push(new LootToken(30,p,loots[it],{pineapple:5,strawberry:5,blueberry:5,sunflowerSeed:5,moonCharm:10,ticket:5}[loots[it]]||1,true,'Wall Art'))
+                    objects.tokens.push(new LootToken(30,p,loots[it],{pineapple:5,strawberry:5,blueberry:5,sunflowerSeed:5,moonCharm:10,ticket:5}[loots[it]]||1,true,'Wall Art',undefined,'Wall Art'))
                     objects.explosions.push(new Explosion({col:[1,1,0],pos:p,life:0.3,size:4,speed:0.35,aftershock:0.05}))
 
                     loots.splice(it,1)
@@ -2348,7 +2348,7 @@ function BeeSwarmSimulator(DATA){
                 
                 for(let i=0;i<MATH.TWO_PI;i+=MATH.TWO_PI/8){
                     
-                    objects.tokens.push(new LootToken(30,[p.x+Math.cos(i)*2,p.y+0.5,p.z+Math.sin(i)*2],'honeysuckle',each+(Math.random()<add?1:0),true,'Samovar'))
+                    objects.tokens.push(new LootToken(30,[p.x+Math.cos(i)*2,p.y+0.5,p.z+Math.sin(i)*2],'honeysuckle',each+(Math.random()<add?1:0),true,'Samovar',undefined,'Samovar'))
                 }
 
                 let nt=MATH.selectFromArray(['Invigorating','Comforting','Satisfying','Refreshing','Motivating'],1)[0]
@@ -2359,7 +2359,7 @@ function BeeSwarmSimulator(DATA){
                 if(player.stats.withTheSamovar++===25){
                     items.turpentine.amount++
                     player.updateInventory()
-                    player.addMessage('+1 Turpentine (From Samovar)')
+                    player.addMessage('+1 Turpentine (from Samovar)',[30,70,255],'Samovar')
                 }
 
             },unfin:'This strange thing is looking a little rusty...'},
@@ -2398,7 +2398,7 @@ function BeeSwarmSimulator(DATA){
                                     updateFlower(f,j,i,func,true,true,false)
 
                                     if(Math.random()<0.0175)
-                                        objects.tokens.push(new LootToken(8,[(j-0)+fieldInfo[f].x,fieldInfo[f].y+1,(i-0)+fieldInfo[f].z],'gumdrops',1,false,'Gummy Seige'))
+                                        objects.tokens.push(new LootToken(8,[(j-0)+fieldInfo[f].x,fieldInfo[f].y+1,(i-0)+fieldInfo[f].z],'gumdrops',1,false,'Gummy Seige',undefined,'Gummy Seige'))
                                 }
                             }
                         }
@@ -2450,7 +2450,7 @@ function BeeSwarmSimulator(DATA){
                         }
                     }
                     
-                    objects.tokens.push(new LootToken(30,[p[0]+Math.cos(i)*3,p[1],p[2]+Math.sin(i)*3],itemType,(5+each*itemMul)|0,true,'Beesmas Feast'))
+                    objects.tokens.push(new LootToken(30,[p[0]+Math.cos(i)*3,p[1],p[2]+Math.sin(i)*3],itemType,(5+each*itemMul)|0,true,'Beesmas Feast',undefined,'Beesmas Feast'))
                 }
 
             },unfin:'An empty plate... where\'s the Beesmas Feast, Polar Bear?'},
@@ -2465,7 +2465,7 @@ function BeeSwarmSimulator(DATA){
 
                 setTimeout(()=>{
                     player.damage(9999999)
-                    player.addMessage('+1 Lump Of Coal (beequip)')
+                    player.addMessage('+1 Lump Of Coal Beequip (from Naughty List)',[30,70,255],'Naughty List')
                     player.generateBeequip('lumpOfCoal')
                 },1000)
 
@@ -5858,7 +5858,7 @@ function BeeSwarmSimulator(DATA){
                 
                 items.stinger.amount++
                 player.updateInventory()
-                player.addMessage('+1 Stinger (from Star Saw Refund)')
+                player.addMessage('+1 Stinger (from Star Saw Refund)',[30,70,255],'Star Saw Refund')
                 objects.mobs.push(new StarSaw())
             },
             
@@ -13984,8 +13984,8 @@ function BeeSwarmSimulator(DATA){
                         items.stinger.amount+=sm
 
                         textRenderer.add(am+'',[player.body.position.x,player.body.position.y+2,player.body.position.z],COLORS.honey,0,'+')
-                        player.addMessage('+'+MATH.addCommas(am+'')+' Honey (from Rogue Vicious Bee)',[30,70,255],this)
-                        player.addMessage('+'+MATH.addCommas(sm+'')+' Stingers (from Rogue Vicious Bee)',[30,70,255],this)
+                        player.addMessage('+'+MATH.addCommas(am+'')+' Honey (from Rogue Vicious Bee)',[30,70,255],'Rogue Vicious Bee')
+                        player.addMessage('+'+MATH.addCommas(sm+'')+' Stingers (from Rogue Vicious Bee)',[30,70,255],'Rogue Vicious Bee')
                         
                         player.updateInventory()
                         
@@ -18122,7 +18122,7 @@ function BeeSwarmSimulator(DATA){
             player.honey+=Math.ceil(am*2*player.honeyPerPollen)
             player.pollen-=am
             
-            player.addMessage('+'+MATH.addCommas(Math.ceil(am*2*player.honeyPerPollen)+'')+' Honey (from Diamond Drain)')
+            player.addMessage('+'+MATH.addCommas(Math.ceil(am*2*player.honeyPerPollen)+'')+' Honey (from Diamond Drain)',[30,70,255],'Diamond Drain')
             
             if(player.fieldIn){
 
@@ -22286,7 +22286,7 @@ function BeeSwarmSimulator(DATA){
                     items[arr[i][0]].amount+=arr[i][1]
                 }
                 
-                out.addMessage('+'+MATH.addCommas(arr[i][1]+'')+' '+MATH.doGrammar(arr[i][0])+' (from Robo Challenge)',[35,75,255])
+                out.addMessage('+'+MATH.addCommas(arr[i][1]+'')+' '+MATH.doGrammar(arr[i][0])+' (from Robo Challenge)',[35,75,255],'Robo Challenge')
             }
 
             document.getElementById('roboMenu').style.display='none'
@@ -23160,7 +23160,7 @@ function BeeSwarmSimulator(DATA){
                     items[arr[i][0]].amount+=arr[i][1]
                 }
                 
-                out.addMessage('+'+MATH.addCommas(arr[i][1]+'')+' '+MATH.doGrammar(arr[i][0])+' (from Robo Challenge)',[35,75,255])
+                out.addMessage('+'+MATH.addCommas(arr[i][1]+'')+' '+MATH.doGrammar(arr[i][0])+' (from Ant Challenge)',[35,75,255],'Ant Challenge')
             }
 
             let amulet=[],t='bronze'
@@ -26359,7 +26359,7 @@ function BeeSwarmSimulator(DATA){
                     player.stats.itemsUsingTheBlender+=a
 
                     if(a)
-                        player.addMessage('+'+MATH.addCommas(a+'')+' '+(a>1?MATH.doPlural(MATH.doGrammar(player.isCrafting.item)):MATH.doGrammar(player.isCrafting.item))+' (from Blender)')
+                        player.addMessage('+'+MATH.addCommas(a+'')+' '+(a>1?MATH.doPlural(MATH.doGrammar(player.isCrafting.item)):MATH.doGrammar(player.isCrafting.item))+' (from Blender)',[30,70,255],'Blender')
 
                     for(let i in blenderRecipes){
 
@@ -26374,7 +26374,7 @@ function BeeSwarmSimulator(DATA){
                                 items[b.req[j][0]].amount+=b.req[j][1]*f
 
                                 if(f)
-                                    player.addMessage('+'+MATH.addCommas((b.req[j][1]*f)+'')+' '+(f>1?MATH.doPlural(MATH.doGrammar(b.req[j][0])):MATH.doGrammar(b.req[j][0]))+' (from Blender Refund)')
+                                    player.addMessage('+'+MATH.addCommas((b.req[j][1]*f)+'')+' '+(f>1?MATH.doPlural(MATH.doGrammar(b.req[j][0])):MATH.doGrammar(b.req[j][0]))+' (from Blender Refund)',[30,70,255],'Blender Refund')
                             }
 
                             break
@@ -26393,7 +26393,7 @@ function BeeSwarmSimulator(DATA){
                     items.ticket.amount-=n
                     player.addMessage('-'+MATH.addCommas(n+'')+(n===1?' Ticket':' Tickets'))
                     items[player.isCrafting.item].amount+=player.isCrafting.amount
-                    player.addMessage('+'+MATH.addCommas(player.isCrafting.amount+'')+' '+(player.isCrafting.amount>1?MATH.doPlural(MATH.doGrammar(player.isCrafting.item)):MATH.doGrammar(player.isCrafting.item))+' (from Blender)')
+                    player.addMessage('+'+MATH.addCommas(player.isCrafting.amount+'')+' '+(player.isCrafting.amount>1?MATH.doPlural(MATH.doGrammar(player.isCrafting.item)):MATH.doGrammar(player.isCrafting.item))+' (from Blender)',[30,70,255],'Blender')
                     player.stats.itemsUsingTheBlender+=player.isCrafting.amount
                     player.isCrafting=false
                     player.updateInventory()
@@ -26544,11 +26544,11 @@ function BeeSwarmSimulator(DATA){
                         
                         let c=[255,100,100]
                         out.addMessage('❤Happy Galentines Day!❤',c)
-                        out.addMessage('+1 Present',c)
-                        out.addMessage('+10 Jelly Beans',c)
-                        out.addMessage('+5 Purple Potions',c)
-                        out.addMessage('+25 Honeysuckles',c)
-                        out.addMessage('+50 Gumdrops',c)
+                        out.addMessage('+1 Present (from Galentine Shrine)',c,'Galentine Shrine')
+                        out.addMessage('+10 Jelly Beans (from Galentine Shrine)',c,'Galentine Shrine')
+                        out.addMessage('+5 Purple Potions (from Galentine Shrine)',c,'Galentine Shrine')
+                        out.addMessage('+25 Honeysuckles (from Galentine Shrine)',c,'Galentine Shrine')
+                        out.addMessage('+50 Gumdrops (from Galentine Shrine)',c,'Galentine Shrine')
                         out.addMessage('Activated "Galentine Blessing"',c)
                         items.present.amount++
                         items.jellyBeans.amount+=10
@@ -26764,27 +26764,72 @@ function BeeSwarmSimulator(DATA){
             ctx.textAlign='center'
             ctx.textBaseline='middle'
             ctx.font='16px Arial'
-            
-            let parsed=m.match(/^([+-]?[\d,.]+)\s+(.+?)\s+\(from (.+)\)$/),
+
+            // Messages that say "(from Source)" can be combined with other
+            // messages about the same item from the same source. Only use a
+            // string sourceKey here: object keys (like a mob/sprout instance)
+            // would stop different instances of the same source from stacking.
+            let parsed=m.match(/^([+-]?[\d,.]+)\s+(.+?)\s+\([Ff]rom (.+)\)$/),
+                messageAmount=parsed?Number(parsed[1].replace(/,/g,'')):NaN,
                 messageSource=parsed&&parsed[3],
                 messageKey=parsed&&parsed[2],
-                messageSourceKey=sourceKey||messageSource
+                messageSourceKey=typeof sourceKey==='string'?sourceKey:messageSource,
+                mergedColor,
+                uncountable=key=>{
 
-            if(parsed&&messageSourceKey!==undefined){
+                    let lower=key.toLowerCase()
+
+                    return lower==='honey'||lower==='turpentine'||/\bdice$/.test(lower)
+                },
+                singularKey=key=>{
+
+                    // Item names that are already plural (or uncountable) are
+                    // used for every amount, so they can't be pluralized again.
+                    if(uncountable(key))
+                        return key
+
+                    if(/ies$/i.test(key))
+                        return key.slice(0,-3)+'y'
+
+                    if(/(?:xes|ches|shes|sses)$/i.test(key))
+                        return key.slice(0,-2)
+
+                    // Words like "Pass", "Cactus", and "Analysis" end in an s
+                    // but are singular, so they must not lose it here.
+                    if(/(?:ss|us|is)$/i.test(key))
+                        return key
+
+                    if(/s$/i.test(key))
+                        return key.slice(0,-1)
+
+                    return key
+                },
+                pluralKey=key=>uncountable(key)?key:MATH.doPlural(singularKey(key))
+
+            if(parsed&&messageSourceKey!==undefined&&!isNaN(messageAmount)){
 
                 for(let i=out.messages.length;i--;){
 
                     let old=out.messages[i],
-                        oldParsed=old.message.match(/^([+-]?[\d,.]+)\s+(.+?)\s+\(from (.+)\)$/)
+                        oldParsed=old.message.match(/^([+-]?[\d,.]+)\s+(.+?)\s+\([Ff]rom (.+)\)$/)
 
-                    if(oldParsed&&old.sourceKey===messageSourceKey&&oldParsed[2]===messageKey){
+                    if(!oldParsed||old.sourceKey!==messageSourceKey)
+                        continue
 
-                        let amount=Number(oldParsed[1].replaceAll(',',''))+Number(parsed[1].replaceAll(',',''))
+                    let oldKey=oldParsed[2]
 
-                        m=(amount<0?'':'+')+MATH.addCommas(amount+'')+' '+messageKey+' (from '+messageSource+')'
-                        out.messages.splice(i,1)
-                        break
-                    }
+                    if(singularKey(oldKey)!==singularKey(messageKey))
+                        continue
+
+                    let oldAmount=Number(oldParsed[1].replace(/,/g,'')),
+                        amount=oldAmount+messageAmount,
+                        absAmount=Math.abs(amount),
+                        label=absAmount===1?singularKey(messageKey):pluralKey(messageKey)
+
+                    m=(amount<0?'-':'+')+MATH.addCommas(absAmount+'')+' '+label+' (from '+messageSource+')'
+                    mergedColor=old.color
+                    out.messages.splice(i,1)
+                    break
                 }
             }
 
@@ -26799,7 +26844,7 @@ function BeeSwarmSimulator(DATA){
                 s=232/met
             }
 
-            out.messages=[{message:m,color:'rgb('+color[0]+','+color[1]+','+color[2]+',',size:s*16,life:5,sourceKey:messageSourceKey},...out.messages]
+            out.messages=[{message:m,color:mergedColor||'rgb('+color[0]+','+color[1]+','+color[2]+',',size:s*16,life:5,sourceKey:messageSourceKey},...out.messages]
         }
         
         out.bodyDir=[]
@@ -27434,13 +27479,15 @@ function BeeSwarmSimulator(DATA){
     :[]),(isBeesmas?'Anyways, t':'T') +"alk to me whenever you want to start or learn about the Robo Challenge!",'What do you want to do?',[['Robo Challenge Instructions',function(){NPCs.roboBear.dialogue.push('',"The Robo Challenge is a special questing challenge. To play, you'll a need Robo Pass. At the start, you can select 2 bees to activate and use. The other inactive bees will sleep at the hive.","Then, you can select a quest to complete. You have 3 mins to complete and turn in the quest to me. If you're not happy with the quests given, you can choose to reroll them.","After selecting a quest, you can select an upgrade to help you with challenges. Upgrades can give buffs(or debuffs) to bee attack or pollen, while some can give more rewards like more bees per round.","When the challenge starts, you are given a Robo Challenge debuff, decreasing more pollen and capacity per round. Each round, you need to complete and turn in the quest before the time limit.","While you complete quests, many mobs like Mechsquitos and Cogmowers may spawn. They'll try to stop you from completing the challenge. Some quests may require you to defeat them.","After completing and turning in quests, you can get Cogs and Drives, with the amount depending on how fast you complete the quest.","Cogs can be used to buy more quest rerolls and items like drives. There are 4 colors of drives, which can be used to buff your pollen and bee attack depending on which color the drives are.","The challenge ends when you run out of time. You can get many rewards based on how many rounds you completed. You can also get Cog Amulets, which give many permanent buffs to your hive."," Amulet stats are increased based on how many rounds you do. With enough drives, you can also buy a Digital Bee, which is an event bee that can be hatched and used in your hive!","That's it! Have fun!");NPCs.roboBear.dialogueIndex++}],['Claim a Free Robo Pass',function(){if(Date.now()-player.extraInfo.freeRoboPass<24*60*60*1000){NPCs.roboBear.dialogue.push('','You can claim another free Robo Pass in '+(function(s){return (s>=3600?((0.00027777777*s)|0)+'h ':'')+(s>=60?(((0.0166666667*s)%60)|0)+'m ':'')+(s|0)%60+'s'})((24*60*60-(Date.now()-player.extraInfo.freeRoboPass)*0.001)+'')+'!');}else{NPCs.roboBear.dialogue.push('','Ok!',function(){items.roboPass.amount++;player.addMessage('+1 Robo Pass');player.updateInventory();player.extraInfo.freeRoboPass=Math.ceil(Date.now())});}NPCs.roboBear.dialogueIndex++}],['Start Robo Challenge(1 Robo Pass)',function(){if(items.roboPass.amount){NPCs.roboBear.dialogue.push('',function(){player.roboChallenge={page:'bee',beesPerRound:2,beesPicked:0,activeBees:[],scene:'bee',rerollCost:10,activeUpgrades:[],round:1};player.updateRoboUI()});}else{NPCs.roboBear.dialogue.push('','You need a Robo Pass to start the challenge!');}NPCs.roboBear.dialogueIndex++}]]]
 
     let addReward=(arr,npc)=>{
+        let source=typeof NPCs!=='undefined'&&NPCs[npc]?MATH.doGrammar(npc):npc
         for(let i in arr){
             if(arr[i][0]==='honey')
                 player.honey+=arr[i][1]
             else
                 items[arr[i][0]].amount+=arr[i][1]
             
-            player.addMessage('+'+MATH.addCommas(arr[i][1]+'')+' '+MATH.doGrammar(arr[i][0])+' (from '+npc+')')
+            let amount=arr[i][1],name=MATH.doGrammar(arr[i][0]),label=amount>1&&!/^(?:honey|turpentine)$/i.test(name)&&!/\bdice$/i.test(name)?MATH.doPlural(name):name
+            player.addMessage('+'+MATH.addCommas(amount+'')+' '+label+' (from '+source+')',[30,70,255],source)
         }
         player.updateInventory()
     }
@@ -30619,7 +30666,7 @@ function BeeSwarmSimulator(DATA){
         }
 
         player.updateInventory()
-        player.addMessage('+'+vialCount+' '+nectar.name+' Nectar Vial'+(vialCount===1?'':'s')+' (from Nectar Condenser)')
+        player.addMessage('+'+vialCount+' '+nectar.name+' Nectar Vial'+(vialCount===1?'':'s')+' (from Nectar Condenser)',[30,70,255],'Nectar Condenser')
         window.nectarCondenserNectarType=nectar.type
         UPDATE_MAP_MESH()
 
@@ -30940,7 +30987,7 @@ function BeeSwarmSimulator(DATA){
                 if(this.isBeequipToken){
 
                     player.generateBeequip(this.beequipType)
-                    player.addMessage('Received '+MATH.doGrammar(this.beequipType)+' Beequip (from '+this.from+')')
+                    player.addMessage('+1 '+MATH.doGrammar(this.beequipType)+' Beequip (from '+this.from+')',[30,70,255],this.sourceKey)
                     return
                 }
                 
@@ -30999,9 +31046,9 @@ function BeeSwarmSimulator(DATA){
 
     class BeequipLootToken extends LootToken {
 
-        constructor(life,pos,beequipType){
-
-            super(life,pos,'starTreat',1,false,'Stockings')
+        constructor(life,pos,beequipType,source='Stockings',sourceKey){
+            
+            super(life,pos,'starTreat',1,false,source,undefined,sourceKey)
             this.isBeequipToken=true
             this.beequipType=beequipType
             this.u=0

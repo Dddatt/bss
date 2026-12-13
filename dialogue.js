@@ -58,7 +58,7 @@ window.dialogue_blackBear=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Black Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Black Bear)',[30,70,255],'Black Bear')
         }
         
         player.updateInventory()
@@ -320,7 +320,7 @@ window.dialogue_blackBear_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Black Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Black Bear)',[30,70,255],'Black Bear')
         }
         
         player.updateInventory()
@@ -371,7 +371,7 @@ window.dialogue_polarBear=function(player,items,NPCs){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Polar Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Polar Bear)',[30,70,255],'Polar Bear')
         }
         
         player.updateInventory()
@@ -481,7 +481,7 @@ window.dialogue_polarBear_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Polar Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Polar Bear)',[30,70,255],'Polar Bear')
         }
         
         player.updateInventory()
@@ -527,7 +527,7 @@ window.dialogue_brownBear=function(player,items,NPCs){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Brown Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Brown Bear)',[30,70,255],'Brown Bear')
         }
         
         player.updateInventory()
@@ -659,7 +659,7 @@ window.dialogue_brownBear_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Brown Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Brown Bear)',[30,70,255],'Brown Bear')
         }
         
         player.updateInventory()
@@ -703,7 +703,7 @@ window.dialogue_datsocool=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Datsocool)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Datsocool)',[30,70,255],'Datsocool')
         }
         
         player.updateInventory()
@@ -762,7 +762,7 @@ window.dialogue_datsocool_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Datsocool)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Datsocool)',[30,70,255],'Datsocool')
         }
         
         player.updateInventory()
@@ -809,7 +809,7 @@ window.dialogue_pandaBear=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Panda Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Panda Bear)',[30,70,255],'Panda Bear')
         }
         
         player.updateInventory()
@@ -993,7 +993,7 @@ window.dialogue_pandaBear_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Panda Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Panda Bear)',[30,70,255],'Panda Bear')
         }
         
         player.updateInventory()
@@ -1042,7 +1042,7 @@ window.dialogue_scienceBear=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Science Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Science Bear)',[30,70,255],'Science Bear')
         }
         
         player.updateInventory()
@@ -1205,7 +1205,7 @@ window.dialogue_scienceBear_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Science Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Science Bear)',[30,70,255],'Science Bear')
         }
         
         player.updateInventory()
@@ -1251,7 +1251,7 @@ window.dialogue_spiritBear=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Spirit Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Spirit Bear)',[30,70,255],'Spirit Bear')
         }
         
         player.updateInventory()
@@ -1385,7 +1385,7 @@ window.dialogue_spiritBear_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Spirit Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Spirit Bear)',[30,70,255],'Spirit Bear')
         }
         
         player.updateInventory()
@@ -1436,7 +1436,7 @@ window.dialogue_motherBear=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Mother Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Mother Bear)',[30,70,255],'Mother Bear')
         }
         
         player.updateInventory()
@@ -1607,7 +1607,7 @@ window.dialogue_motherBear_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Mother Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Mother Bear)',[30,70,255],'Mother Bear')
         }
         
         player.updateInventory()
@@ -1651,7 +1651,7 @@ window.dialogue_dapperBear=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Dapper Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Dapper Bear)',[30,70,255],'Dapper Bear')
         }
         
         player.updateInventory()
@@ -1777,7 +1777,7 @@ window.dialogue_dapperBear_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Dapper Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Dapper Bear)',[30,70,255],'Dapper Bear')
         }
         
         player.updateInventory()
@@ -1823,7 +1823,7 @@ window.dialogue_giftedBuckoBee=function(player,items,NPCs){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Gifted Bucko Bee)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Gifted Bucko Bee)',[30,70,255],'Gifted Bucko Bee')
         }
         
         player.updateInventory()
@@ -1962,7 +1962,7 @@ window.dialogue_giftedBuckoBee_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Gifted Bucko Bee)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Gifted Bucko Bee)',[30,70,255],'Gifted Bucko Bee')
         }
         
         player.updateInventory()
@@ -2010,7 +2010,7 @@ window.dialogue_giftedRileyBee=function(player,items,NPCs){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Gifted Riley Bee)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Gifted Riley Bee)',[30,70,255],'Gifted Riley Bee')
         }
         
         player.updateInventory()
@@ -2150,7 +2150,7 @@ window.dialogue_giftedRileyBee_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Gifted Riley Bee)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Gifted Riley Bee)',[30,70,255],'Gifted Riley Bee')
         }
         
         player.updateInventory()
@@ -2198,7 +2198,7 @@ window.dialogue_stickbug=function(player,items,NPCs){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Stickbug)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Stickbug)',[30,70,255],'Stickbug')
         }
         
         player.updateInventory()
@@ -2262,7 +2262,7 @@ window.dialogue_stickbug_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Stickbug)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Stickbug)',[30,70,255],'Stickbug')
         }
         
         player.updateInventory()
@@ -2312,7 +2312,7 @@ window.dialogue_honeyBee=function(player,items,NPCs){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Honey Bee)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Honey Bee)',[30,70,255],'Honey Bee')
         }
         
         player.updateInventory()
@@ -2395,7 +2395,7 @@ window.dialogue_honeyBee_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Honey Bee)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Honey Bee)',[30,70,255],'Honey Bee')
         }
         
         player.updateInventory()
@@ -2462,7 +2462,7 @@ window.dialogue_bubbleHbeeMan_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Bubble Hbee Man)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Bubble Hbee Man)',[30,70,255],'Bubble Hbee Man')
         }
         
         player.updateInventory()
@@ -2546,7 +2546,7 @@ window.dialogue_gummyBear_beesmas=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Gummy Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Gummy Bear)',[30,70,255],'Gummy Bear')
         }
         
         player.updateInventory()
@@ -2594,7 +2594,7 @@ window.dialogue_beeBear=function(player,items){
                 items[arr[i][0]].amount+=arr[i][1]
             }
             
-            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Bee Bear)')
+            player.addMessage('+'+addCommas(arr[i][1]+'')+' '+doGrammar(arr[i][0])+' (from Bee Bear)',[30,70,255],'Bee Bear')
         }
         
         player.updateInventory()
