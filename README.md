@@ -26,6 +26,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Make Chrome's current button styling consistent for every browser.
 - [x] Make message logs from the same source result in the same message log jumping back down as the most recent log.
 - [ ] Give bee conversion lines a width and height.
+- [ ] Make player lose all pollen in bag on death.
 
 ## Dialogue Revamp
 
