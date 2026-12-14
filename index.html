@@ -531,6 +531,14 @@
     #passiveInfoList svg,#effectInfoList svg{
         flex:0 0 30px;
     }
+
+    /* Keep the Play button's dimming hover feedback consistent across every
+       real button. Draggable elements (inventory items, hotbar slots, etc.)
+       are intentionally excluded. */
+    button:hover {
+        filter:brightness(85%) !important;
+        cursor:pointer;
+    }
     
 </style>
 

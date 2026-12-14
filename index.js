@@ -296,6 +296,12 @@ function BeeSwarmSimulator(DATA){
 
     let Math=_M,width=window.thisProgramIsInFullScreen?500:window.innerWidth+1,height=window.thisProgramIsInFullScreen?500:window.innerHeight+1,half_width=width*0.5,half_height=height*0.5,aspect=width/height,FETCHED_CODE={},beeCanvas,UPDATE_FLOWER_MESH=true,GIFTED_BEE_TEXTURE_OFFSET=768/2048
 
+    // Honeycomb hive layout: 5 columns x 10 rows = 50 slots. Slots are
+    // numbered from the bottom-left (1) to the top-right (50). Odd columns
+    // are shifted up by half a row so the hexagons interlock.
+    let HIVE_COLS=5,HIVE_ROWS=10,HIVE_MAX_SLOTS=HIVE_COLS*HIVE_ROWS,HIVE_STARTING_SLOTS=25,
+        HIVE_SLOT_X_SPACING=0.62,HIVE_SLOT_Y_SPACING=0.71
+
     //eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
     window.isMobile=navigator.maxTouchPoints>0
 
@@ -24348,6 +24354,22 @@ function BeeSwarmSimulator(DATA){
         
         out.hive=[[]]
         out.hivePos=[-1.625+9,1.5,-7.5]
+
+        // Position of hive slot (x,y) in the honeycomb. x is the column
+        // (0-4) and y is the row (0-9), matching the slot numbering.
+        out.hiveSlotPos=function(x,y){
+            return [
+                out.hivePos[0]+x*HIVE_SLOT_X_SPACING,
+                out.hivePos[1]-2.25+y*HIVE_SLOT_Y_SPACING+(x%2)*HIVE_SLOT_Y_SPACING*0.5,
+                out.hivePos[2]
+            ]
+        }
+
+        out.hiveSlotCount=function(){
+            let amount=0
+            for(let y in out.hive) amount+=out.hive[y].length
+            return amount
+        }
         
         let ht=triggers.hive={
             
@@ -24368,16 +24390,18 @@ function BeeSwarmSimulator(DATA){
         out.hiveMesh=new Mesh(true)
         
         out.addSlot=function(bee,gifted=true,bond=0,mutation,radioactive,beequip){
-            
-            if(out.hive[out.hive.length-1].length<5){
-                
-                out.hive[out.hive.length-1].push({type:bee,level:1,bond:bond,gifted:gifted,mutation:mutation,radioactive:radioactive,beequip:beequip})
-                
-            } else {
-                
-                out.hive.push([])
-                out.hive[out.hive.length-1].push({type:bee,level:1,bond:bond,gifted:gifted,mutation:mutation,radioactive:radioactive,beequip:beequip})
-            }
+
+            let slot=out.hiveSlotCount()
+
+            if(slot>=HIVE_MAX_SLOTS) return false
+
+            let y=(slot/HIVE_COLS)|0,x=slot%HIVE_COLS
+
+            if(!out.hive[y]) out.hive[y]=[]
+
+            out.hive[y][x]={type:bee,level:1,bond:bond,gifted:gifted,mutation:mutation,radioactive:radioactive,beequip:beequip}
+
+            return true
         }
         
         out.effects=[]
@@ -25648,16 +25672,18 @@ function BeeSwarmSimulator(DATA){
                         if(!l||l>20) l=20
                         
                         out.hive[y][x].level=l
+
+                        let slotPos=out.hiveSlotPos(x,y)
                         
-                        hiveSlot(out.hivePos[0]+x*0.8,out.hivePos[1]+y*0.8-2.25,out.hivePos[2],0.35,0.35,out.hive[y][x].type,out.hive[y][x].gifted)
+                        hiveSlot(slotPos[0],slotPos[1],slotPos[2],0.35,0.35,out.hive[y][x].type,out.hive[y][x].gifted)
                         
                         if(out.hive[y][x].type!==null){
                             
                             if(out.hive[y][x].gifted)
-                                giftedRing(out.hivePos[0]+x*0.8,out.hivePos[1]+y*0.8-2.25,out.hivePos[2]-0.2,0.45,0.45,)
+                                giftedRing(slotPos[0],slotPos[1],slotPos[2]-0.2,0.45,0.45,)
                                 
                             
-                            let _b=new Bee([out.hivePos[0]+x*0.8,out.hivePos[1]+y*0.8-2.25,out.hivePos[2]],out.hive[y][x].type,out.hive[y][x].level,out.hive[y][x].gifted,x,y,out.hive[y][x].mutation)
+                            let _b=new Bee(slotPos,out.hive[y][x].type,out.hive[y][x].level,out.hive[y][x].gifted,x,y,out.hive[y][x].mutation)
                             
                             out.hive[y][x].bee=_b
                             objects.bees.push(_b)
@@ -25666,8 +25692,8 @@ function BeeSwarmSimulator(DATA){
                         
                         let b=new CANNON.Body({
                             
-                            position:new CANNON.Vec3(player.hivePos[0]+x*0.8,player.hivePos[1]+y*0.8-2.25,player.hivePos[2]-0.2),
-                            shape:new CANNON.Box(new CANNON.Vec3(0.4,0.4,0.1)),
+                            position:new CANNON.Vec3(slotPos[0],slotPos[1],slotPos[2]-0.2),
+                            shape:new CANNON.Box(new CANNON.Vec3(0.3,0.35,0.1)),
                             mass:0,
                         })
                         
@@ -25905,6 +25931,7 @@ function BeeSwarmSimulator(DATA){
                     out.dead=true
                     out.respawnTimer=3
                     out.deadBodyPos=out.body.position.clone()
+                    out.pollen=0
                 }
                 
                 out.respawnTimer-=dt
@@ -27112,27 +27139,33 @@ function BeeSwarmSimulator(DATA){
                                 c=({maxEnergy:[100,170,255],attack:[255,20,20],gatherAmount:[100,255,100],convertAmount:COLORS.honey,abilityRate:[255,100,255]})[m.stat]
                             }
                             
-                            textRenderer.addSingle(player.hive[y][x].level.toString(),[player.hivePos[0]+x*0.8-0.25,player.hivePos[1]+y*0.8-2.5,player.hivePos[2]+0.1],c,-1.5)
+                            let slotPos=player.hiveSlotPos(x,y)
+
+                            textRenderer.addSingle(player.hive[y][x].level.toString(),[slotPos[0]-0.25,slotPos[1]-0.25,slotPos[2]+0.1],c,-1.5)
                             
                         }
                         
                         if(player.hive[y][x].beequip){
+
+                            let slotPos=player.hiveSlotPos(x,y)
                             
-                            textRenderer.addDecal([player.hivePos[0]+x*0.8+0,player.hivePos[1]+y*0.8-2.5,player.hivePos[2]+0.2],player.hive[y][x].beequip.type,[-1,-1])
+                            textRenderer.addDecal([slotPos[0],slotPos[1]-0.25,slotPos[2]+0.2],player.hive[y][x].beequip.type,[-1,-1])
                             
                         }
                             
                         if(player.hive[y][x].radioactive>0){
+
+                            let slotPos=player.hiveSlotPos(x,y)
                             
                             player.hive[y][x].radioactive-=dt
                             
-                            textRenderer.addDecal([player.hivePos[0]+x*0.8+0.25,player.hivePos[1]+y*0.8-2.5,player.hivePos[2]+0.1],'radioactive',[1.3,1.3])
+                            textRenderer.addDecal([slotPos[0]+0.25,slotPos[1]-0.25,slotPos[2]+0.1],'radioactive',[1.3,1.3])
                             
                             if(player.radioactiveParticleTimer<=0){
                                 
                                 player.radioactiveParticleTimer=1
                                 
-                                ParticleRenderer.add({x:player.hivePos[0]+x*0.8,y:player.hivePos[1]+y*0.8-2.25,z:player.hivePos[2]+0.1,vx:MATH.random(-0.15,0.15),vy:MATH.random(-0.15,0.15),vz:0,grav:0,size:250,col:[0,1,0],life:2,rotVel:MATH.random(-3,3),alpha:0.5})
+                                ParticleRenderer.add({x:slotPos[0],y:slotPos[1],z:slotPos[2]+0.1,vx:MATH.random(-0.15,0.15),vy:MATH.random(-0.15,0.15),vz:0,grav:0,size:250,col:[0,1,0],life:2,rotVel:MATH.random(-3,3),alpha:0.5})
                                 
                             }
                         }
@@ -28303,7 +28336,7 @@ function BeeSwarmSimulator(DATA){
                 displayPos:[-16.75,35.35+4.25,77.5-7.5],
                 displayScale:[1.25,1.25,1.25],
             },{
-                amountPurchased:0,maxPurchasedAmount:25,
+                amountPurchased:0,maxPurchasedAmount:HIVE_MAX_SLOTS-HIVE_STARTING_SLOTS,
                 name:'hiveSlot',
                 slot:'item',
                 viewMatrix:[-10,37,74,MATH.HALF_PI,0],
@@ -34540,7 +34573,7 @@ function BeeSwarmSimulator(DATA){
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,flowers.mesh.indexBuffer)
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,Uint16Array.from(flowers.mesh.index),gl.DYNAMIC_DRAW)
 
-    for(let i=0;i<25;i++)
+    for(let i=0;i<HIVE_STARTING_SLOTS;i++)
     player.addSlot(null)
 
     player.updateHive()
@@ -35965,12 +35998,16 @@ function BeeSwarmSimulator(DATA){
                     
                     if(player.itemDragging&&items[player.itemDragging].canUseOnSlot(player.hive[player.hiveIndex[1]][player.hiveIndex[0]])||player.beequipDragging&&beequips[player.beequipDragging.type].canUseOnSlot(player.hive[player.hiveIndex[1]][player.hiveIndex[0]])){
 
-                        addGiftedRing(player.hivePos[0]+player.hiveIndex[0]*0.8,player.hivePos[1]+player.hiveIndex[1]*0.8-2.25,player.hivePos[2]-0.075,0.45,0.45,0,100,0)
+                        let slotPos=player.hiveSlotPos(player.hiveIndex[0],player.hiveIndex[1])
+
+                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]-0.075,0.45,0.45,0,100,0)
 
                     } else {
-                        
+
+                        let slotPos=player.hiveSlotPos(player.hiveIndex[0],player.hiveIndex[1])
+
                         player.canUseItem=false
-                        addGiftedRing(player.hivePos[0]+player.hiveIndex[0]*0.8,player.hivePos[1]+player.hiveIndex[1]*0.8-2.25,player.hivePos[2]-0.075,0.45,0.45,100,0,0)
+                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]-0.075,0.45,0.45,100,0,0)
                     }
                 })
                 
