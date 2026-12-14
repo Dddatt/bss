@@ -27509,7 +27509,18 @@ function BeeSwarmSimulator(DATA){
             ornamentID:0,
             present:()=>{
                 return [
-                    "Awwww!! What's this??! A present!?","Thanks! Let's open it together!","*crumble crumble*",'...',"Oh! It's a box of honey coated bagels!! How delicious looking :yum: I'll surely enjoy eating them in 1 day.","Anyways, here's my own present, just for you!FOCUSON^","A Honey Jar Ornament!ORNAMENT","With the ornament on your Beesmas Tree, you'll get some bonuses. You can view the Beesmas Tree to the left of the hive to learn more!FOCUSON","Wait! That's not all! I also have a few items to share, along with a little Beesmas field boost magic!",function(){
+                    "What've you gotten me this year? I'll bet it's something special.",
+                    "Let's open it together!",
+                    "<em>*krumple* *krumple*</em>",
+                    "Oh! It's a box of honey-glazed donuts with sprinkles!! How delicious looking!",
+                    "I'll surely enjoy eating them in 1 day...",
+                    "You know, they don't always use the best honey on these things. Companies are always trying to cut cost.",
+                    "But I'm not complaining. I'll savor these for sure! Thank you so much!",
+                    "Anyways, here's my own present for you!FOCUSON^",
+                    "A Honey Jar Ornament!ORNAMENT",
+                    "With my ornament on the Beesmas Tree, you'll receive some wonderful boosts.FOCUSON",
+                    "Enjoy, and Happy Honeydays!",
+                    function(){
                         items.present.amount--
                         player.addEffect('sunflowerFieldBoost',false,false,undefined,3)
                         player.addMessage('Activated x3 "Sunflower Field Boost"')
@@ -27536,7 +27547,16 @@ function BeeSwarmSimulator(DATA){
             ornamentID:5,
             present:()=>{
                 return [
-                    "EEEeeee!!","Is that a present!?? Just for me?","Cousin Bee Bear could nEvER!","*icy crumble crumble*",'...',"WOah! It's an antique dining set!","Surely it won't freeze in my icy area. Anyways, have a gift!FOCUSON^","My cast iron skillet!ORNAMENT","Look at your Beesmas tree to learn more!FOCUSON","Spread the joy of Beesmas everywhere!","Have some more foods to keep you full during the winter:",function(){
+                    "Look, I love the winter. Cool and comfortable. But don't get me started on Beesmas.",
+                    "If you grew up with up my family, you'd be sick of it too. Bee Bear's not magical. He's a polar bear in a bee suit.",
+                    "But he brings me something delicious every year, so I can't complain. What did he whip up this time?",
+                    "<em>*krumple* *krumple*</em>",
+                    "Niiiice! A pressure cooker! I've been wanting one of these for ages. For some dishes, this can cut cooking times in half.",
+                    "Now for your gift!FOCUSON^",
+                    "My cast iron skillet!ORNAMENT",
+                    "With this on the Beesmas Tree, you'll receive some boosts.FOCUSON",
+                    "Remember to spread the joy of Beesmas everywhere!",
+                    function(){
                         items.present.amount--
                         player.addEffect('pumpkinPatchBoost',false,false,undefined,3)
                         player.addMessage('Activated x3 "Pumpkin Patch Boost"')
@@ -27556,7 +27576,13 @@ function BeeSwarmSimulator(DATA){
             dialogue_beesmas:['aaaaaaaa','b','c','d'],
             mesh:new Mesh(),
             meshParams:{x:40,y:5,z:-55,r:1,s:1.2,texture:{face:{u:3,v:0},torso:{texture:false,u:3.1,v:0.5},extremities:{u:0,v:0},ears:{u:0,v:0}}},
-            present:()=>{return ['WOaH woAh WoAh woAH wOAH! I\'m just a lifeless robot. No need to give me a present.','My sensors already indicate that the object weighs exactly 2.5493611411324928 lbs. From the vibrations while it shook inside the box, I\'ve determined its exact shape, down to the nanometer.','There\'s no surprise!','You\'re welcome to give your gift to the <s>poor and homeless</s> other NPCs!','Or you can blame Datsocool for his terrible planning and laziness, leaving room for only 15 presents.','...bye...']},
+            present:()=>{
+                return [
+                    "Wait, user! I'm just a lifeless robot. THere is no need to give me a present.",
+                    "My sensors already indicate that the object weighs exactly 1.156370762 kilograms. From the vibrations while it shook inside the box, I've determined its exact shape, down to the nanometer.",
+                    "There is no surprise.",
+                    "You're welcome to give this gift to the <s>poor and homeless</s> others on the mountain.",
+                    "...bye..."]},
         },
 
         pandaBear:{
@@ -27572,7 +27598,16 @@ function BeeSwarmSimulator(DATA){
             ornamentID:3,
             present:()=>{
                 return [
-                    "Rahhhhh!!","A present!","Wonder what it is. Some items of mass destruction or some cute critters?","*crumble punch crumble punch*",'...',"It's...a manga!","Haha very amusing. But everybody knows that live action shows are better 💁‍♂️.","Have a gift! I promise I'm not petty.FOCUSON^","A boxing glove!ORNAMENT","Of course I like battling bugs. You can see how much your bee's attack power is boosted by looking at your tree.FOCUSON","Now, it's time for my other miscellaneous items!",function(){
+                    "A gift? Oh, that's kind of you.",
+                    "I'll open it now.",
+                    "Wonder what it is. Some items of mass destruction or some cute critters?",
+                    "<em>*krumple* *krumple*</em>",
+                    "WHOA! A bamboo pull-up bar! They'll help me work on my back muscles.",
+                    "Well, I can't take something without giving you something too.FOCUSON^",
+                    "A boxing glove!ORNAMENT",
+                    "With that on the tree, you'll receive some boosts.FOCUSON",
+                    "Stay safe out there, and Merry Beesmas.",
+                    function(){
                         items.present.amount--
                         player.addEffect('bambooFieldBoost',false,false,undefined,3)
                         player.addMessage('Activated x3 "Bamboo Field Boost"')
