@@ -36,6 +36,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] When beequip is equipped, equipped button text overflows out of the button.
 - [ ] Quests say "Use 1 Stump Snail" instead of "Defeat"??
 - [ ] Make the middle stocking have a 25% chance to spawn a beequip token of any beequip but lump of coal.
+- [ ] Overhaul hive slot positioning so they follow the [5,4,5,...] patter the original game uses.
 
 ## Dialogue Revamp
 
