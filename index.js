@@ -10538,15 +10538,17 @@ function BeeSwarmSimulator(DATA){
             if(!this.honeyTrail){
 
                 this.honeyTrail=new TrailRenderer.Trail({
-                    length:13,
-                    size:0.075,
-                    color:this.type==='diamond'?[0.1,0.7,0.9,0.9]:[1,0.82,0.05,0.9],
+                    length:24,
+                    size:0.18,
+                    billboard:true,
+                    color:this.type==='diamond'?[0.1,0.7,0.9,0.95]:[1,0.85,0.08,0.95],
                 })
             }
 
-            this.honeyTrail.color[3]=0.9
+            this.honeyTrail.color[3]=0.95
 
-            let start=this.pos,end=[player.body.position.x,player.body.position.y+0.5,player.body.position.z]
+            let start=this.pos,
+                end=[player.body.position.x-player.bodyDir[0]*0.55,player.body.position.y+0.15,player.body.position.z-player.bodyDir[2]*0.55]
             let dx=end[0]-start[0],dz=end[2]-start[2]
             let horizontalLength=Math.hypot(dx,dz)||1
             let sideX=(dx||dz)?-dz/horizontalLength:1
@@ -10558,11 +10560,11 @@ function BeeSwarmSimulator(DATA){
                 let t=i/(this.honeyTrail.length-1)
                 let envelope=Math.sin(Math.PI*t)
                 let angle=TIME*this.honeyTrailSpeed+this.honeyTrailPhase+t*MATH.TWO_PI*1.5
-                let side=Math.sin(angle)*0.12*envelope
+                let side=Math.sin(angle)*0.28*envelope
 
                 points.push([
                     start[0]+dx*t+sideX*side,
-                    start[1]+(end[1]-start[1])*t+Math.cos(angle)*0.1*envelope,
+                    start[1]+(end[1]-start[1])*t+Math.cos(angle)*0.16*envelope,
                     start[2]+dz*t+sideZ*side,
                 ])
             }
@@ -30061,6 +30063,7 @@ function BeeSwarmSimulator(DATA){
             this.fadeTo=params.fadeTo
             this.triangle=params.triangle
             this.vertical=params.vertical
+            this.billboard=params.billboard
             this.skipFrame=params.skipFrame||1
             this.skipAdd=params.skipAdd||1
             
@@ -30159,6 +30162,15 @@ function BeeSwarmSimulator(DATA){
                         
                     } else {
                         
+                        let billboardRight,billboardViewDir
+
+                        if(this.billboard){
+                            billboardRight=[player.viewMatrix[0],player.viewMatrix[4],player.viewMatrix[8]]
+                            vec3.normalize(billboardRight,billboardRight)
+                            billboardViewDir=[-player.viewMatrix[2],-player.viewMatrix[6],-player.viewMatrix[10]]
+                            vec3.normalize(billboardViewDir,billboardViewDir)
+                        }
+                        
                         for(let i=0;i<this.pos.length;i++){
                         
                         let x1,y1,z1,x2,y2,z2,t=(i/this.length),size=this.triangle?this.size*t:this.size,r1,g1,b1,a1,r2,g2,b2,a2
@@ -30234,7 +30246,36 @@ function BeeSwarmSimulator(DATA){
                             y2=-dir1[1]+this.pos[i][1]
                             z2=-dir1[2]+this.pos[i][2]
                         }
-                        
+
+                        if(billboardRight){
+
+                            let pDir
+
+                            if(i===0)
+                                pDir=vec3.sub([],this.pos[i+1],this.pos[i])
+                            else if(i===this.pos.length-1)
+                                pDir=vec3.sub([],this.pos[i],this.pos[i-1])
+                            else
+                                pDir=vec3.sub([],this.pos[i+1],this.pos[i-1])
+
+                            vec3.normalize(pDir,pDir)
+
+                            let offset=vec3.cross([],pDir,billboardViewDir)
+
+                            if(!(vec3.sqrLen(offset)>=0.000001))
+                                offset=billboardRight.slice()
+
+                            vec3.normalize(offset,offset)
+                            vec3.scale(offset,offset,size)
+
+                            x1=this.pos[i][0]+offset[0]
+                            y1=this.pos[i][1]+offset[1]
+                            z1=this.pos[i][2]+offset[2]
+                            x2=this.pos[i][0]-offset[0]
+                            y2=this.pos[i][1]-offset[1]
+                            z2=this.pos[i][2]-offset[2]
+                        }
+
                         this.verts[i*14]=x1
                         this.verts[i*14+1]=y1
                         this.verts[i*14+2]=z1
@@ -30369,6 +30410,15 @@ function BeeSwarmSimulator(DATA){
                         
                     } else {
                         
+                        let billboardRight,billboardViewDir
+
+                        if(this.billboard){
+                            billboardRight=[player.viewMatrix[0],player.viewMatrix[4],player.viewMatrix[8]]
+                            vec3.normalize(billboardRight,billboardRight)
+                            billboardViewDir=[-player.viewMatrix[2],-player.viewMatrix[6],-player.viewMatrix[10]]
+                            vec3.normalize(billboardViewDir,billboardViewDir)
+                        }
+                        
                         for(let i=0;i<this.pos.length;i++){
                         
                         let x1,y1,z1,x2,y2,z2,t=(i/this.length),size=this.triangle?this.size*t:this.size,r1,g1,b1,a1,r2,g2,b2,a2
@@ -30444,7 +30494,36 @@ function BeeSwarmSimulator(DATA){
                             y2=-dir1[1]+this.pos[i][1]
                             z2=-dir1[2]+this.pos[i][2]
                         }
-                        
+
+                        if(billboardRight){
+
+                            let pDir
+
+                            if(i===0)
+                                pDir=vec3.sub([],this.pos[i+1],this.pos[i])
+                            else if(i===this.pos.length-1)
+                                pDir=vec3.sub([],this.pos[i],this.pos[i-1])
+                            else
+                                pDir=vec3.sub([],this.pos[i+1],this.pos[i-1])
+
+                            vec3.normalize(pDir,pDir)
+
+                            let offset=vec3.cross([],pDir,billboardViewDir)
+
+                            if(!(vec3.sqrLen(offset)>=0.000001))
+                                offset=billboardRight.slice()
+
+                            vec3.normalize(offset,offset)
+                            vec3.scale(offset,offset,size)
+
+                            x1=this.pos[i][0]+offset[0]
+                            y1=this.pos[i][1]+offset[1]
+                            z1=this.pos[i][2]+offset[2]
+                            x2=this.pos[i][0]-offset[0]
+                            y2=this.pos[i][1]-offset[1]
+                            z2=this.pos[i][2]-offset[2]
+                        }
+
                         out.constantTrailVerts[i*14+this.meshOffsetIndex]=x1
                         out.constantTrailVerts[i*14+1+this.meshOffsetIndex]=y1
                         out.constantTrailVerts[i*14+2+this.meshOffsetIndex]=z1
@@ -30499,6 +30578,10 @@ function BeeSwarmSimulator(DATA){
             gl.useProgram(trailRendererProgram)
             gl.uniformMatrix4fv(glCache.trail_viewMatrix,gl.FALSE,player.viewMatrix)
             
+            // Transparent trails should not occlude each other, otherwise only
+            // the first bee's conversion line survives where the lines overlap.
+            gl.depthMask(false)
+            
             for(let i in out.trails){
                 
                 out.trails[i].render()
@@ -30526,6 +30609,8 @@ function BeeSwarmSimulator(DATA){
             gl.vertexAttribPointer(glCache.trail_vertPos,3,gl.FLOAT,gl.FALSE,28,0)
             gl.vertexAttribPointer(glCache.trail_vertColor,4,gl.FLOAT,gl.FALSE,28,12)
             gl.drawElements(gl.TRIANGLES,out.constantTrailIndex.length,gl.UNSIGNED_SHORT,0)
+            
+            gl.depthMask(true)
             
         }
         
