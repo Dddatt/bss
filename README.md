@@ -27,6 +27,14 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Make message logs from the same source result in the same message log jumping back down as the most recent log.
 - [ ] Give bee conversion lines a width and height.
 - [ ] Make player lose all pollen in bag on death.
+- [ ] Interact with hive (press 'e' while on hive) to see a detailed overview of your hive.
+  - [ ] All bee's stats, beequips, etc.
+- [ ] Style all UI to have the same dual-colored borders.
+- [ ] Dropdown at very top of quest menu.
+  - [ ] Filters between regular and beesmas quests.
+  - [ ] Only shows during beesmas.
+- [ ] When beequip is equipped, equipped button text overflows out of the button.
+- [ ] Quests say "Use 1 Stump Snail" instead of "Defeat"??
 
 ## Dialogue Revamp
 
