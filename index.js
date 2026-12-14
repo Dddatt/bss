@@ -300,7 +300,9 @@ function BeeSwarmSimulator(DATA){
     // numbered from the bottom-left (1) to the top-right (50). Odd columns
     // are shifted up by half a row so the hexagons interlock.
     let HIVE_COLS=5,HIVE_ROWS=10,HIVE_MAX_SLOTS=HIVE_COLS*HIVE_ROWS,HIVE_STARTING_SLOTS=25,
-        HIVE_SLOT_X_SPACING=0.62,HIVE_SLOT_Y_SPACING=0.71
+        HIVE_SLOT_X_SPACING=0.62,HIVE_SLOT_Y_SPACING=0.71,
+        HIVE_LAYOUT_OFFSET_X=0.36,HIVE_LAYOUT_OFFSET_Y=0.2275,
+        HIVE_SLOT_BORDER_WIDTH=0.05,HIVE_SLOT_DEPTH=0.3
 
     //eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
     window.isMobile=navigator.maxTouchPoints>0
@@ -24356,11 +24358,13 @@ function BeeSwarmSimulator(DATA){
         out.hivePos=[-1.625+9,1.5,-7.5]
 
         // Position of hive slot (x,y) in the honeycomb. x is the column
-        // (0-4) and y is the row (0-9), matching the slot numbering.
+        // (0-4) and y is the row (0-9), matching the slot numbering. The
+        // offsets keep the compact honeycomb centered where the original
+        // 5x10 grid was.
         out.hiveSlotPos=function(x,y){
             return [
-                out.hivePos[0]+x*HIVE_SLOT_X_SPACING,
-                out.hivePos[1]-2.25+y*HIVE_SLOT_Y_SPACING+(x%2)*HIVE_SLOT_Y_SPACING*0.5,
+                out.hivePos[0]+HIVE_LAYOUT_OFFSET_X+x*HIVE_SLOT_X_SPACING,
+                out.hivePos[1]-2.25+HIVE_LAYOUT_OFFSET_Y+y*HIVE_SLOT_Y_SPACING+(x%2)*HIVE_SLOT_Y_SPACING*0.5,
                 out.hivePos[2]
             ]
         }
@@ -25653,6 +25657,58 @@ function BeeSwarmSimulator(DATA){
                     
                     raycastWorld.removeBody(raycastWorld.bodies[i])
                 }
+
+                // A fixed hexagon border around every slot. It is centered on
+                // the edge of the flat sheet and extends back to the bright
+                // yellow hive wall, so it never depends on the slot's contents.
+                let hiveSlotBorder=function(x,y,z,w,h){
+
+                    let [r,g,b]=COLORS.honey_normalized
+
+                    r*=0.5
+                    g*=0.5
+                    b*=0.5
+
+                    let radius=w*1.15,halfBorder=HIVE_SLOT_BORDER_WIDTH*0.5,inner=radius-halfBorder,outer=radius+halfBorder,
+                        zFront=z+0.002,zBack=z-HIVE_SLOT_DEPTH,points=[]
+
+                    for(let i=0;i<MATH.TWO_PI;i+=MATH.TWO_PI/6) points.push([Math.cos(i),Math.sin(i)])
+
+                    let addVertex=function(px,py,pz,nx,ny,nz){
+                        verts.push(px,py,pz,r,g,b,1,0,0,1,nx,ny,nz)
+                    }
+
+                    for(let i=0;i<points.length;i++){
+
+                        let p=points[i],n=points[(i+1)%points.length],
+                            pi=[inner*p[0],inner*p[1]],po=[outer*p[0],outer*p[1]],
+                            ni=[inner*n[0],inner*n[1]],no=[outer*n[0],outer*n[1]],
+                            vl=verts.length/13
+
+                        // Front ring, straddling the sheet edge.
+                        addVertex(pi[0],pi[1],zFront,0,0,1)
+                        addVertex(po[0],po[1],zFront,0,0,1)
+                        addVertex(no[0],no[1],zFront,0,0,1)
+                        addVertex(ni[0],ni[1],zFront,0,0,1)
+                        index.push(vl,vl+1,vl+2,vl,vl+2,vl+3)
+
+                        // Outer wall, down to the hive back.
+                        vl=verts.length/13
+                        addVertex(po[0],po[1],zFront,p[0],p[1],0)
+                        addVertex(po[0],po[1],zBack,p[0],p[1],0)
+                        addVertex(no[0],no[1],zBack,n[0],n[1],0)
+                        addVertex(no[0],no[1],zFront,n[0],n[1],0)
+                        index.push(vl,vl+1,vl+2,vl,vl+2,vl+3)
+
+                        // Inner wall.
+                        vl=verts.length/13
+                        addVertex(pi[0],pi[1],zFront,-p[0],-p[1],0)
+                        addVertex(ni[0],ni[1],zFront,-n[0],-n[1],0)
+                        addVertex(ni[0],ni[1],zBack,-n[0],-n[1],0)
+                        addVertex(pi[0],pi[1],zBack,-p[0],-p[1],0)
+                        index.push(vl,vl+1,vl+2,vl,vl+2,vl+3)
+                    }
+                }
                 
                 for(let y=0;y<out.hive.length;y++){
                     
@@ -25674,6 +25730,8 @@ function BeeSwarmSimulator(DATA){
                         out.hive[y][x].level=l
 
                         let slotPos=out.hiveSlotPos(x,y)
+
+                        hiveSlotBorder(slotPos[0],slotPos[1],slotPos[2],0.35,0.35)
                         
                         hiveSlot(slotPos[0],slotPos[1],slotPos[2],0.35,0.35,out.hive[y][x].type,out.hive[y][x].gifted)
                         
