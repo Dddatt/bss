@@ -10539,7 +10539,7 @@ function BeeSwarmSimulator(DATA){
 
                 this.honeyTrail=new TrailRenderer.Trail({
                     length:13,
-                    size:0.05,
+                    size:0.075,
                     color:this.type==='diamond'?[0.1,0.7,0.9,0.9]:[1,0.82,0.05,0.9],
                 })
             }
