@@ -617,7 +617,7 @@ function BeeSwarmSimulator(DATA){
     let catalogButton=document.getElementById('catalogButton')
     let settingsButton=document.getElementById('settingsButton')
     let pages=document.getElementsByClassName('uiPage')
-    let currentPage=null
+    let currentPage=null,questFilter='all'
     let questNotifications=new Set()
     let hotbarSlots=document.getElementsByClassName('hotbarSlot')
     let autoHotbarButtons=document.getElementsByClassName('autoHotbarButton')
@@ -26078,12 +26078,30 @@ function BeeSwarmSimulator(DATA){
             
             if(currentPage===1&&STATS_TICK){
                 
-                pages[1].innerHTML=out.quests.length?'':"<div style='text-align:center;font-size:17px;color:rgb(0,0,0,0.5)'><br>(You have no quests)</div>"
+                let questList=pages[1]
+                
+                if(isBeesmas){
+                    
+                    if(!document.getElementById('questFilterHeader')){
+                        
+                        pages[1].innerHTML="<div id='questFilterHeader' style='padding:5px 4px 8px'><select id='questFilterSelect' style='width:100%;padding:3px;font-size:13px;box-sizing:border-box'><option value='all'>All Quests</option><hr><option value='regular'>Regular Only</option><option value='beesmas'>Beesmas Only</option></select></div><div id='questList' style='padding-top:20px'></div>"
+                        
+                        let questFilterSelect=document.getElementById('questFilterSelect')
+                        questFilterSelect.value=questFilter
+                        questFilterSelect.onchange=function(){
+                            questFilter=questFilterSelect.value
+                        }
+                    }
+                    
+                    questList=document.getElementById('questList')
+                }
+                
+                let questListHTML='',visibleQuestCount=0
                 
                 for(let i in out.quests){
                     
                     let festiveColor=out.quests[i].isBeesmasQuest||out.quests[i].NPC==='beeBear'
-                    pages[1].innerHTML+=`<div class='uiCard' style='background-color:${out.quests[i].completed?"rgb(0,"+(Math.sin(TIME*5)*20+215)+",0)":(festiveColor?"rgb(255,0,0)":"rgb(240,240,240)")};font-size:17px;text-align:center;margin-top:-16px;border-radius:3px;margin-bottom:20px'><p style='margin-bottom:5px;${festiveColor?"background-color:rgb(35,225,70)":""}'>${out.quests[i].name}</p>${(function(){
+                    let questCard=`<div class='uiCard' style='background-color:${out.quests[i].completed?"rgb(0,"+(Math.sin(TIME*5)*20+215)+",0)":(festiveColor?"rgb(255,0,0)":"rgb(240,240,240)")};font-size:17px;text-align:center;margin-top:-16px;border-radius:3px;margin-bottom:20px'><p style='margin-bottom:5px;${festiveColor?"background-color:rgb(35,225,70)":""}'>${out.quests[i].name}</p>${(function(){
                         
                         let s='',isCompleted=true
                         
@@ -26113,8 +26131,18 @@ function BeeSwarmSimulator(DATA){
                         
                         return s+'<p style="font-size:2px"><br></p>'
                         
-                    })()}</div>`
+                    })()}`
+                    
+                    if(questFilter==='all'||questFilter==='regular'&&!out.quests[i].isBeesmasQuest||questFilter==='beesmas'&&out.quests[i].isBeesmasQuest){
+                        questListHTML+=questCard
+                        visibleQuestCount++
+                    }
                 }
+                
+                if(!visibleQuestCount)
+                    questListHTML="<div style='text-align:center;font-size:17px;color:rgb(0,0,0,0.5)'><br>"+(out.quests.length&&questFilter!=='all'?'(No quests match this filter)':'(You have no quests)')+"</div>"
+                
+                questList.innerHTML=questListHTML
             }
             
             if(currentPage===3&&TIME-player.statsStringLastUpdate>0.2){
