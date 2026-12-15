@@ -28,11 +28,10 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Make player lose all pollen in bag on death.
 - [ ] Interact with hive (press 'e' while on hive) to see a detailed overview of your hive.
   - [ ] All bee's stats, beequips, etc.
-- [ ] Style all UI to have the same dual-colored borders.
-- [ ] Dropdown at very top of quest menu.
+- [x] Dropdown at very top of quest menu.
   - [x] Filters between regular and beesmas quests.
   - [x] Only shows during beesmas.
-  - [ ] Fix up padding.
+  - [x] Fix up padding.
 - [x] When beequip is equipped, equipped button text overflows out of the button.
 - [x] Quests say "Use 1 Stump Snail" instead of "Defeat"??
 - [x] Make the middle stocking have a 25% chance to spawn a beequip token of any beequip but lump of coal.
@@ -45,7 +44,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] "Royal Jelly until" button now opens a menu.
     - [ ] Royal Jelly until specific bee type.
   - [ ] Multiple shops now has an amount text field that player can use to buy that many times.
-- [ ] Make the audio setting dropdown just like the quest filter dropdown.
+- [x] Make the audio setting dropdown just like the quest filter dropdown.
 
 ## Dialogue Revamp
 
