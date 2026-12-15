@@ -10339,6 +10339,9 @@ function BeeSwarmSimulator(DATA){
         whiteArr:[255,255,255],
         honey:[255,226,8],
         honey_normalized:[1,226/255,8/255],
+        // Mid gold between the dark empty-slot honey and the bright hive
+        // back; already used for the save-card borders.
+        hiveBorderArr:[180,160,0],
         bondArr:[240,72,218],
     }
 
@@ -25763,11 +25766,11 @@ function BeeSwarmSimulator(DATA){
             // wall. It never depends on the slot's contents.
             let addHiveSlotBorder=function(x,y,z,w,h){
 
-                let [r,g,b]=COLORS.honey_normalized
+                let [r,g,b]=COLORS.hiveBorderArr
 
-                r*=0.5
-                g*=0.5
-                b*=0.5
+                r/=255
+                g/=255
+                b/=255
 
                 let radius=w*1.15,halfBorder=HIVE_SLOT_BORDER_WIDTH*0.5,inner=radius-halfBorder,outer=radius+halfBorder,
                     zFront=z+0.002,zBack=z-HIVE_SLOT_DEPTH,points=[]
