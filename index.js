@@ -26084,7 +26084,7 @@ function BeeSwarmSimulator(DATA){
                     
                     if(!document.getElementById('questFilterHeader')){
                         
-                        pages[1].innerHTML="<div id='questFilterHeader' style='padding:3px 3px 5px'><select id='questFilterSelect' class='questFilterSelect'><option value='all'>All Quests</option><hr><option value='regular'>Regular Only</option><option value='beesmas'>Beesmas Only</option></select></div><div id='questList'></div>"
+                        pages[1].innerHTML="<div id='questFilterHeader' style='padding:3px 3px 6px'><select id='questFilterSelect' class='questFilterSelect'><option value='all'>All Quests</option><hr><option value='regular'>Regular Only</option><option value='beesmas'>Beesmas Only</option></select></div><div id='questList' style='display:flex;flex-direction:column;gap:20px'></div>"
                         
                         let questFilterSelect=document.getElementById('questFilterSelect')
                         questFilterSelect.value=questFilter
@@ -26101,7 +26101,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in out.quests){
                     
                     let festiveColor=out.quests[i].isBeesmasQuest||out.quests[i].NPC==='beeBear'
-                    let questCard=`<div class='uiCard' style='background-color:${out.quests[i].completed?"rgb(0,"+(Math.sin(TIME*5)*20+215)+",0)":(festiveColor?"rgb(255,0,0)":"rgb(240,240,240)")};font-size:17px;text-align:center;margin-top:-16px;border-radius:3px;margin-bottom:36px'><p style='margin-bottom:5px;${festiveColor?"background-color:rgb(35,225,70)":""}'>${out.quests[i].name}</p>${(function(){
+                    let questCard=`<div class='uiCard' style='background-color:${out.quests[i].completed?"rgb(0,"+(Math.sin(TIME*5)*20+215)+",0)":(festiveColor?"rgb(255,0,0)":"rgb(240,240,240)")};font-size:17px;text-align:center;margin-top:${isBeesmas?'0':'-16px'};border-radius:3px;margin-bottom:${isBeesmas?'0':'20px'}'><p style='margin-bottom:5px;${festiveColor?"background-color:rgb(35,225,70)":""}'>${out.quests[i].name}</p>${(function(){
                         
                         let s='',isCompleted=true
                         

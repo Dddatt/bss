@@ -188,6 +188,12 @@
         border-radius:8px 8px 0 0;
     }
 
+    /* The quest list spaces cards with flex gap, so the title margin must not
+       add to it. */
+    #questList > .uiCard > p:first-child {
+        margin-top:0;
+    }
+
     .saveActionButton,.beequipActionButton {
         width:52px;
         height:27px;
