@@ -20609,9 +20609,9 @@ function BeeSwarmSimulator(DATA){
                     index.push(vl,vl+1,vl+2,vl,vl+2,vl+3,vl,vl+3,vl+4,vl,vl+4,vl+5)
                 }
                 
-                addGiftedRing=function(x,y,z,w,h,r=100,g=100,b=0,innerScale=0.78){
+                addGiftedRing=function(x,y,z,w,h,r=100,g=100,b=0,thickness=HIVE_SLOT_BORDER_WIDTH){
 
-                    let vl=verts.length/13,outerX=w*1.15,outerY=h*1.15,innerX=outerX*innerScale,innerY=outerY*innerScale
+                    let vl=verts.length/13,outerX=w*1.15+thickness*0.5,outerY=h*1.15+thickness*0.5,innerX=w*1.15-thickness*0.5,innerY=h*1.15-thickness*0.5
 
                     for(let i=0;i<6;i++){
 
@@ -25696,8 +25696,9 @@ function BeeSwarmSimulator(DATA){
                         if(out.hive[y][x].type!==null){
                             
                             if(out.hive[y][x].gifted)
-                                // Just in front of the slot border (z+0.002).
-                                giftedRing(slotPos[0],slotPos[1],slotPos[2]+0.003,0.45,0.45,)
+                                // Thin outline centered on the slot edge, just
+                                // in front of the border (z+0.002).
+                                giftedRing(slotPos[0],slotPos[1],slotPos[2]+0.003,0.35,0.35,)
                                 
                             
                             let _b=new Bee(slotPos,out.hive[y][x].type,out.hive[y][x].level,out.hive[y][x].gifted,x,y,out.hive[y][x].mutation)
@@ -36081,14 +36082,14 @@ function BeeSwarmSimulator(DATA){
 
                         // Same size/shape/position as the gifted glow, one
                         // step in front, so it reads as a color change.
-                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]+0.004,0.45,0.45,0,100,0)
+                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]+0.004,0.35,0.35,0,100,0)
 
                     } else {
 
                         let slotPos=player.hiveSlotPos(player.hiveIndex[0],player.hiveIndex[1])
 
                         player.canUseItem=false
-                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]+0.004,0.45,0.45,100,0,0)
+                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]+0.004,0.35,0.35,100,0,0)
                     }
                 })
                 
