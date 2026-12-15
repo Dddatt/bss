@@ -26,8 +26,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Make Chrome's current button styling consistent for every browser.
 - [x] Make message logs from the same source result in the same message log jumping back down as the most recent log.
 - [x] Make player lose all pollen in bag on death.
-- [ ] Interact with hive (press 'e' while on hive) to see a detailed overview of your hive.
-  - [ ] All bee's stats, beequips, etc.
+- [x] Interact with hive (press 'e' while on hive) to see a detailed overview of your hive.
+  - [x] All bee's stats, beequips, etc.
 - [x] Dropdown at very top of quest menu.
   - [x] Filters between regular and beesmas quests.
   - [x] Only shows during beesmas.

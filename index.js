@@ -24395,6 +24395,15 @@ function BeeSwarmSimulator(DATA){
             maxY:7,
             minZ:out.hivePos[2]-1,
             maxZ:out.hivePos[2]+4.5,
+            isMachine:true,
+            message:'View Hive',
+            requirements:function(){
+                if(document.getElementById('hiveOverviewMenu').style.display==='block')
+                    return "You're viewing the Hive"
+            },
+            func:function(){
+                openHiveOverviewMenu()
+            }
         }
         triggers.hiveEffects.minX=ht.minX-25
         triggers.hiveEffects.maxX=ht.maxX+25
@@ -31079,6 +31088,446 @@ function BeeSwarmSimulator(DATA){
         updateNectarCondenserMenu()
     }
     document.getElementById('nectarCondenserYes').onclick=confirmNectarCondenser
+
+    const HIVE_OVERVIEW_SCALE=70,
+        HIVE_OVERVIEW_HEX_CLIP='polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)',
+        HIVE_BOND_THRESHOLDS=[0,10,50,250,750,1500,3000,6000,12500,25000,50000,100000,200000,400000,800000,1600000,3200000,6400000,12800000,25600000]
+
+    let hiveOverviewFaceCache={}
+
+    function getHiveOverviewFace(type,gifted){
+
+        let key=type+(gifted?'_gifted':'')
+
+        if(hiveOverviewFaceCache[key])
+            return hiveOverviewFaceCache[key]
+
+        let info=beeInfo[type]
+
+        if(!info)
+            return ''
+
+        let c=document.createElement('canvas')
+
+        c.width=128
+        c.height=128
+
+        c.getContext('2d').drawImage(beeCanvas,info.u*2048,info.v*2048+(gifted?GIFTED_BEE_TEXTURE_OFFSET*2048:0),128,128,0,0,128,128)
+
+        return hiveOverviewFaceCache[key]=c.toDataURL()
+    }
+
+    function getHiveOverviewLevel(slot){
+
+        if(slot.level)
+            return slot.level
+
+        let bond=slot.bond||0,level=1
+
+        for(let i=0;i<HIVE_BOND_THRESHOLDS.length;i++){
+
+            if(bond>=HIVE_BOND_THRESHOLDS[i])
+                level=Math.min(i+1,20)
+        }
+
+        return level
+    }
+
+    function getHiveOverviewBondProgress(slot){
+
+        let bond=slot.bond||0,prev=0,next=null
+
+        for(let i=0;i<HIVE_BOND_THRESHOLDS.length;i++){
+
+            if(bond>=HIVE_BOND_THRESHOLDS[i]){
+
+                prev=HIVE_BOND_THRESHOLDS[i]
+
+            } else {
+
+                next=HIVE_BOND_THRESHOLDS[i]
+                break
+            }
+        }
+
+        return {prev:prev,next:next,progress:next===null?1:Math.min(1,Math.max(0,(bond-prev)/(next-prev)))}
+    }
+
+    function formatHiveOverviewStatList(str){
+
+        if(!str)
+            return []
+
+        let list=[]
+
+        for(let entry of str.split(',')){
+
+            if(!entry)
+                continue
+
+            let oper=entry[0]==='*'?'x':entry[0]==='+'?'+':'',
+                body=entry.substr(1),
+                space=body.indexOf(' '),
+                num=space<0?body:body.substr(0,space),
+                stat=space<0?'':body.substr(space+1).replace(/\([^)]*\)/g,'')
+
+            list.push(oper+num+(stat?' '+MATH.doGrammar(stat):''))
+        }
+
+        return list
+    }
+
+    function hiveOverviewRow(label,value,valueStyle){
+
+        return "<div style='display:flex;justify-content:space-between;gap:10px;padding:5px 8px;margin-top:4px;background-color:rgb(19,49,133);border-radius:4px;font-size:14px'><span style='color:rgb(170,195,255);flex:none'>"+label+"</span><span style='font-weight:bold;text-align:right;word-break:break-word;"+(valueStyle||'')+"'>"+value+"</span></div>"
+    }
+
+    function hiveOverviewSection(title){
+
+        return "<div style='margin-top:12px;font-size:16px;font-weight:bold;color:rgb(255,215,90);border-bottom:1px solid rgb(80,110,220);padding-bottom:2px'>"+title+"</div>"
+    }
+
+    function showHiveOverviewDefault(){
+
+        let info=document.getElementById('hiveOverviewInfo')
+
+        if(!info)
+            return
+
+        info.innerHTML="<div style='display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;color:rgb(175,195,255)'><div style='font-size:24px;font-weight:bold;color:white'>Your Hive</div><div style='margin-top:10px;font-size:14px'>Hover over a bee to see its level, bond, gifted status, mutations, beequips, and more.</div></div>"
+    }
+
+    function showHiveOverviewSlot(x,y){
+
+        let container=document.getElementById('hiveOverviewInfo')
+
+        if(!container)
+            return
+
+        let slot=player.hive[y]?player.hive[y][x]:undefined
+
+        if(!slot){
+
+            showHiveOverviewDefault()
+            return
+        }
+
+        if(!slot.type){
+
+            container.innerHTML="<div style='display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;color:rgb(175,195,255)'><div style='font-size:24px;font-weight:bold;color:white'>Empty Hive Slot</div><div style='margin-top:10px;font-size:14px'>Hatch a bee here with an egg or royal jelly.</div></div>"
+            return
+        }
+
+        let type=slot.type,
+            data=beeInfo[type]||{},
+            bee=slot.bee,
+            level=getHiveOverviewLevel(slot),
+            progress=getHiveOverviewBondProgress(slot),
+            rarity=data.rarity||'common',
+            rarityColor={common:'rgb(255,255,255)',rare:'rgb(200,200,200)',epic:'rgb(255,220,0)',legendary:'rgb(0,200,255)',mythic:'rgb(255,0,255)',event:'rgb(100,230,0)'}[rarity]||'rgb(255,255,255)',
+            html=''
+
+        html+="<div style='display:flex;gap:12px;align-items:center'>"
+        html+="<img src='"+getHiveOverviewFace(type,slot.gifted)+"' style='width:88px;height:88px;border-radius:8px;background-color:rgb(10,20,70);flex:none'>"
+        html+="<div style='min-width:0'><div style='font-size:24px;font-weight:bold;line-height:1.1'>"+(slot.gifted?'Gifted ':'')+MATH.doGrammar(type)+" Bee</div>"
+        html+="<div style='font-size:13px;color:"+rarityColor+";margin-top:3px'>"+MATH.doGrammar(rarity)+" · "+MATH.doGrammar(data.color||'white')+"</div>"
+        html+="<div style='font-size:13px;color:rgb(175,195,255);margin-top:2px'>Level "+level+(progress.next===null?" · Max level":" · "+MATH.addCommas(progress.next+'')+" bond to next level")+"</div></div></div>"
+
+        html+=hiveOverviewRow('Level',level)
+        html+=hiveOverviewRow('Bond',MATH.addCommas((slot.bond||0)+'')+(progress.next===null?'':' / '+MATH.addCommas(progress.next+'')))
+        html+="<div style='margin-top:4px;height:9px;background-color:rgb(10,25,90);border-radius:5px;overflow:hidden'><div style='height:100%;width:"+Math.round(progress.progress*100)+"%;background-color:rgb(255,210,60)'></div></div>"
+
+        html+=hiveOverviewSection('Status')
+        html+=hiveOverviewRow('Gifted',slot.gifted?"<span style='color:rgb(255,215,90)'>⭐ Gifted</span>":"Not gifted")
+        html+=hiveOverviewRow('Mutation',slot.mutation?"<span style='color:rgb(120,240,140)'>☢️ "+(slot.mutation.oper==='*'?'x':slot.mutation.oper)+slot.mutation.num+' '+MATH.doGrammar(slot.mutation.stat)+"</span>":"None")
+        html+=hiveOverviewRow('Beequip',slot.beequip?MATH.doGrammar(slot.beequip.type):'None')
+        html+=hiveOverviewRow('Radioactive',slot.radioactive>0?"<span style='color:rgb(240,220,60)'>☢️ "+MATH.doTime(slot.radioactive+'')+"</span>":'No')
+
+        html+=hiveOverviewSection('Bee Stats')
+
+        if(bee){
+
+            let stats=[['Attack',bee.attack],['Gather',bee.gatherAmount+' pollen / '+bee.gatherSpeed+'s'],['Convert',bee.convertAmount+' honey / '+bee.convertSpeed+'s'],['Speed',bee.speed],['Energy',bee.maxEnergy],['Ability Rate','x'+(bee.abilityRate||1).toFixed(2)]]
+
+            for(let i=0;i<stats.length;i++)
+                html+=hiveOverviewRow(stats[i][0],typeof stats[i][1]==='number'?Math.round(stats[i][1]*100)/100:stats[i][1])
+
+        } else {
+
+            html+=hiveOverviewRow('Gather',(data.gatherAmount||0)+' pollen / '+(data.gatherSpeed||0)+'s')
+            html+=hiveOverviewRow('Convert',(data.convertAmount||0)+' honey / '+(data.convertSpeed||0)+'s')
+            html+=hiveOverviewRow('Attack',data.attack||0)
+            html+=hiveOverviewRow('Energy',data.energy||0)
+        }
+
+        let tokens=[]
+
+        if(data.tokens)
+            tokens.push(...data.tokens)
+
+        if(data.attackTokens)
+            tokens.push(...data.attackTokens)
+
+        tokens=[...new Set(tokens.map(function(t){return t.replace('*','')}))]
+
+        if(tokens.length){
+
+            html+=hiveOverviewSection('Abilities')
+
+            for(let i=0;i<tokens.length;i++)
+                html+="<span style='display:inline-block;background-color:rgb(19,49,133);border-radius:4px;padding:2px 7px;margin:4px 4px 0 0;font-size:13px'>"+MATH.doGrammar(tokens[i])+"</span>"
+        }
+
+        if(data.giftedHiveBonus){
+
+            let g=data.giftedHiveBonus,
+                bonus=g.stat.split(',').map(function(s){return (g.oper==='*'?'x':g.oper)+(g.oper==='*'?g.num:(g.num*100)+'%')+' '+MATH.doGrammar(s)}).join('<br>')
+
+            html+=hiveOverviewSection('Gifted Hive Bonus')
+            html+="<div style='font-size:14px;margin-top:5px;color:rgb(255,225,120);line-height:1.4'>"+bonus+"</div>"
+        }
+
+        if(data.favoriteTreat)
+            html+=hiveOverviewRow('Favorite Treat',MATH.doGrammar(data.favoriteTreat))
+
+        if(slot.beequip){
+
+            let beequip=slot.beequip,
+                beequipData=beequips[beequip.type]||{},
+                beeStats=formatHiveOverviewStatList(beequip.stats?beequip.stats.bee:''),
+                playerStats=formatHiveOverviewStatList(beequip.stats?beequip.stats.player:'')
+
+            html+=hiveOverviewSection('Beequip Details')
+            html+=hiveOverviewRow('Item',MATH.doGrammar(beequip.type))
+            html+=hiveOverviewRow('Level',beequipData.level||1)
+            html+=hiveOverviewRow('Potential',(beequip.potential||0)+' / 5')
+            html+=hiveOverviewRow('Waxes',(beequip.waxes||[]).length)
+
+            if(beeStats.length){
+
+                html+="<div style='font-size:13px;margin-top:6px;color:rgb(170,195,255)'>Bee stats</div>"
+
+                for(let i=0;i<beeStats.length;i++)
+                    html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• "+beeStats[i]+"</div>"
+            }
+
+            if(playerStats.length){
+
+                html+="<div style='font-size:13px;margin-top:6px;color:rgb(170,195,255)'>Player stats</div>"
+
+                for(let i=0;i<playerStats.length;i++)
+                    html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• "+playerStats[i]+"</div>"
+            }
+        }
+
+        if(data.description)
+            html+="<div style='margin-top:10px;font-size:13px;line-height:1.35;color:rgb(200,215,255);font-style:italic'>"+data.description+"</div>"
+
+        container.innerHTML=html
+        container.scrollTop=0
+    }
+
+    function updateHiveOverviewSubtitle(){
+
+        let total=0,bees=0,gifted=0,mutated=0,beequipped=0,radioactive=0
+
+        for(let y=0;y<player.hive.length;y++){
+
+            let row=player.hive[y]
+
+            if(!row)
+                continue
+
+            for(let x=0;x<row.length;x++){
+
+                let slot=row[x]
+
+                total++
+
+                if(!slot||!slot.type)
+                    continue
+
+                bees++
+
+                if(slot.gifted) gifted++
+                if(slot.mutation) mutated++
+                if(slot.beequip) beequipped++
+                if(slot.radioactive>0) radioactive++
+            }
+        }
+
+        document.getElementById('hiveOverviewSubtitle').textContent=bees+' / '+total+' slots filled  ·  '+gifted+' gifted  ·  '+mutated+' mutated  ·  '+beequipped+' beequipped'+(radioactive?'  ·  '+radioactive+' radioactive':'')
+    }
+
+    function buildHiveOverviewGrid(){
+
+        let grid=document.getElementById('hiveOverviewGrid')
+
+        if(!grid)
+            return
+
+        grid.innerHTML=''
+
+        let rows=player.hive.length,cols=0
+
+        for(let y=0;y<rows;y++)
+            cols=Math.max(cols,player.hive[y]?player.hive[y].length:0)
+
+        if(!rows||!cols)
+            return
+
+        let scale=HIVE_OVERVIEW_SCALE,
+            xSpacing=HIVE_SLOT_X_SPACING*scale,
+            ySpacing=HIVE_SLOT_Y_SPACING*scale,
+            hexWidth=(HIVE_SLOT_X_SPACING/1.5*2)*scale,
+            hexHeight=hexWidth*Math.sqrt(3)/2,
+            padding=2
+
+        grid.style.width=((cols-1)*xSpacing+hexWidth+padding*2)+'px'
+        grid.style.height=((rows-1)*ySpacing+ySpacing*0.5+hexHeight+padding*2)+'px'
+
+        for(let y=0;y<rows;y++){
+
+            let row=player.hive[y]
+
+            if(!row)
+                continue
+
+            for(let x=0;x<row.length;x++){
+
+                let slot=row[x]
+
+                if(!slot)
+                    continue
+
+                let empty=!slot.type,
+                    borderColor=empty?'rgb(35,55,140)':slot.gifted?'rgb(255,205,40)':'rgb(90,120,230)',
+                    cell=document.createElement('div')
+
+                cell.style.position='absolute'
+                cell.style.left=(padding+x*xSpacing)+'px'
+                cell.style.top=(padding+(rows-1-y)*ySpacing+(x%2?0:ySpacing*0.5))+'px'
+                cell.style.width=hexWidth+'px'
+                cell.style.height=hexHeight+'px'
+                cell.style.cursor='pointer'
+                cell.style.transition='transform 0.08s'
+                cell.style.transformOrigin='center'
+                cell.title=empty?'Empty hive slot':MATH.doGrammar(slot.type)+' Bee'
+
+                let hex=document.createElement('div')
+
+                hex.style.position='absolute'
+                hex.style.inset='0'
+                hex.style.clipPath=HIVE_OVERVIEW_HEX_CLIP
+                hex.style.backgroundColor=borderColor
+
+                let inner=document.createElement('div')
+
+                inner.style.position='absolute'
+                inner.style.inset='3px'
+                inner.style.clipPath=HIVE_OVERVIEW_HEX_CLIP
+                inner.style.backgroundColor=empty?'rgb(14,24,75)':'rgb(8,16,60)'
+                inner.style.overflow='hidden'
+
+                if(empty){
+
+                    inner.innerHTML="<div style='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgb(60,85,170);font-size:16px'>•</div>"
+
+                } else {
+
+                    let face=getHiveOverviewFace(slot.type,slot.gifted)
+
+                    if(face){
+
+                        let img=document.createElement('img')
+
+                        img.src=face
+                        img.draggable=false
+                        img.style.position='absolute'
+                        img.style.width=(hexWidth-6)+'px'
+                        img.style.height=(hexWidth-6)+'px'
+                        img.style.left='0px'
+                        img.style.top=((hexHeight-6-(hexWidth-6))*0.5)+'px'
+                        inner.appendChild(img)
+                    }
+                }
+
+                hex.appendChild(inner)
+                cell.appendChild(hex)
+
+                let badges=[]
+
+                if(!empty&&slot.gifted) badges.push(['★','rgb(255,205,40)','right','top'])
+                if(!empty&&slot.mutation) badges.push(['☢','rgb(70,225,110)','left','top'])
+                if(!empty&&slot.beequip) badges.push(['◆','rgb(90,170,255)','right','bottom'])
+                if(!empty&&slot.radioactive>0) badges.push(['☢','rgb(240,220,60)','left','bottom'])
+
+                for(let i=0;i<badges.length;i++){
+
+                    let b=badges[i],badge=document.createElement('div')
+
+                    badge.textContent=b[0]
+                    badge.style.position='absolute'
+                    badge.style[b[2]]='-3px'
+                    badge.style[b[3]]='-3px'
+                    badge.style.width='14px'
+                    badge.style.height='14px'
+                    badge.style.lineHeight='14px'
+                    badge.style.borderRadius='50%'
+                    badge.style.backgroundColor=b[1]
+                    badge.style.color='rgb(0,0,0)'
+                    badge.style.fontSize='10px'
+                    badge.style.fontWeight='bold'
+                    badge.style.textAlign='center'
+                    badge.style.pointerEvents='none'
+                    badge.style.zIndex='2'
+
+                    cell.appendChild(badge)
+                }
+
+                cell.onmouseenter=function(){
+
+                    hex.style.backgroundColor='rgb(255,255,255)'
+                    cell.style.zIndex='20'
+                    cell.style.transform='scale(1.1)'
+                    showHiveOverviewSlot(x,y)
+                }
+
+                cell.onmouseleave=function(){
+
+                    hex.style.backgroundColor=borderColor
+                    cell.style.zIndex=''
+                    cell.style.transform=''
+                }
+
+                cell.onclick=function(){
+
+                    showHiveOverviewSlot(x,y)
+                }
+
+                grid.appendChild(cell)
+            }
+        }
+    }
+
+    function openHiveOverviewMenu(){
+
+        if(document.exitPointerLock)
+            document.exitPointerLock()
+
+        document.getElementById('hiveOverviewMenu').style.display='block'
+
+        buildHiveOverviewGrid()
+        updateHiveOverviewSubtitle()
+        showHiveOverviewDefault()
+    }
+
+    function closeHiveOverviewMenu(){
+
+        document.getElementById('hiveOverviewMenu').style.display='none'
+    }
+
+    document.getElementById('hiveOverviewX').onclick=closeHiveOverviewMenu
 
     function collectLinkedTokens(){
 
