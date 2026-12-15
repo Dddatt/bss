@@ -30,13 +30,15 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] All bee's stats, beequips, etc.
 - [ ] Style all UI to have the same dual-colored borders.
 - [ ] Dropdown at very top of quest menu.
-  - [ ] Filters between regular and beesmas quests.
-  - [ ] Only shows during beesmas.
+  - [x] Filters between regular and beesmas quests.
+  - [x] Only shows during beesmas.
+  - [ ] Fix up padding.
 - [x] When beequip is equipped, equipped button text overflows out of the button.
 - [x] Quests say "Use 1 Stump Snail" instead of "Defeat"??
 - [x] Make the middle stocking have a 25% chance to spawn a beequip token of any beequip but lump of coal.
 - [ ] Hive combos?
-  - [ ] Overhaul hive slot positioning so they follow the pattern the original game uses.
+  - [x] Overhaul hive slot positioning so they follow the pattern the original game uses.
+  - [ ] Fix up border highlights.
 - [ ] Improve mobile.
 
 ## Dialogue Revamp
