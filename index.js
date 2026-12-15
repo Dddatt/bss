@@ -25775,7 +25775,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i=0;i<6;i++) points.push([Math.cos(i*MATH.TWO_PI/6),Math.sin(i*MATH.TWO_PI/6)])
 
                 let addVertex=function(px,py,pz,nx,ny,nz){
-                    verts.push(px,py,pz,r,g,b,1,0,0,1,nx,ny,nz)
+                    verts.push(x+px,y+py,pz,r,g,b,1,0,0,1,nx,ny,nz)
                 }
 
                 for(let i=0;i<points.length;i++){
