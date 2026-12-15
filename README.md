@@ -45,7 +45,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] "Royal Jelly until" button now opens a menu.
     - [ ] Royal Jelly until specific bee type.
   - [ ] Multiple shops now has an amount text field that player can use to buy that many times.
-- [ ] Make the audio setting and royal jelly choice setting dropdowns just like the quest filter dropdown.
+- [ ] Make the audio setting dropdown just like the quest filter dropdown.
 
 ## Dialogue Revamp
 
