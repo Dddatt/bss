@@ -20609,19 +20609,28 @@ function BeeSwarmSimulator(DATA){
                     index.push(vl,vl+1,vl+2,vl,vl+2,vl+3,vl,vl+3,vl+4,vl,vl+4,vl+5)
                 }
                 
-                addGiftedRing=function(x,y,z,w,h,r=100,g=100,b=0){
-                    
-                    let vl=verts.length/13
-                    
-                    for(let i=0;i<MATH.TWO_PI;i+=MATH.TWO_PI/6){
-                        let dx=Math.cos(i),dy=Math.sin(i)
+                addGiftedRing=function(x,y,z,w,h,r=100,g=100,b=0,innerScale=0.78){
+
+                    let vl=verts.length/13,outerX=w*1.15,outerY=h*1.15,innerX=outerX*innerScale,innerY=outerY*innerScale
+
+                    for(let i=0;i<6;i++){
+
+                        let p=[Math.cos(i*MATH.TWO_PI/6),Math.sin(i*MATH.TWO_PI/6)],
+                            n=[Math.cos((i+1)*MATH.TWO_PI/6),Math.sin((i+1)*MATH.TWO_PI/6)],
+                            pi=[innerX*p[0],innerY*p[1]],po=[outerX*p[0],outerY*p[1]],
+                            ni=[innerX*n[0],innerY*n[1]],no=[outerX*n[0],outerY*n[1]]
+
                         verts.push(
-                            
-                            x-w*dx*1.15,y-h*dy*1.15,z,r,g,b,1,0,0,1,0,0,1,
+                            x+pi[0],y+pi[1],z,r,g,b,1,0,0,1,0,0,1,
+                            x+po[0],y+po[1],z,r,g,b,1,0,0,1,0,0,1,
+                            x+no[0],y+no[1],z,r,g,b,1,0,0,1,0,0,1,
+                            x+ni[0],y+ni[1],z,r,g,b,1,0,0,1,0,0,1,
                         )
+
+                        index.push(vl,vl+1,vl+2,vl,vl+2,vl+3)
+
+                        vl+=4
                     }
-                    
-                    index.push(vl,vl+1,vl+2,vl,vl+2,vl+3,vl,vl+3,vl+4,vl,vl+4,vl+5)
                 }
                 
                 addStar=function(x,y,z,innerRad,outerRad,thickness,depth,r,g,b,la=0.75,lb=0.25,rx=0,ry=0,rz=0){
@@ -25687,7 +25696,8 @@ function BeeSwarmSimulator(DATA){
                         if(out.hive[y][x].type!==null){
                             
                             if(out.hive[y][x].gifted)
-                                giftedRing(slotPos[0],slotPos[1],slotPos[2]-0.2,0.45,0.45,)
+                                // Just in front of the slot border (z+0.002).
+                                giftedRing(slotPos[0],slotPos[1],slotPos[2]+0.003,0.45,0.45,)
                                 
                             
                             let _b=new Bee(slotPos,out.hive[y][x].type,out.hive[y][x].level,out.hive[y][x].gifted,x,y,out.hive[y][x].mutation)
@@ -36069,14 +36079,16 @@ function BeeSwarmSimulator(DATA){
 
                         let slotPos=player.hiveSlotPos(player.hiveIndex[0],player.hiveIndex[1])
 
-                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]-0.075,0.45,0.45,0,100,0)
+                        // Same size/shape/position as the gifted glow, one
+                        // step in front, so it reads as a color change.
+                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]+0.004,0.45,0.45,0,100,0)
 
                     } else {
 
                         let slotPos=player.hiveSlotPos(player.hiveIndex[0],player.hiveIndex[1])
 
                         player.canUseItem=false
-                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]-0.075,0.45,0.45,100,0,0)
+                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]+0.004,0.45,0.45,100,0,0)
                     }
                 })
                 
