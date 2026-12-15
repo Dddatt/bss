@@ -37,6 +37,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Make the middle stocking have a 25% chance to spawn a beequip token of any beequip but lump of coal.
 - [ ] Hive combos?
   - [ ] Overhaul hive slot positioning so they follow the pattern the original game uses.
+- [ ] Improve mobile.
 
 ## Dialogue Revamp
 
