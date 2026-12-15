@@ -128,7 +128,7 @@
         -moz-appearance:none;
         outline:none;
         cursor:pointer;
-        background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M4%207l4-4%204%204'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Cpath%20d='M4%209l4%204%204-4'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M4%206l4-4%204%204'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Cpath%20d='M4%2010l4%204%204-4'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
         background-repeat:no-repeat;
         background-position:right 6px center;
         background-size:14px 14px;
@@ -140,6 +140,29 @@
 
     .questFilterSelect:hover {
         filter:brightness(90%);
+    }
+
+    /* Audio setting dropdown. It keeps the settings button look and only adds
+       the room and chevron for the native dropdown. */
+    .audioSelect {
+        display:block;
+        width:100%;
+        box-sizing:border-box;
+        padding:2px 26px 2px 6px;
+        text-align:center;
+        text-align-last:center;
+        appearance:none;
+        -webkit-appearance:none;
+        -moz-appearance:none;
+        outline:none;
+        background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M4%206l4-4%204%204'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Cpath%20d='M4%2010l4%204%204-4'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat:no-repeat;
+        background-position:right 6px center;
+        background-size:14px 14px;
+    }
+
+    .audioSelect::-ms-expand {
+        display:none;
     }
 
     /* Inset card border so item/entry containers keep their existing sizes.
@@ -4820,7 +4843,12 @@
         <div class="settingsButton" style="margin-top:10px;font-size:15px;" id="togglePollenText"></div>
         <div class="settingsButton" style="margin-top:5px;font-size:15px;" id="togglePollenAbv"></div>
         <div class="settingsButton" style="margin-top:5px;font-size:15px;" id="toggleLowGraph"></div>
-        <div class="settingsButton" style="margin-top:5px;font-size:15px;" id="toggleAudio"></div>
+        <select class="settingsButton audioSelect" style="margin-top:5px;font-size:15px;" id="toggleAudio">
+            <option value="On">Audio: On</option>
+            <option value="Music Only">Audio: Music Only</option>
+            <option value="SFX Only">Audio: SFX Only</option>
+            <option value="Off">Audio: Off</option>
+        </select>
         <div class="settingsField" style="margin-top:5px;font-size:15px;">Sensitivity: <input id='sensitivitySetting' type='number' value='10' min='0' max='100' style='background-color:rgb(255,255,255,0.5);padding-left:4px;width:40px;transform:scale(0.8,0.8);font-family:comic sans ms'></input></div>
 
         <div style='font-size:17px;text-align:center;margin-top:10px'>Statistics</div>

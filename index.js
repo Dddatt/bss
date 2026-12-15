@@ -874,8 +874,8 @@ function BeeSwarmSimulator(DATA){
                 togglePollenAbv.style.color=player.extraInfo.enablePollenAbv?'rgb(0,150,0)':'rgb(180,0,0)'
                 toggleLowGraph.innerHTML='Ugly Graphics: '+(player.extraInfo.enableLowGraph?'On':'Off')
                 toggleLowGraph.style.color=player.extraInfo.enableLowGraph?'rgb(0,150,0)':'rgb(180,0,0)'
-                toggleAudio.innerHTML='Audio: '+player.extraInfo.audioSetting
-                toggleAudio.style.color=player.extraInfo.audioSetting==='On'?'rgb(0,150,0)':player.extraInfo.audioSetting==='SFX Only'?'rgb(180,100,0)':'rgb(180,0,0)'
+                toggleAudio.value=player.extraInfo.audioSetting
+                toggleAudio.style.color=player.extraInfo.audioSetting==='On'?'rgb(0,150,0)':player.extraInfo.audioSetting==='Off'?'rgb(180,0,0)':'rgb(180,100,0)'
             }
             
             re()
@@ -898,8 +898,8 @@ function BeeSwarmSimulator(DATA){
                 },50)
             }
 
-            document.getElementById('toggleAudio').onclick=function(){
-                player.extraInfo.audioSetting={On:'SFX Only','SFX Only':'Off',Off:'On'}[player.extraInfo.audioSetting]
+            document.getElementById('toggleAudio').onchange=function(){
+                player.extraInfo.audioSetting=toggleAudio.value
                 applyAudioSetting()
                 re()
             }
@@ -26084,7 +26084,7 @@ function BeeSwarmSimulator(DATA){
                     
                     if(!document.getElementById('questFilterHeader')){
                         
-                        pages[1].innerHTML="<div id='questFilterHeader' style='padding:3px 3px 6px'><select id='questFilterSelect' class='questFilterSelect'><option value='all'>All Quests</option><hr><option value='regular'>Regular Only</option><option value='beesmas'>Beesmas Only</option></select></div><div id='questList' style='padding:16px 3px 0'></div>"
+                        pages[1].innerHTML="<div id='questFilterHeader' style='padding:3px 3px 5px'><select id='questFilterSelect' class='questFilterSelect'><option value='all'>All Quests</option><hr><option value='regular'>Regular Only</option><option value='beesmas'>Beesmas Only</option></select></div><div id='questList'></div>"
                         
                         let questFilterSelect=document.getElementById('questFilterSelect')
                         questFilterSelect.value=questFilter
@@ -26122,7 +26122,7 @@ function BeeSwarmSimulator(DATA){
                                 progressText=isNectarTime?MATH.doTime(amountDone*(req[0].indexOf('hoursOf')===0?3600:60)):MATH.addCommas(Math.floor(amountDone).toString()),
                                 c=MATH.doStatGrammar(req[0])+' '+MATH.addCommas(req[1].toString())+' '+(req[1]>1&&MATH.doStatGrammar(req[0])==='Defeat'?MATH.doPlural(MATH.doGrammar(req[0])):MATH.doGrammar(req[0]))+'<br>('+progressText
 
-                            s+="<div style='border-radius:3px;width:190px;margin-top:0px;margin-bottom:5px;background-color:"+(festiveColor?"rgb(255,80,80)":"rgb(255,0,0)")+";color:black;font-family:calibri;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:"+(190-Math.min((amountDone/req[1])*190,190))+"px;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:0px;bottom:0px'>"+c+")</div><u style='color:rgb(0,0,0,0)'>"+c+"</u></div>"
+                            s+="<div style='border-radius:3px;width:calc(100% - 10px);margin-top:0px;margin-bottom:5px;background-color:"+(festiveColor?"rgb(255,80,80)":"rgb(255,0,0)")+";color:black;font-family:calibri;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:"+(100-Math.min((amountDone/req[1])*100,100))+"%;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:0px;bottom:0px'>"+c+")</div><u style='color:rgb(0,0,0,0)'>"+c+"</u></div>"
                             
                         }
                         
@@ -26138,9 +26138,6 @@ function BeeSwarmSimulator(DATA){
                         visibleQuestCount++
                     }
                 }
-                
-                if(isBeesmas)
-                    questList.style.paddingTop=visibleQuestCount?'16px':'0'
                 
                 if(!visibleQuestCount)
                     questListHTML="<div style='text-align:center;font-size:17px;color:rgb(0,0,0,0.5)'><br>"+(out.quests.length&&questFilter!=='all'?'(No quests match this filter)':'(You have no quests)')+"</div>"
@@ -30853,7 +30850,7 @@ function BeeSwarmSimulator(DATA){
     window.addEventListener('pointerdown',unlockEffectSounds)
     window.addEventListener('keydown',unlockEffectSounds)
 
-    if(player.extraInfo.audioSetting!=='Off'){
+    if(player.extraInfo.audioSetting!=='Off'&&player.extraInfo.audioSetting!=='Music Only'){
 
         if(document.readyState==='complete')
             preloadEffectSounds()
@@ -30863,7 +30860,7 @@ function BeeSwarmSimulator(DATA){
 
     function playEffectSound(fileName,pos,folder='token'){
 
-        if(player.extraInfo.audioSetting==='Off')
+        if(player.extraInfo.audioSetting==='Off'||player.extraInfo.audioSetting==='Music Only')
             return
 
         if(pos){
@@ -35060,7 +35057,7 @@ function BeeSwarmSimulator(DATA){
         }
         
         player.extraInfo=save.extraInfo||player.extraInfo
-        if(['On','SFX Only','Off'].indexOf(player.extraInfo.audioSetting)<0)
+        if(['On','Music Only','SFX Only','Off'].indexOf(player.extraInfo.audioSetting)<0)
             player.extraInfo.audioSetting='On'
         player.honey=save.honey
         player.pollen=save.pollen
@@ -35639,7 +35636,7 @@ function BeeSwarmSimulator(DATA){
             return
         }
 
-        if(player.extraInfo.audioSetting==='On'&&backgroundMusicUnlocked&&!document.hidden&&backgroundMusic.paused&&!backgroundMusicTransitionInProgress){
+        if((player.extraInfo.audioSetting==='On'||player.extraInfo.audioSetting==='Music Only')&&backgroundMusicUnlocked&&!document.hidden&&backgroundMusic.paused&&!backgroundMusicTransitionInProgress){
 
             let resumePromise=backgroundMusicContext.resume()
 
@@ -35695,12 +35692,12 @@ function BeeSwarmSimulator(DATA){
 
     function applyAudioSetting(){
 
-        if(player.extraInfo.audioSetting!=='Off'){
+        if(player.extraInfo.audioSetting!=='Off'&&player.extraInfo.audioSetting!=='Music Only'){
 
             preloadEffectSounds()
         }
 
-        if(player.extraInfo.audioSetting==='On'){
+        if(player.extraInfo.audioSetting==='On'||player.extraInfo.audioSetting==='Music Only'){
 
             playBackgroundMusic()
 
