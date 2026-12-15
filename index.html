@@ -188,9 +188,9 @@
         border-radius:8px 8px 0 0;
     }
 
-    /* The quest list spaces cards with flex gap, so the title margin must not
-       add to it. */
-    #questList > .uiCard > p:first-child {
+    /* The quest card title has a default top margin that used to be cancelled
+       by a negative card margin. Zero it instead so the 20px card gap is real. */
+    .questsPage .uiCard > p:first-child {
         margin-top:0;
     }
 
