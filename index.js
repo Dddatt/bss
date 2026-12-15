@@ -26067,9 +26067,9 @@ function BeeSwarmSimulator(DATA){
                 itemBeingDraggedIcon.style.top=user.mouseY+'px'
 
                 if(out.itemDragging)
-                    itemBeingDraggedIcon.innerHTML=itemSVGCode[out.itemDragging].replace('SCALE','scale(1.2,1.2)')
+                    itemBeingDraggedIcon.innerHTML=itemSVGCode[out.itemDragging].replace('SCALE','scale(0.6,0.6)')
                 else{
-                    itemBeingDraggedIcon.innerHTML=beequipSVGCode[out.beequipDragging.type].replace('SCALE','scale(1.4,1.4)')
+                    itemBeingDraggedIcon.innerHTML=beequipSVGCode[out.beequipDragging.type].replace('SCALE','scale(0.7,0.7)')
                     itemBeingDraggedIcon.style.left=(user.mouseX+115)+'px'
                     itemBeingDraggedIcon.style.top=(user.mouseY+40)+'px'
                 }
