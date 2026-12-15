@@ -26084,7 +26084,7 @@ function BeeSwarmSimulator(DATA){
                     
                     if(!document.getElementById('questFilterHeader')){
                         
-                        pages[1].innerHTML="<div id='questFilterHeader' style='padding:5px 4px 8px'><select id='questFilterSelect' style='width:100%;padding:3px;font-size:13px;box-sizing:border-box'><option value='all'>All Quests</option><hr><option value='regular'>Regular Only</option><option value='beesmas'>Beesmas Only</option></select></div><div id='questList' style='padding-top:20px'></div>"
+                        pages[1].innerHTML="<div id='questFilterHeader' style='padding:3px 3px 6px'><select id='questFilterSelect' class='questFilterSelect'><option value='all'>All Quests</option><hr><option value='regular'>Regular Only</option><option value='beesmas'>Beesmas Only</option></select></div><div id='questList' style='padding:16px 3px 0'></div>"
                         
                         let questFilterSelect=document.getElementById('questFilterSelect')
                         questFilterSelect.value=questFilter
@@ -26138,6 +26138,9 @@ function BeeSwarmSimulator(DATA){
                         visibleQuestCount++
                     }
                 }
+                
+                if(isBeesmas)
+                    questList.style.paddingTop=visibleQuestCount?'16px':'0'
                 
                 if(!visibleQuestCount)
                     questListHTML="<div style='text-align:center;font-size:17px;color:rgb(0,0,0,0.5)'><br>"+(out.quests.length&&questFilter!=='all'?'(No quests match this filter)':'(You have no quests)')+"</div>"
