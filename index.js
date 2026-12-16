@@ -5051,7 +5051,7 @@ function BeeSwarmSimulator(DATA){
                     
                     if(!fieldInfo[params.field].haze.start){
                         
-                        objects.explosions.push(new BoxExplosion({col:[1,1,0],pos:[(fieldInfo[params.field].width-1)*0.5+fieldInfo[params.field].x,fieldInfo[params.field].y+0.75,(fieldInfo[params.field].length-1)*0.5+fieldInfo[params.field].z],life:30,speed:0.1,aftershock:0,maxAlpha:0.15,height:8,width:fieldInfo[params.field].width,length:fieldInfo[params.field].length}))
+                        objects.explosions.push(new BoxExplosion({pos:[(fieldInfo[params.field].width-1)*0.5+fieldInfo[params.field].x,fieldInfo[params.field].y+0.75,(fieldInfo[params.field].length-1)*0.5+fieldInfo[params.field].z],life:30,speed:0.1,aftershock:0,maxAlpha:0.15,height:8,width:fieldInfo[params.field].width,length:fieldInfo[params.field].length}))
                         
                     }
                     
@@ -11896,10 +11896,9 @@ function BeeSwarmSimulator(DATA){
             
             meshes.box_explosions.instanceData.push(
                 this.params.pos[0],this.params.pos[1],this.params.pos[2],
-                this.params.col[0],this.params.col[1],this.params.col[2],
+                this.params.width,this.params.length,0,
                 Math.min(this.params.life*this.lifespan,this.maxAlpha),
-                -this.size,this.params.height,
-                this.params.width,this.params.length
+                -this.size,this.params.height
             )
             
             return this.params.life<=0
@@ -20356,8 +20355,7 @@ function BeeSwarmSimulator(DATA){
         gl.enableVertexAttribArray(glCache.explosion_instanceColor)
         glCache.explosion_instanceScale=gl.getAttribLocation(explosionRendererProgram,'instance_scale')
         gl.enableVertexAttribArray(glCache.explosion_instanceScale)
-        glCache.explosion_instanceScaleXZ=gl.getAttribLocation(explosionRendererProgram,'instance_scaleXZ')
-        gl.vertexAttrib2f(glCache.explosion_instanceScaleXZ,1,1)
+        glCache.explosion_hazeMode=gl.getUniformLocation(explosionRendererProgram,'hazeMode')
         glCache.explosion_viewMatrix=gl.getUniformLocation(explosionRendererProgram,'viewMatrix')
         
         glCache.text_vertPos=gl.getAttribLocation(textRendererProgram,'vertPos')
@@ -36950,15 +36948,12 @@ function BeeSwarmSimulator(DATA){
         
         gl.bindBuffer(gl.ARRAY_BUFFER,meshes.box_explosions.instanceBuffer)
         gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(meshes.box_explosions.instanceData),gl.DYNAMIC_DRAW)
-        gl.vertexAttribPointer(glCache.explosion_instancePos,3,gl.FLOAT,gl.FLASE,44,0)
-        gl.vertexAttribPointer(glCache.explosion_instanceColor,4,gl.FLOAT,gl.FLASE,44,12)
-        gl.vertexAttribPointer(glCache.explosion_instanceScale,2,gl.FLOAT,gl.FLASE,44,28)
-        gl.enableVertexAttribArray(glCache.explosion_instanceScaleXZ)
-        gl.vertexAttribPointer(glCache.explosion_instanceScaleXZ,2,gl.FLOAT,gl.FLASE,44,36)
-        gl.vertexAttribDivisor(glCache.explosion_instanceScaleXZ,1)
-        gl.drawElementsInstanced(gl.TRIANGLES,meshes.box_explosion.indexAmount,gl.UNSIGNED_SHORT,0,meshes.box_explosions.instanceData.length*MATH.INV_11)
-        gl.disableVertexAttribArray(glCache.explosion_instanceScaleXZ)
-        gl.vertexAttribDivisor(glCache.explosion_instanceScaleXZ,0)
+        gl.vertexAttribPointer(glCache.explosion_instancePos,3,gl.FLOAT,gl.FLASE,36,0)
+        gl.vertexAttribPointer(glCache.explosion_instanceColor,4,gl.FLOAT,gl.FLASE,36,12)
+        gl.vertexAttribPointer(glCache.explosion_instanceScale,2,gl.FLOAT,gl.FLASE,36,28)
+        gl.uniform1f(glCache.explosion_hazeMode,1)
+        gl.drawElementsInstanced(gl.TRIANGLES,meshes.box_explosion.indexAmount,gl.UNSIGNED_SHORT,0,meshes.box_explosions.instanceData.length*MATH.INV_9)
+        gl.uniform1f(glCache.explosion_hazeMode,0)
         
         gl.bindBuffer(gl.ARRAY_BUFFER,meshes.explosion.vertBuffer)
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes.explosion.indexBuffer)

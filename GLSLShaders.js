@@ -578,16 +578,19 @@ window.glsl_explosion_renderer_vsh = `#version 300 es
     in vec3 instance_pos;
     in vec4 instance_color;
     in vec2 instance_scale;
-    in vec2 instance_scaleXZ;
     
     out vec4 pixColor;
     
     uniform mat4 viewMatrix;
+    uniform float hazeMode;
     
     void main(){
         
-        pixColor=instance_color;
-        gl_Position=viewMatrix*vec4(vertPos*instance_scale.x*vec3(instance_scaleXZ.x,instance_scale.y,instance_scaleXZ.y)+instance_pos,1);
+        vec2 scaleXZ=mix(vec2(1,1),instance_color.rg,hazeMode);
+        vec3 color=mix(instance_color.rgb,vec3(1,1,0),hazeMode);
+        
+        pixColor=vec4(color,instance_color.a);
+        gl_Position=viewMatrix*vec4(vertPos*instance_scale.x*vec3(scaleXZ.x,instance_scale.y,scaleXZ.y)+instance_pos,1);
     }
 `
 window.glsl_explosion_renderer_fsh = `#version 300 es
