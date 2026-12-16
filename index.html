@@ -309,18 +309,24 @@
     }
 
     .beequipDetailSummary {
+        min-width:0;
         padding:3px 3px 0 0;
         text-align:center;
         line-height:1.2;
+        overflow-wrap:anywhere;
+        word-break:break-word;
     }
 
     .beequipDetailName {
         font-size:15px;
+        line-height:1.05;
+        overflow-wrap:anywhere;
     }
 
     .beequipDetailFacts {
         margin-top:4px;
         font-size:10px;
+        overflow-wrap:anywhere;
     }
 
     .beequipDetailClose {
@@ -363,6 +369,12 @@
         background-color:white;
         font-size:10px;
         line-height:1.2;
+        overflow-wrap:anywhere;
+        word-break:break-word;
+    }
+
+    .beesPage {
+        overflow-wrap:anywhere;
     }
 
     .beequipDetailText p {
@@ -2895,6 +2907,27 @@
             <text></text>
             <path fill='rgb(255, 207, 13)' stroke='rgb(0,0,0)' stroke-width='2' d='M32 20C 54 38 50 59 33 54C 20 44 41 34 32 20' transform='scale(1.06,1.06) translate(-6,-7)'></path>
         </svg>
+
+        <svg id='cog' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
+            
+            <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
+            <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
+            <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Cog</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Used in the Robo</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Challenge. Removed when</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>the challenge ends.</text>
+            <text id='cog_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
+            <g transform='translate(35,35) scale(1.2,1.2)'>
+            
+            <rect x='-4' y='-14' width='8' height='28' fill='rgb(20,195,0)' stroke='black' stroke-width='1.5'></rect>
+            <rect x='-4' y='-14' width='8' height='28' fill='rgb(20,195,0)' stroke='black' stroke-width='1.5' transform='rotate(60)'></rect>
+            <rect x='-4' y='-14' width='8' height='28' fill='rgb(20,195,0)' stroke='black' stroke-width='1.5' transform='rotate(120)'></rect>
+            <circle cx='0' cy='0' r='6' fill='rgb(0,0,0,0)' stroke-width='5' stroke='rgb(20,195,0)' ></circle>
+            <circle cx='0' cy='0' r='5' fill='rgb(50,50,50)'></circle>
+            
+            </g>
+        </svg>
         
         <svg id='ticket' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -3661,27 +3694,6 @@
             <rect x='-2.5' y='-9' fill='rgb(100,150,100)' width='5' height='4' transform='rotate(220)'></rect>
             <rect x='-2.5' y='-9' fill='rgb(100,150,100)' width='5' height='4' transform='rotate(265)'></rect>
             <rect x='-2.5' y='-9' fill='rgb(100,150,100)' width='5' height='4' transform='rotate(310)'></rect>
-            
-            </g>
-        </svg>
-        
-        <svg id='cog' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
-            
-            <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
-            <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
-            <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Cog</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Used in the Robo</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Challenge. Removed when</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>the challenge ends.</text>
-            <text id='cog_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
-            
-            <g transform='translate(35,35) scale(1.2,1.2)'>
-            
-            <rect x='-4' y='-14' width='8' height='28' fill='rgb(20,195,0)' stroke='black' stroke-width='1.5'></rect>
-            <rect x='-4' y='-14' width='8' height='28' fill='rgb(20,195,0)' stroke='black' stroke-width='1.5' transform='rotate(60)'></rect>
-            <rect x='-4' y='-14' width='8' height='28' fill='rgb(20,195,0)' stroke='black' stroke-width='1.5' transform='rotate(120)'></rect>
-            <circle cx='0' cy='0' r='6' fill='rgb(0,0,0,0)' stroke-width='5' stroke='rgb(20,195,0)' ></circle>
-            <circle cx='0' cy='0' r='5' fill='rgb(50,50,50)'></circle>
             
             </g>
         </svg>

@@ -669,6 +669,256 @@ function BeeSwarmSimulator(DATA){
         itemSVGCode[name]='<svg style="pointer-events:none;width:70px;height:70px;transform:SCALE">'+(itemSVGCode[name][itemSVGCode[name].length-1]).substr(0,itemSVGCode[name][itemSVGCode[name].length-1].indexOf('</svg>'))+'<title>'+MATH.doGrammar(name)+'</title></svg>'
     }
 
+    let _textMeasureContext=null,_lastBeequipPageHTML=null
+
+    function measureTextWidth(text,font){
+
+        if(!_textMeasureContext)
+            _textMeasureContext=document.createElement('canvas').getContext('2d')
+
+        _textMeasureContext.font=font
+
+        return _textMeasureContext.measureText(text).width
+    }
+
+    function getSVGTextFontSize(textElement){
+
+        let style=textElement.getAttribute('style')||'',
+            match=style.match(/font-size\s*:\s*([\d.]+)px/)
+
+        if(match) return parseFloat(match[1])
+
+        return parseFloat(textElement.getAttribute('font-size'))||16
+    }
+
+    function getSVGDimension(svg,name,fallback){
+
+        let value=svg.getAttribute(name)
+
+        if(value&&/^[\d.]+/.test(value)) return parseFloat(value)
+
+        let style=svg.getAttribute('style')||'',
+            match=style.match(new RegExp(name+'\\s*:\\s*([\\d.]+)'))
+
+        if(match) return parseFloat(match[1])
+
+        let viewBox=svg.viewBox&&svg.viewBox.baseVal
+
+        if(viewBox&&viewBox[name]) return viewBox[name]
+
+        return fallback
+    }
+
+    function wrapTextToWidth(text,maxWidth,font){
+
+        let words=text.split(/\s+/).filter(Boolean),lines=[],line=''
+
+        function breakLongWord(word){
+
+            let chunk=''
+
+            for(let character of word){
+
+                if(chunk&&measureTextWidth(chunk+character,font)>maxWidth){
+
+                    lines.push(chunk)
+                    chunk=character
+
+                } else {
+
+                    chunk+=character
+                }
+            }
+
+            line=chunk
+        }
+
+        for(let word of words){
+
+            if(!line&&measureTextWidth(word,font)>maxWidth){
+
+                breakLongWord(word)
+                continue
+            }
+
+            let testLine=line?line+' '+word:word
+
+            if(measureTextWidth(testLine,font)<=maxWidth){
+
+                line=testLine
+
+            } else {
+
+                if(line) lines.push(line)
+
+                line=''
+
+                if(measureTextWidth(word,font)>maxWidth)
+                    breakLongWord(word)
+                else
+                    line=word
+            }
+        }
+
+        if(line) lines.push(line)
+
+        return lines.length?lines:['']
+    }
+
+    function fitSVGDescriptions(root){
+
+        if(!root||!root.querySelectorAll) return
+
+        let svgs=root.tagName&&root.tagName.toLowerCase()==='svg'?[root]:Array.from(root.querySelectorAll('svg'))
+
+        for(let svg of svgs){
+
+            let width=getSVGDimension(svg,'width',200),
+                height=getSVGDimension(svg,'height',70),
+                texts=Array.from(svg.querySelectorAll('text')),
+                descTexts=[],
+                titleText=null
+
+            for(let textElement of texts){
+
+                if(!textElement.textContent.trim()) continue
+                if(textElement.id&&/_amount$/.test(textElement.id)) continue
+
+                let fontSize=getSVGTextFontSize(textElement),
+                    textX=parseFloat(textElement.getAttribute('x'))
+
+                if(isNaN(textX)) textX=0
+
+                if(fontSize>=13&&!titleText&&textX>=70)
+                    titleText=textElement
+                else if(fontSize>=9&&fontSize<13&&textX>=70)
+                    descTexts.push(textElement)
+            }
+
+            if(titleText){
+
+                let anchor=titleText.getAttribute('text-anchor')||'middle',
+                    titleX=parseFloat(titleText.getAttribute('x'))||(width/2),
+                    titleMaxWidth=anchor==='middle'?2*Math.min(titleX-70,width-titleX-4):width-titleX-4,
+                    titleFontSize=getSVGTextFontSize(titleText)
+
+                titleMaxWidth=Math.max(titleMaxWidth,40)
+
+                while(titleFontSize>8&&measureTextWidth(titleText.textContent,titleFontSize+'px trebuchet ms')>titleMaxWidth)
+                    titleFontSize-=0.5
+
+                titleText.style.fontSize=titleFontSize+'px'
+            }
+
+            for(let textElement of texts){
+
+                if(descTexts.indexOf(textElement)>-1||textElement===titleText) continue
+                if(textElement.id&&/_amount$/.test(textElement.id)) continue
+
+                let textX=parseFloat(textElement.getAttribute('x'))||0,
+                    fontSize=getSVGTextFontSize(textElement),
+                    textWidth=measureTextWidth(textElement.textContent,fontSize+'px trebuchet ms')
+
+                if(textX+textWidth>width-4){
+
+                    textElement.setAttribute('x',width-4)
+                    textElement.setAttribute('text-anchor','end')
+                }
+            }
+
+            if(!descTexts.length) continue
+
+            let first=descTexts[0],
+                anchor=first.getAttribute('text-anchor')||'start',
+                minX=Infinity,
+                minY=Infinity
+
+            for(let textElement of descTexts){
+
+                let x=parseFloat(textElement.getAttribute('x')),
+                    y=parseFloat(textElement.getAttribute('y'))
+
+                if(!isNaN(x)) minX=Math.min(minX,x)
+                if(!isNaN(y)) minY=Math.min(minY,y)
+            }
+
+            if(!isFinite(minX)) minX=anchor==='middle'?width/2:75
+            if(!isFinite(minY)) minY=32
+
+            let right=width-4,
+                textAnchor=anchor==='middle'?'middle':'start',
+                left=anchor==='middle'?(72+right)/2:minX,
+                maxWidth=Math.max(anchor==='middle'?right-72:right-left,30),
+                text=descTexts.map(t=>t.textContent.trim()).join(' ').replace(/\s+/g,' '),
+                maxFontSize=Math.min(10,Math.max(...descTexts.map(getSVGTextFontSize))),
+                fitted=null
+
+            for(let fontSize=maxFontSize;fontSize>=6;fontSize-=0.5){
+
+                let font=fontSize+'px trebuchet ms',
+                    lines=wrapTextToWidth(text,maxWidth,font),
+                    lineHeight=fontSize*1.08,
+                    top=minY-fontSize*0.8
+
+                if(top+lines.length*lineHeight<=height-1){
+
+                    fitted={fontSize:fontSize,lines:lines,lineHeight:lineHeight}
+                    break
+                }
+            }
+
+            if(!fitted){
+
+                let fontSize=6,
+                    font=fontSize+'px trebuchet ms'
+
+                fitted={fontSize:fontSize,lines:wrapTextToWidth(text,maxWidth,font),lineHeight:fontSize*1.08}
+            }
+
+            let fill=first.getAttribute('fill')||'rgb(0,0,0)'
+
+            for(let textElement of descTexts)
+                textElement.remove()
+
+            for(let i=0;i<fitted.lines.length;i++){
+
+                let textElement=document.createElementNS('http://www.w3.org/2000/svg','text')
+
+                textElement.setAttribute('x',left)
+                textElement.setAttribute('y',minY+i*fitted.lineHeight)
+                textElement.setAttribute('fill',fill)
+                textElement.setAttribute('text-anchor',textAnchor)
+                textElement.setAttribute('style','font-family:trebuchet ms;font-size:'+fitted.fontSize+'px;')
+                textElement.textContent=fitted.lines[i]
+
+                svg.appendChild(textElement)
+            }
+        }
+    }
+
+    function fitHTMLDescription(element,maxWidth,maxHeight,maxFontSize,minFontSize){
+
+        if(!element) return
+
+        element.style.width=maxWidth+'px'
+        element.style.height=maxHeight+'px'
+        element.style.overflow='hidden'
+        element.style.overflowWrap='anywhere'
+        element.style.wordBreak='break-word'
+
+        let fontSize=maxFontSize
+
+        for(;fontSize>=minFontSize;fontSize-=0.25){
+
+            element.style.fontSize=fontSize+'px'
+            element.style.lineHeight=(fontSize*1.05)+'px'
+
+            if(element.scrollHeight<=maxHeight+0.5) break
+        }
+    }
+
+    fitSVGDescriptions(pages[0])
+    
     for(let i in hotbarSlots){
         
         hotbarSlots[i].onmousedown=function(e){
@@ -10047,11 +10297,15 @@ function BeeSwarmSimulator(DATA){
         let id=i+'BeeEgg',
             beeName=MATH.doGrammar(i),
             article=['a','e','i','o','u'].indexOf(i[0].toLowerCase())>-1?'an':'a',
-            isEvent=beeInfo[i].rarity==='event'
+            isEvent=beeInfo[i].rarity==='event',
+            eggDesc1=isEvent?'A permanent egg that':'An egg that always',
+            eggDesc2=isEvent?'always hatches into':'hatches into'
 
         itemSVGCode[id]=itemSVGCode.basicEgg.replace('<title>Basic Egg</title>','<title>'+beeName+' Bee Egg</title>')
 
-        pages[0].innerHTML+="<svg id='"+id+"' style='width:200px;height:70px;cursor:pointer;border-radius:5px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>"+beeName+" Bee Egg</text><text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>An egg that always</text><text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>hatches into</text><text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+article+" "+beeName+" Bee!</text><text id='"+id+"_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text><path fill='rgb(255,255,0)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path fill='rgb(0,0,0)' d='M20 30 C 20 40 50 40 50 30L50 40C 50 50 20 50 20 40'></path><path fill='rgb(0,0,0,0.3)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path></svg>"
+        pages[0].innerHTML+="<svg id='"+id+"' style='width:200px;height:70px;cursor:pointer;border-radius:5px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>"+beeName+" Bee Egg</text><text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc1+"</text><text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc2+"</text><text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+article+" "+beeName+" Bee!</text><text id='"+id+"_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text><path fill='rgb(255,255,0)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path fill='rgb(0,0,0)' d='M20 30 C 20 40 50 40 50 30L50 40C 50 50 20 50 20 40'></path><path fill='rgb(0,0,0,0.3)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path></svg>"
+
+        fitSVGDescriptions(pages[0].lastElementChild)
 
         items[id]={
 
@@ -25403,7 +25657,7 @@ function BeeSwarmSimulator(DATA){
                     col[i]='rgb('+color[0]+','+color[1]+','+color[2]+')'
                 }
 
-                pages[2].innerHTML+="<div style='margin-left:3px;margin-top:-118px;width:188px;height:26px;background-color:rgb(245,235,90);border-radius:2px;padding-left:3px;padding-top:2px;font-family:trebuchet ms;font-size:19px;text-align:center'><div style='position:absolute;left:8px;top:84px;width:20px;height:20px;font-size:19px;background-color:rgb(255,0,0);cursor:pointer;border:2px solid black;border-radius:4px;padding-top:0px'><div style='margin-top:-3px' onclick='window.exitBeesPageBee()'>x</div></div>&nbsp;&nbsp;"+MATH.doGrammar(out.beesPageBee)+" Bee</div><div style='margin-left:90px;margin-top:5px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].rarity)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].color)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[0]+";border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center'>Energy: "+beeInfo[out.beesPageBee].energy+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[1]+";border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center'>Speed: "+beeInfo[out.beesPageBee].speed+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[2]+";border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center'>Attack: "+beeInfo[out.beesPageBee].attack+"</div><div style='margin-left:0px;margin-top:-15px;width:90px;height:16px;background-color:rgb(0,0,0,0);border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center'><b>x"+count+"</b>"+(gifted?'&nbsp;&nbsp;&nbsp;&nbsp;⭐':'')+"</div><div style='margin-left:5px;margin-top:5px;width:188px;height:16px;background-color:"+col[3]+";border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Collects "+beeInfo[out.beesPageBee].gatherAmount+" pollen in "+beeInfo[out.beesPageBee].gatherSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;height:16px;background-color:"+col[4]+";border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Makes "+beeInfo[out.beesPageBee].convertAmount+" honey in "+beeInfo[out.beesPageBee].convertSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'><b>⭐ Gifted Hive Bonus ⭐</b><div style='margin-top:-8px'>"+giftedBonusStr+"</div></div>"
+                pages[2].innerHTML+="<div style='position:relative;margin-left:3px;margin-top:-118px;width:188px;height:26px;background-color:rgb(245,235,90);border-radius:2px;padding-left:3px;padding-top:2px;font-family:trebuchet ms;font-size:19px;text-align:center'><div style='position:absolute;left:2px;top:2px;width:20px;height:20px;font-size:19px;background-color:rgb(255,0,0);cursor:pointer;border:2px solid black;border-radius:4px;padding-top:0px;z-index:1'><div style='margin-top:-3px' onclick='window.exitBeesPageBee()'>x</div></div>&nbsp;&nbsp;"+MATH.doGrammar(out.beesPageBee)+" Bee</div><div style='margin-left:90px;margin-top:5px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].rarity)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].color)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[0]+";border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center'>Energy: "+beeInfo[out.beesPageBee].energy+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[1]+";border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center'>Speed: "+beeInfo[out.beesPageBee].speed+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[2]+";border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center'>Attack: "+beeInfo[out.beesPageBee].attack+"</div><div style='margin-left:0px;margin-top:-15px;width:90px;height:16px;background-color:rgb(0,0,0,0);border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center'><b>x"+count+"</b>"+(gifted?'&nbsp;&nbsp;&nbsp;&nbsp;⭐':'')+"</div><div style='margin-left:5px;margin-top:5px;width:188px;height:16px;background-color:"+col[3]+";border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Collects "+beeInfo[out.beesPageBee].gatherAmount+" pollen in "+beeInfo[out.beesPageBee].gatherSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;height:16px;background-color:"+col[4]+";border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Makes "+beeInfo[out.beesPageBee].convertAmount+" honey in "+beeInfo[out.beesPageBee].convertSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:trebuchet ms;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'><b>⭐ Gifted Hive Bonus ⭐</b><div style='margin-top:-8px'>"+giftedBonusStr+"</div></div>"
 
                 let tokens=[]
 
@@ -25518,6 +25772,8 @@ function BeeSwarmSimulator(DATA){
                     }
 
                     pages[2].appendChild(div)
+
+                    fitHTMLDescription(text.lastElementChild,119,43,8.5,6)
                 }
             }
         }
@@ -26364,7 +26620,14 @@ function BeeSwarmSimulator(DATA){
                 statString.innerHTML='<br>FPS: '+(1/dt).toFixed(2)+'<br>Delta Time: '+dt.toFixed(4)+'<br>Particle Count: '+ParticleRenderer.particles.length+'<br>Token Count: '+objects.tokens.length+'<br>Entity Count: '+(objects.bees.length+objects.tempBees.length+objects.bees.length+objects.tokens.length+objects.mobs.length+objects.explosions.length+objects.flames.length+objects.bubbles.length+objects.marks.length+objects.triangulates.length+objects.fuzzBombs.length+objects.balloons.length+objects.targets.length+objects.planters.length)+'<br><br><br>Convert Rate: '+Math.round(player.convertRate*100)+'<br>Instant Red Conversion: '+Math.round(player.instantRedConversion*100)+'%<br>Instant Blue Conversion: '+Math.round(player.instantBlueConversion*100)+'%<br>Instant White Conversion: '+Math.round(player.instantWhiteConversion*100)+'%<br>Instant Flame Conversion: '+Math.round(player.instantFlameConversion*100)+'%<br><br>Capacity Multiplier: '+Math.round(player.capacityMultiplier*100)+'%<br>Capacity Multiplier: '+Math.round(player.capacityMultiplier*100)+'%<br>Red Field Capacity: '+Math.round(player.redFieldCapacity*100)+'%<br>White Field Capacity: '+Math.round(player.whiteFieldCapacity*100)+'%<br>Blue Field Capacity: '+Math.round(player.blueFieldCapacity*100)+'%<br><br>Red Pollen: '+Math.round(player.redPollen*100)+'%<br>Blue Pollen: '+Math.round(player.bluePollen*100)+'%<br>White Pollen: '+Math.round(player.whitePollen*100)+'%<br><br>Walk Speed: '+player.walkSpeed.toFixed(1)+'<br>Jump Power: '+player.jumpPower.toFixed(1)+'%<br><br>Critical Chance: '+Math.round(player.criticalChance*100)+'%<br>Critical Power: '+Math.round(player.criticalPower*100)+'%<br>Super-Crit Chance: '+Math.round(player.superCritChance*100)+'%<br>Super-Crit Power: '+Math.round(player.superCritPower*100)+'%<br><br>Goo: '+Math.round(player.goo*100)+'%<br>Flame Pollen: '+Math.round(player.flamePollen*100)+'%<br>Flame Life: '+Math.round(player.flameLife*100)+'%<br>Bubble Pollen: '+Math.round(player.bubblePollen*100)+'%<br><br>Pollen From Tools: '+Math.round(player.pollenFromTools*100)+'%<br>Pollen From Bees: '+Math.round(player.pollenFromBees*100)+'%<br><br>White Bomb Pollen: '+Math.round(player.whiteBombPollen*100)+'%<br>Red Bomb Pollen: '+Math.round(player.redBombPollen*100)+'%<br>Blue Bomb Pollen: '+Math.round(player.blueBombPollen*100)+'%<br><br>White Bee Attack: '+player.whiteBeeAttack+'<br>Blue Bee Attack: '+player.blueBeeAttack+'<br>Red Bee Attack: '+player.redBeeAttack+'<br>Bee Attack Multiplier: '+Math.round(player.beeAttack*100)+'%<br>Defense: '+Math.round(player.defense*100)+'%<br><br>Honey At Hive: '+Math.round(player.honeyAtHive*100)+'%<br>Honey Per Pollen: '+Math.round(player.honeyPerPollen*100)+'%<br>Honey From Tokens: '+Math.round(player.honeyFromTokens*100)+'%<br><br>Red Bee Ability Rate: '+Math.round(player.redBeeAbilityRate*100)+'%<br>Blue Bee Ability Rate: '+Math.round(player.blueBeeAbilityRate*100)+'%<br>White Bee Ability Rate: '+Math.round(player.whiteBeeAbilityRate*100)+'%<br><br>Bee Movespeed: '+Math.round(player.beeSpeed*100)+'%<br>Bee Energy: '+Math.round(player.beeEnergy*100)+'%<br><br>Loot Luck: '+Math.round(player.lootLuck*100)+'%<br>Ability Duplication Chance: '+Math.round(player.abilityDuplicationChance*100+(player.hasDigitalBee&&player.extraInfo.drives.maxed?1:0))+'%<br>Bond From Treats: '+Math.round(player.bondFromTreats*100)+'%<br>Nectar Multiplier: '+Math.round(player.nectarMultiplier*100)+'%<br>Monster Respawn Rate: '+Math.round((1/player.monsterRespawnRate)*100)+'%<br><br><br>Convert Total: '+Math.round(player.convertTotal)+'<br>Attack Total: '+Math.round(player.attackTotal)
             }else if(currentPage===4){
                 
-                document.getElementById('beequipPageContent').innerHTML=player.beequipPageHTML
+                let beequipPageContent=document.getElementById('beequipPageContent')
+
+                if(_lastBeequipPageHTML!==player.beequipPageHTML){
+
+                    _lastBeequipPageHTML=player.beequipPageHTML
+                    beequipPageContent.innerHTML=player.beequipPageHTML
+                    fitSVGDescriptions(beequipPageContent)
+                }
             }else if(currentPage===6&&STATS_TICK){
 
                 pages[6].innerHTML=out.getBadgesPageHTML()
