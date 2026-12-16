@@ -55,7 +55,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] B.B.M.
     - [ ] Replace every instance of Bubble HBee Man with "Bubble Bee Man".
       - [ ] Abbreviate his name with "B.B.M." instead, too.
-    - [ ] Find a way to replace his model with somethong more accurate.
+    - [ ] Find a way to replace his model with something more accurate.
 
 ## Audios
 
