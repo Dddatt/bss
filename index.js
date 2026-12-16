@@ -23688,7 +23688,7 @@ function BeeSwarmSimulator(DATA){
             let s=''
             for(let i in out.badgeTypes){
                 let type=out.badgeTypes[i],info=out.badgeInfo[type],progress=out.getBadgeProgress(type),rank=out.getBadgeRank(type),rankName=out.badgeRankNames[rank],isMax=rank===out.badgeRankNames.length-1,color=out.badgeRankColors[rank],textColor=out.badgeTextColor(color),target=isMax?progress:info.thresholds[rank],percent=isMax?100:Math.min(progress/target*100,100),progressText=MATH.addCommas(Math.floor(progress).toString())+(isMax?'':'/'+MATH.addCommas(target.toString()))+' '+info.unit
-                s+="<div style='padding-bottom:3px'><div class='uiCard' style='background-color:rgb(240,240,240);font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p style='margin-top:0;margin-bottom:5px;background-color:rgb("+color.join(',')+");color:"+textColor+"'>"+info.name+" Badge - "+rankName+"</p><div style='border-radius:3px;width:calc(100% - 10px);margin-top:0px;margin-bottom:5px;background-color:rgb(255,0,0);color:black;font-family:calibri;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:"+(100-percent)+"%;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:0px;bottom:0px'>"+progressText+"</div><u style='color:rgb(0,0,0,0)'>"+progressText+"</u></div></div></div>"
+                s+="<div style='padding-bottom:3px'><div class='uiCard' style='background-color:rgb(240,240,240);font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p style='margin-top:0;margin-bottom:5px;background-color:rgb("+color.join(',')+");color:"+textColor+"'>"+info.name+" Badge - "+rankName+"</p><div style='border-radius:3px;width:calc(100% - 10px);margin-top:0px;margin-bottom:5px;background-color:rgb(255,0,0);color:black;font-family:calibri;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:"+(100-percent)+"%;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:0px;bottom:0px'>"+progressText+"</div><u style='color:rgb(0,0,0,0)'>"+progressText+"</u></div><p style='font-size:2px;margin:0'><br></p></div></div>"
             }
             return s
         }
@@ -26316,7 +26316,7 @@ function BeeSwarmSimulator(DATA){
                         
                     })()}</div></div>`
                     
-                    if(questFilter==='all'||questFilter==='regular'&&!out.quests[i].isBeesmasQuest||questFilter==='beesmas'&&out.quests[i].isBeesmasQuest){
+                    if(questFilter==='all'||questFilter==='regular'&&!festiveColor||questFilter==='beesmas'&&festiveColor){
                         questListHTML+=questCard
                         visibleQuestCount++
                     }
