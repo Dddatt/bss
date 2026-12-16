@@ -24397,11 +24397,12 @@ function BeeSwarmSimulator(DATA){
             maxZ:out.hivePos[2]+4.5,
             isMachine:true,
             message:'View Hive',
-            requirements:function(){
-                if(document.getElementById('hiveOverviewMenu').style.display==='block')
-                    return "You're viewing the Hive"
+            hidden:function(){
+                return document.getElementById('hiveOverviewMenu').style.display==='block'
             },
             func:function(){
+                if(document.getElementById('hiveOverviewMenu').style.display==='block')
+                    return
                 openHiveOverviewMenu()
             }
         }
@@ -31093,7 +31094,7 @@ function BeeSwarmSimulator(DATA){
         HIVE_OVERVIEW_HEX_CLIP='polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)',
         HIVE_BOND_THRESHOLDS=[0,10,50,250,750,1500,3000,6000,12500,25000,50000,100000,200000,400000,800000,1600000,3200000,6400000,12800000,25600000]
 
-    let hiveOverviewFaceCache={}
+    let hiveOverviewFaceCache={},hiveOverviewSelectedCell=null
 
     function getHiveOverviewFace(type,gifted){
 
@@ -31194,7 +31195,7 @@ function BeeSwarmSimulator(DATA){
         if(!info)
             return
 
-        info.innerHTML="<div style='display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;color:rgb(175,195,255)'><div style='font-size:24px;font-weight:bold;color:white'>Your Hive</div><div style='margin-top:10px;font-size:14px'>Hover over a bee to see its level, bond, gifted status, mutations, beequips, and more.</div></div>"
+        info.innerHTML="<div style='display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;color:rgb(175,195,255)'><div style='font-size:24px;font-weight:bold;color:white'>Your Hive</div><div style='margin-top:10px;font-size:14px'>Hover over a bee for a quick highlight, or click one to inspect its level, bond, gifted status, mutations, beequips, and more.</div></div>"
     }
 
     function showHiveOverviewSlot(x,y){
@@ -31219,19 +31220,14 @@ function BeeSwarmSimulator(DATA){
         }
 
         let type=slot.type,
-            data=beeInfo[type]||{},
-            bee=slot.bee,
             level=getHiveOverviewLevel(slot),
             progress=getHiveOverviewBondProgress(slot),
-            rarity=data.rarity||'common',
-            rarityColor={common:'rgb(255,255,255)',rare:'rgb(200,200,200)',epic:'rgb(255,220,0)',legendary:'rgb(0,200,255)',mythic:'rgb(255,0,255)',event:'rgb(100,230,0)'}[rarity]||'rgb(255,255,255)',
             html=''
 
         html+="<div style='display:flex;gap:12px;align-items:center'>"
         html+="<img src='"+getHiveOverviewFace(type,slot.gifted)+"' style='width:88px;height:88px;border-radius:8px;background-color:rgb(10,20,70);flex:none'>"
         html+="<div style='min-width:0'><div style='font-size:24px;font-weight:bold;line-height:1.1'>"+(slot.gifted?'Gifted ':'')+MATH.doGrammar(type)+" Bee</div>"
-        html+="<div style='font-size:13px;color:"+rarityColor+";margin-top:3px'>"+MATH.doGrammar(rarity)+" · "+MATH.doGrammar(data.color||'white')+"</div>"
-        html+="<div style='font-size:13px;color:rgb(175,195,255);margin-top:2px'>Level "+level+(progress.next===null?" · Max level":" · "+MATH.addCommas(progress.next+'')+" bond to next level")+"</div></div></div>"
+        html+="<div style='font-size:14px;color:rgb(175,195,255);margin-top:4px'>Level "+level+"</div></div></div>"
 
         html+=hiveOverviewRow('Level',level)
         html+=hiveOverviewRow('Bond',MATH.addCommas((slot.bond||0)+'')+(progress.next===null?'':' / '+MATH.addCommas(progress.next+'')))
@@ -31239,56 +31235,9 @@ function BeeSwarmSimulator(DATA){
 
         html+=hiveOverviewSection('Status')
         html+=hiveOverviewRow('Gifted',slot.gifted?"<span style='color:rgb(255,215,90)'>⭐ Gifted</span>":"Not gifted")
-        html+=hiveOverviewRow('Mutation',slot.mutation?"<span style='color:rgb(120,240,140)'>☢️ "+(slot.mutation.oper==='*'?'x':slot.mutation.oper)+slot.mutation.num+' '+MATH.doGrammar(slot.mutation.stat)+"</span>":"None")
+        html+=hiveOverviewRow('Mutation',slot.mutation?"<span style='color:rgb(120,240,140)'>⚠ "+(slot.mutation.oper==='*'?'x':slot.mutation.oper)+slot.mutation.num+' '+MATH.doGrammar(slot.mutation.stat)+"</span>":"None")
         html+=hiveOverviewRow('Beequip',slot.beequip?MATH.doGrammar(slot.beequip.type):'None')
         html+=hiveOverviewRow('Radioactive',slot.radioactive>0?"<span style='color:rgb(240,220,60)'>☢️ "+MATH.doTime(slot.radioactive+'')+"</span>":'No')
-
-        html+=hiveOverviewSection('Bee Stats')
-
-        if(bee){
-
-            let stats=[['Attack',bee.attack],['Gather',bee.gatherAmount+' pollen / '+bee.gatherSpeed+'s'],['Convert',bee.convertAmount+' honey / '+bee.convertSpeed+'s'],['Speed',bee.speed],['Energy',bee.maxEnergy],['Ability Rate','x'+(bee.abilityRate||1).toFixed(2)]]
-
-            for(let i=0;i<stats.length;i++)
-                html+=hiveOverviewRow(stats[i][0],typeof stats[i][1]==='number'?Math.round(stats[i][1]*100)/100:stats[i][1])
-
-        } else {
-
-            html+=hiveOverviewRow('Gather',(data.gatherAmount||0)+' pollen / '+(data.gatherSpeed||0)+'s')
-            html+=hiveOverviewRow('Convert',(data.convertAmount||0)+' honey / '+(data.convertSpeed||0)+'s')
-            html+=hiveOverviewRow('Attack',data.attack||0)
-            html+=hiveOverviewRow('Energy',data.energy||0)
-        }
-
-        let tokens=[]
-
-        if(data.tokens)
-            tokens.push(...data.tokens)
-
-        if(data.attackTokens)
-            tokens.push(...data.attackTokens)
-
-        tokens=[...new Set(tokens.map(function(t){return t.replace('*','')}))]
-
-        if(tokens.length){
-
-            html+=hiveOverviewSection('Abilities')
-
-            for(let i=0;i<tokens.length;i++)
-                html+="<span style='display:inline-block;background-color:rgb(19,49,133);border-radius:4px;padding:2px 7px;margin:4px 4px 0 0;font-size:13px'>"+MATH.doGrammar(tokens[i])+"</span>"
-        }
-
-        if(data.giftedHiveBonus){
-
-            let g=data.giftedHiveBonus,
-                bonus=g.stat.split(',').map(function(s){return (g.oper==='*'?'x':g.oper)+(g.oper==='*'?g.num:(g.num*100)+'%')+' '+MATH.doGrammar(s)}).join('<br>')
-
-            html+=hiveOverviewSection('Gifted Hive Bonus')
-            html+="<div style='font-size:14px;margin-top:5px;color:rgb(255,225,120);line-height:1.4'>"+bonus+"</div>"
-        }
-
-        if(data.favoriteTreat)
-            html+=hiveOverviewRow('Favorite Treat',MATH.doGrammar(data.favoriteTreat))
 
         if(slot.beequip){
 
@@ -31319,9 +31268,6 @@ function BeeSwarmSimulator(DATA){
                     html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• "+playerStats[i]+"</div>"
             }
         }
-
-        if(data.description)
-            html+="<div style='margin-top:10px;font-size:13px;line-height:1.35;color:rgb(200,215,255);font-style:italic'>"+data.description+"</div>"
 
         container.innerHTML=html
         container.scrollTop=0
@@ -31367,6 +31313,7 @@ function BeeSwarmSimulator(DATA){
             return
 
         grid.innerHTML=''
+        hiveOverviewSelectedCell=null
 
         let rows=player.hive.length,cols=0
 
@@ -31409,10 +31356,7 @@ function BeeSwarmSimulator(DATA){
                 cell.style.top=(padding+(rows-1-y)*ySpacing+(x%2?0:ySpacing*0.5))+'px'
                 cell.style.width=hexWidth+'px'
                 cell.style.height=hexHeight+'px'
-                cell.style.cursor='pointer'
-                cell.style.transition='transform 0.08s'
-                cell.style.transformOrigin='center'
-                cell.title=empty?'Empty hive slot':MATH.doGrammar(slot.type)+' Bee'
+                cell.style.pointerEvents='none'
 
                 let hex=document.createElement('div')
 
@@ -31420,6 +31364,11 @@ function BeeSwarmSimulator(DATA){
                 hex.style.inset='0'
                 hex.style.clipPath=HIVE_OVERVIEW_HEX_CLIP
                 hex.style.backgroundColor=borderColor
+                hex.style.pointerEvents='auto'
+                hex.style.cursor='pointer'
+                hex.style.transition='transform 0.08s'
+                hex.style.transformOrigin='center'
+                hex.title=empty?'Empty hive slot':MATH.doGrammar(slot.type)+' Bee'
 
                 let inner=document.createElement('div')
 
@@ -31428,6 +31377,7 @@ function BeeSwarmSimulator(DATA){
                 inner.style.clipPath=HIVE_OVERVIEW_HEX_CLIP
                 inner.style.backgroundColor=empty?'rgb(14,24,75)':'rgb(8,16,60)'
                 inner.style.overflow='hidden'
+                inner.style.pointerEvents='none'
 
                 if(empty){
 
@@ -31448,6 +31398,7 @@ function BeeSwarmSimulator(DATA){
                         img.style.height=(hexWidth-6)+'px'
                         img.style.left='0px'
                         img.style.top=((hexHeight-6-(hexWidth-6))*0.5)+'px'
+                        img.style.pointerEvents='none'
                         inner.appendChild(img)
                     }
                 }
@@ -31457,51 +31408,77 @@ function BeeSwarmSimulator(DATA){
 
                 let badges=[]
 
-                if(!empty&&slot.gifted) badges.push(['★','rgb(255,205,40)','right','top'])
-                if(!empty&&slot.mutation) badges.push(['☢','rgb(70,225,110)','left','top'])
-                if(!empty&&slot.beequip) badges.push(['◆','rgb(90,170,255)','right','bottom'])
-                if(!empty&&slot.radioactive>0) badges.push(['☢','rgb(240,220,60)','left','bottom'])
+                if(!empty&&slot.gifted) badges.push(['★','rgb(255,205,40)'])
+                if(!empty&&slot.beequip) badges.push(['◆','rgb(90,170,255)'])
+                if(!empty&&slot.mutation) badges.push(['⚠','rgb(70,225,110)'])
+                if(!empty&&slot.radioactive>0) badges.push(['☢','rgb(240,220,60)'])
 
-                for(let i=0;i<badges.length;i++){
+                if(badges.length){
 
-                    let b=badges[i],badge=document.createElement('div')
+                    let badgeSize=badges.length===1?16:badges.length===2?14:badges.length===3?12:10,
+                        badgeRow=document.createElement('div')
 
-                    badge.textContent=b[0]
-                    badge.style.position='absolute'
-                    badge.style[b[2]]='-3px'
-                    badge.style[b[3]]='-3px'
-                    badge.style.width='14px'
-                    badge.style.height='14px'
-                    badge.style.lineHeight='14px'
-                    badge.style.borderRadius='50%'
-                    badge.style.backgroundColor=b[1]
-                    badge.style.color='rgb(0,0,0)'
-                    badge.style.fontSize='10px'
-                    badge.style.fontWeight='bold'
-                    badge.style.textAlign='center'
-                    badge.style.pointerEvents='none'
-                    badge.style.zIndex='2'
+                    badgeRow.style.position='absolute'
+                    badgeRow.style.left='50%'
+                    badgeRow.style.top='50%'
+                    badgeRow.style.transform='translate(-50%,-50%)'
+                    badgeRow.style.display='flex'
+                    badgeRow.style.alignItems='center'
+                    badgeRow.style.justifyContent='center'
+                    badgeRow.style.gap=(badges.length>3?1:2)+'px'
+                    badgeRow.style.pointerEvents='none'
+                    badgeRow.style.zIndex='2'
 
-                    cell.appendChild(badge)
+                    for(let i=0;i<badges.length;i++){
+
+                        let badge=document.createElement('div')
+
+                        badge.textContent=badges[i][0]
+                        badge.style.width=badgeSize+'px'
+                        badge.style.height=badgeSize+'px'
+                        badge.style.lineHeight=badgeSize+'px'
+                        badge.style.borderRadius='50%'
+                        badge.style.backgroundColor=badges[i][1]
+                        badge.style.color='rgb(0,0,0)'
+                        badge.style.fontSize=Math.max(7,badgeSize-4)+'px'
+                        badge.style.fontWeight='bold'
+                        badge.style.textAlign='center'
+                        badge.style.boxShadow='0 0 0 1px rgb(0,0,0,0.45)'
+
+                        badgeRow.appendChild(badge)
+                    }
+
+                    hex.appendChild(badgeRow)
                 }
 
-                cell.onmouseenter=function(){
+                hex.onmouseenter=function(){
 
                     hex.style.backgroundColor='rgb(255,255,255)'
-                    cell.style.zIndex='20'
-                    cell.style.transform='scale(1.1)'
-                    showHiveOverviewSlot(x,y)
+                    hex.style.zIndex='20'
+                    hex.style.transform='scale(1.1)'
                 }
 
-                cell.onmouseleave=function(){
+                hex.onmouseleave=function(){
 
-                    hex.style.backgroundColor=borderColor
-                    cell.style.zIndex=''
-                    cell.style.transform=''
+                    if(hiveOverviewSelectedCell!==hex)
+                        hex.style.backgroundColor=borderColor
+
+                    hex.style.zIndex=hiveOverviewSelectedCell===hex?'15':''
+                    hex.style.transform=''
                 }
 
-                cell.onclick=function(){
+                hex.onclick=function(){
 
+                    if(hiveOverviewSelectedCell&&hiveOverviewSelectedCell!==hex){
+
+                        hiveOverviewSelectedCell.style.backgroundColor=hiveOverviewSelectedCell.hiveBorderColor
+                        hiveOverviewSelectedCell.style.zIndex=''
+                    }
+
+                    hiveOverviewSelectedCell=hex
+                    hex.hiveBorderColor=borderColor
+                    hex.style.backgroundColor='rgb(255,255,255)'
+                    hex.style.zIndex='15'
                     showHiveOverviewSlot(x,y)
                 }
 
@@ -31515,6 +31492,7 @@ function BeeSwarmSimulator(DATA){
         if(document.exitPointerLock)
             document.exitPointerLock()
 
+        actionWarning.style.display='none'
         document.getElementById('hiveOverviewMenu').style.display='block'
 
         buildHiveOverviewGrid()
@@ -36331,7 +36309,7 @@ function BeeSwarmSimulator(DATA){
                     continue
                 }
 
-                if(triggers[i].isMachine){
+                if(triggers[i].isMachine&&!(triggers[i].hidden&&triggers[i].hidden())){
 
                     if(triggers[i].colliding){
 
