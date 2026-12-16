@@ -636,6 +636,12 @@ function BeeSwarmSimulator(DATA){
         return activeElement&&(typeof activeElement.closest==='function'&&activeElement.closest('input, textarea, select, [contenteditable="true"], [role="textbox"]'))
     }
 
+    function preventSelectTypeAhead(event){
+
+        if(event.key.length===1&&event.key!==' '&&!event.ctrlKey&&!event.metaKey&&!event.altKey)
+            event.preventDefault()
+    }
+
     let _code=pages[0].innerHTML
 
     let _svgs=_code.split('<svg id="'),itemSVGCode={},beequipSVGCode={}
@@ -921,6 +927,8 @@ function BeeSwarmSimulator(DATA){
                     setTimeout(UPDATE_MAP_MESH,50)
                 },50)
             }
+
+            toggleAudio.onkeydown=preventSelectTypeAhead
 
             document.getElementById('toggleAudio').onchange=function(){
                 player.extraInfo.audioSetting=toggleAudio.value
@@ -26292,6 +26300,7 @@ function BeeSwarmSimulator(DATA){
                         
                         let questFilterSelect=document.getElementById('questFilterSelect')
                         questFilterSelect.value=questFilter
+                        questFilterSelect.onkeydown=preventSelectTypeAhead
                         questFilterSelect.onchange=function(){
                             questFilter=questFilterSelect.value
                         }
