@@ -28,6 +28,16 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Improve mobile.
 - [ ] Add all the field badges.
 - [ ] Add a rarity total count for the hive viewer.
+- [ ] Buttons in settings redesigned.
+  - [ ] Title text is left-aligned.
+	- [ ] Selected option text is now right-aligned.
+	- [ ] Same for dropdowns, where the selected option text is aligned against the dropdown chevron.
+- [ ] Jelly until rarity is now a dropdown.
+	- [ ] Divider used to separate “Off” from the rarity selection.
+	- [ ] Rarity is in order.
+- [ ] Jelly until bee type.
+	- [ ] Also a dropdown.
+	- [ ] Dividers to separate each category and also to separate “Off” from everything else.
 
 ## Dialogue Revamp
 
