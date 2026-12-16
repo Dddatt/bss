@@ -44,6 +44,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] Remove 'r' keybind in wiki.
   - [ ] Dragging item onto field places a sprinkler instead or pressing 'r'.
 - [ ] Add a 5s cooldown to cannons and slingshot.
+  - [ ] Red cooldown message "Use the {cannon} (5s)".
 
 ## Dialogue Revamp
 
