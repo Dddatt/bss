@@ -613,6 +613,8 @@ function BeeSwarmSimulator(DATA){
     let questCompletionBadge=document.getElementById('questCompletionBadge')
     let beesButton=document.getElementById('beesButton')
     let beequipNotificationBadge=document.getElementById('beequipNotificationBadge')
+    let badgesButton=document.getElementById('badgesButton')
+    let badgesNotificationBadge=document.getElementById('badgesNotificationBadge')
     let catalogButton=document.getElementById('catalogButton')
     let settingsButton=document.getElementById('settingsButton')
     let pages=document.getElementsByClassName('uiPage')
@@ -833,6 +835,29 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
+    badgesButton.onclick=function(e){
+        
+        if(currentPage!==6){
+            
+            badgesNotificationBadge.style.display='none'
+
+            if(currentPage!==null)
+                pages[currentPage].style.display='none'
+            currentPage=6
+            pages[currentPage].style.display='block'
+            pages[currentPage].innerHTML=player.getBadgesPageHTML()
+            player.itemDragging=false
+            player.beequipDragging=false
+            
+        } else {
+            
+            pages[currentPage].style.display='none'
+            currentPage=null
+            player.itemDragging=false
+            player.beequipDragging=false
+        }
+    }
+
     beesButton.onclick=function(e){
         
         if(currentPage!==2){
@@ -942,8 +967,8 @@ function BeeSwarmSimulator(DATA){
     }
 
     // The inventory and beequip menus are merged: each one has a button that
-    // switches to the other. The beequip tab bar icon is kept for decoration
-    // but no longer opens anything on its own.
+    // switches to the other. The beequip page is only reachable from the
+    // inventory's Beequips switch (its old top bar button is now Badges).
     // The inventory page's innerHTML is rebuilt during setup (event bee eggs
     // are appended), which replaces the button element, so this click has to
     // be caught by delegation on the page instead of on the button itself.
@@ -8838,6 +8863,12 @@ function BeeSwarmSimulator(DATA){
                     
                     if(triggers.gummyBee_tame.colliding){
 
+                        if(player.getBadgeRank('goo')<2){
+
+                            player.addMessage('You need the Goo Badge - Hotshot to enter the Gummy Bear\'s Lair!',COLORS.redArr)
+                            return
+                        }
+
                         items.gumdrops.amount--
                         player.body.position.set(0,1002,1013)
                         player.body.velocity.set(0,0,0)
@@ -14276,6 +14307,8 @@ function BeeSwarmSimulator(DATA){
 
                     if(this.health<=0){
 
+                        player.stats.wildWindyBeeBattlePoints=(player.stats.wildWindyBeeBattlePoints||0)+this.level*5
+
                         let f=[]
 
                         for(let i in fieldInfo){
@@ -14951,6 +14984,8 @@ function BeeSwarmSimulator(DATA){
             }
             if(this.health<=0){
 
+                player.stats.stickbugBattlePoints=(player.stats.stickbugBattlePoints||0)+this.level*10
+
                 let center=[fieldInfo[this.field].x+fieldInfo[this.field].width*0.5,this.pos[1]-1.5,fieldInfo[this.field].z+fieldInfo[this.field].length*0.5],_f=this.field
 
                 let amountOfTokens=MATH.random(9,14)|0,
@@ -15205,6 +15240,9 @@ function BeeSwarmSimulator(DATA){
 
                 player.stats.stickNymph++
 
+                if(this.festive)
+                    player.stats.festiveNymph++
+
                 let center=this.pos
                 center[1]+=0.5
 
@@ -15386,6 +15424,8 @@ function BeeSwarmSimulator(DATA){
             if(this.health<=0){
                 
                 window.setTimeout(()=>{player.computeMapDetails();UPDATE_MAP_MESH()},1000)
+
+                player.stats.coconutCrab++
 
                 this.isDead=180*60/player.monsterRespawnRate
 
@@ -23497,6 +23537,7 @@ function BeeSwarmSimulator(DATA){
             tokensFromPlanters:0,
             tokensFromSprouts:0,
             tokensFromWildWindyBee:0,
+            wildWindyBeeBattlePoints:0,
             tokensFromStickbug:0,
             tokensFromStickNymphs:0,
             tokensFromFestiveNymphs:0,
@@ -23535,7 +23576,10 @@ function BeeSwarmSimulator(DATA){
             cogmower:0,
             goldenCogmower:0,
             cogTurret:0,
+            coconutCrab:0,
             goo:0,
+            totalHoneyCollected:0,
+            questsCompleted:0,
             popStar:0,
             scorchingStar:0,
             coconutShield:0,
@@ -23546,6 +23590,7 @@ function BeeSwarmSimulator(DATA){
             defenseTotems:0,
             stickNymph:0,
             festiveNymph:0,
+            stickbugBattlePoints:0,
             withTheSamovar:0,
             fallingBeesmasLights:0,
             fallingMythicMeteors:0
@@ -23566,6 +23611,86 @@ function BeeSwarmSimulator(DATA){
         for(let i in LIST_OF_STATS_FOR_PLAYER){
             
             out.stats[LIST_OF_STATS_FOR_PLAYER[i]]=0
+        }
+
+        out.badgeRankNames=['Junior','Cadet','Hotshot','Ace','Master','Grandmaster']
+
+        // Junior is the plain white default. The others reuse colors already
+        // seen in the game: bronze, the rare (silver) sprout, the epic (gold)
+        // sprout, diamond, and the supreme sprout green without its glow.
+        out.badgeRankColors=[[255,255,255],[205,127,50],[130,130,130],[210,170,0],[140,225,255],[30,220,90]]
+
+        out.badgeTypes=['honey','quest','battle','ability','goo']
+
+        out.badgeInfo={
+            honey:{name:'Honey',unit:'Honey',thresholds:[1000000,10000000,100000000,1000000000,20000000000],stat:'convertRate',values:[1.3,1.6,1.9,2.2,2.5],oper:'*'},
+            quest:{name:'Quest',unit:'Quests',thresholds:[10,50,250,1000,5000],stat:'capacity',values:[1.25,1.5,1.75,2,2.25],oper:'*'},
+            battle:{name:'Battle',unit:'Battle Points',thresholds:[100,1000,10000,50000,500000],stat:'criticalPower',values:[0.1,0.2,0.4,0.7,1],oper:'+'},
+            ability:{name:'Ability',unit:'Ability Tokens',thresholds:[2500,25000,100000,1000000,5000000],stat:'capacity',values:[25000,50000,100000,150000,250000],oper:'+'},
+            goo:{name:'Goo',unit:'Goo',thresholds:[500000,5000000,50000000,500000000,10000000000],stat:'honeyPerPollen',values:[0.02,0.04,0.06,0.08,0.1],oper:'+'}
+        }
+
+        out.badgeTickets=[0,5,10,15,25,40]
+
+        out.getBattlePoints=function(){
+            let s=out.stats
+            return (s.ladybug||0)*1+(s.rhinoBeetle||0)*1+(s.spider||0)*10+(s.mantis||0)*5+(s.werewolf||0)*25+(s.scorpion||0)*5+(s.stumpSnail||0)*500+(s.coconutCrab||0)*400+(s.mondoChick||0)*250+(s.kingBeetle||0)*50+(s.tunnelBear||0)*75+(s.ant||0)*1+(s.giantAnt||0)*4+(s.rogueViciousBee||0)*20+(s.wildWindyBeeBattlePoints||0)+(s.stickNymph||0)*1+(s.stickbugBattlePoints||0)
+        }
+
+        out.getBadgeProgress=function(type){
+            switch(type){
+                case 'honey': return out.stats.totalHoneyCollected||0
+                case 'quest': return out.stats.questsCompleted||0
+                case 'battle': return out.getBattlePoints()
+                case 'ability': return out.stats.abilityTokens||0
+                case 'goo': return out.stats.goo||0
+            }
+            return 0
+        }
+
+        out.getBadgeRank=function(type){
+            let thresholds=out.badgeInfo[type].thresholds,progress=out.getBadgeProgress(type),rank=0
+            for(let i=0;i<thresholds.length;i++)
+                if(progress>=thresholds[i]) rank=i+1
+            return rank
+        }
+
+        // Header text has to stay readable on both the white Junior band and
+        // the darker bronze/silver ones.
+        out.badgeTextColor=function(c){
+            let f=function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)}
+            return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2])>0.4?'rgb(0,0,0)':'rgb(255,255,255)'
+        }
+
+        out.updateBadges=function(){
+            for(let i in out.badgeTypes){
+                let type=out.badgeTypes[i],info=out.badgeInfo[type],rank=out.getBadgeRank(type),awarded=out.stats['badgeAwarded_'+type]|0
+                if(rank<=awarded) continue
+                let tickets=0
+                for(let r=awarded+1;r<=rank;r++){
+                    out.stats['badgeAwarded_'+type]=r
+                    tickets+=out.badgeTickets[r]
+                }
+                if(tickets)
+                    items.ticket.amount+=tickets
+                out.addMessage('🏅You received the '+info.name+' Badge - '+out.badgeRankNames[rank]+'🏅',[255,230,0])
+                if(tickets)
+                    out.addMessage('+'+tickets+' Tickets',[255,226,8])
+                playEffectSound('Badge',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
+                out.computeStats()
+                out.updateInventory()
+                if(currentPage!==6)
+                    badgesNotificationBadge.style.display='inline'
+            }
+        }
+
+        out.getBadgesPageHTML=function(){
+            let s=''
+            for(let i in out.badgeTypes){
+                let type=out.badgeTypes[i],info=out.badgeInfo[type],progress=out.getBadgeProgress(type),rank=out.getBadgeRank(type),rankName=out.badgeRankNames[rank],isMax=rank===out.badgeRankNames.length-1,color=out.badgeRankColors[rank],textColor=out.badgeTextColor(color),target=isMax?progress:info.thresholds[rank],percent=isMax?100:Math.min(progress/target*100,100),progressText=MATH.addCommas(Math.floor(progress).toString())+(isMax?'':'/'+MATH.addCommas(target.toString()))+' '+info.unit
+                s+="<div style='padding-bottom:3px'><div class='uiCard' style='background-color:rgb(240,240,240);font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p style='margin-top:0;margin-bottom:5px;background-color:rgb("+color.join(',')+");color:"+textColor+"'>"+info.name+" Badge - "+rankName+"</p><div style='border-radius:3px;width:calc(100% - 10px);margin-top:0px;margin-bottom:5px;background-color:rgb(255,0,0);color:black;font-family:calibri;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:"+(100-percent)+"%;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:0px;bottom:0px'>"+progressText+"</div><u style='color:rgb(0,0,0,0)'>"+progressText+"</u></div></div></div>"
+            }
+            return s
         }
         
         out.precomputedStats={
@@ -24205,7 +24330,9 @@ function BeeSwarmSimulator(DATA){
                             
                             if(c[1]==='honey'){
                                 
+                                player.honeyTrackingPaused=true
                                 player.honey+=Number(c[0])
+                                player.honeyTrackingPaused=false
                                 
                             } else {
                                 
@@ -24728,6 +24855,19 @@ function BeeSwarmSimulator(DATA){
                 }
             }
             
+            for(let i in out.badgeTypes){
+
+                let type=out.badgeTypes[i],rank=out.getBadgeRank(type),info=out.badgeInfo[type]
+
+                if(rank>0){
+
+                    if(info.oper==='*')
+                        out.defaultStats[info.stat]*=info.values[rank-1]
+                    else
+                        out.defaultStats[info.stat]+=info.values[rank-1]
+                }
+            }
+
             out.defaultStats.capacity*=out.defaultStats.capacityMultiplier
 
             let prevInfo={...player.restrictionInfo}
@@ -25889,6 +26029,23 @@ function BeeSwarmSimulator(DATA){
         out.flowerIn={}
         out._flowerIn={}
         out.pollen=0
+
+        // Track every bit of honey ever collected. Spending honey lowers the
+        // balance, but the lifetime total used by the Honey Badge only grows.
+        let _honeyAmount=0
+
+        Object.defineProperty(out,'honey',{
+            configurable:true,
+            get:function(){return _honeyAmount},
+            set:function(v){
+                if(!out.honeyTrackingPaused&&v>_honeyAmount)
+                    out.stats.totalHoneyCollected=(out.stats.totalHoneyCollected||0)+(v-_honeyAmount)
+                _honeyAmount=v
+            }
+        })
+
+        out.roundHoney=function(){_honeyAmount=Math.round(_honeyAmount)}
+
         out.honey=0
         
         out.cameraRaycastPoint=new CANNON.Vec3()
@@ -25949,7 +26106,7 @@ function BeeSwarmSimulator(DATA){
             
             out.pollen=Math.round(Math.max(out.pollen,0))
             out.capacity=Math.round(out.capacity)
-            out.honey=Math.round(out.honey)
+            out.roundHoney()
             let shouldPlayReadyQuestDing=false
 
             for(let i in out.quests){
@@ -25972,6 +26129,7 @@ function BeeSwarmSimulator(DATA){
 
                     quest.completed=true
                     newlyCompleted=true
+                    out.stats.questsCompleted++
                     playEffectSound('Ding',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
 
                 }else if(!isComplete){
@@ -26009,6 +26167,8 @@ function BeeSwarmSimulator(DATA){
 
             if(shouldPlayReadyQuestDing)
                 playEffectSound('Ding',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
+
+            out.updateBadges()
             
             let b4=pollenAmount.textContent.length
             pollenAmount2.textContent=pollenAmount.textContent=MATH.addCommas((out.pollen).toString())+'/'+MATH.addCommas(player.capacity.toString())
@@ -26175,6 +26335,9 @@ function BeeSwarmSimulator(DATA){
             }else if(currentPage===4){
                 
                 document.getElementById('beequipPageContent').innerHTML=player.beequipPageHTML
+            }else if(currentPage===6&&STATS_TICK){
+
+                pages[6].innerHTML=out.getBadgesPageHTML()
             }
             
             for(let i=out.messages.length;i--;){
@@ -26186,7 +26349,7 @@ function BeeSwarmSimulator(DATA){
                 ctx.font=m.size+'px Arial'
                 ctx.fillStyle=m.color+m.life+')'
                 ctx.fillRect(width-250,height-24-(i*22),244,20)
-                ctx.fillStyle='rgb(255,255,255,'+m.life+')'
+                ctx.fillStyle='rgba('+(m.textColor||[255,255,255]).join(',')+','+m.life+')'
                 ctx.fillText(m.message,width-125,height-13-(i*22))
                 
                 if(m.life<=0){
@@ -27004,7 +27167,7 @@ function BeeSwarmSimulator(DATA){
                 s=232/met
             }
 
-            out.messages=[{message:m,color:mergedColor||'rgb('+color[0]+','+color[1]+','+color[2]+',',size:s*16,life:5,sourceKey:messageSourceKey},...out.messages]
+            out.messages=[{message:m,color:mergedColor||'rgb('+color[0]+','+color[1]+','+color[2]+',',textColor:mergedColor?[255,255,255]:(color[0]*0.2126+color[1]*0.7152+color[2]*0.0722>160?[0,0,0]:[255,255,255]),size:s*16,life:5,sourceKey:messageSourceKey},...out.messages]
         }
         
         out.bodyDir=[]
@@ -30807,7 +30970,7 @@ function BeeSwarmSimulator(DATA){
     const effectSoundLoadFailed=new Set()
     const effectSoundFiles={
         token:['BabyLove','BeamStorm','Bomb','BombSync','Collect','FestiveBlessing','FestiveGift','Fetch','FlameFuel','Focus','FrogSummon','FuzzBomb','Glitch','GummyBarage','GummyBlob','Haste','Honey','Impale','Inferno','InflateBalloons','Inspire','MapCorruption','Mark','Melody','MindHack','PollenBoost','PollenHaze','Precision','Pulse','PuppyLove','Rage','RainCloud','Scratch','Snowflake','SurpriseParty','TabbyLove','TargetPractice','TokenSpawn','Triangulate'],
-        other:['Bubble','Cannon','Coconut','Ding','Dispenser','Honeystorm','MythicMeteorShower','QuestClaimed','QuestCompleted','Slingshot','Spike','Sprinkler','ViciousBeeDefeated','ViciousBeeSummoned'],
+        other:['Badge','Bubble','Cannon','Coconut','Ding','Dispenser','Honeystorm','MythicMeteorShower','QuestClaimed','QuestCompleted','Slingshot','Spike','Sprinkler','ViciousBeeDefeated','ViciousBeeSummoned'],
         'other/beesmas':['Feast','GiftBox','Samovar'],
         'other/beesmas/lights':['Lights1','Lights2','Lights3'],
         'other/sprout':['SproutGrow1','SproutGrow2','SproutGrow3','SproutGrow4','SproutPop'],
@@ -35512,7 +35675,9 @@ function BeeSwarmSimulator(DATA){
         player.extraInfo=save.extraInfo||player.extraInfo
         if(['On','Music Only','SFX Only','Off'].indexOf(player.extraInfo.audioSetting)<0)
             player.extraInfo.audioSetting='On'
-        player.honey=save.honey
+        player.honeyTrackingPaused=true
+        player.honey=save.honey||0
+        player.honeyTrackingPaused=false
         player.pollen=save.pollen
         player.currentGear=save.currentGear
         for(let i in player.currentGear)if(i.indexOf('Snail')>-1){player.currentGear[i.replaceAll('Snail','Shell')]=player.currentGear[i].slice();delete player.currentGear[i]}
@@ -35528,6 +35693,11 @@ function BeeSwarmSimulator(DATA){
 
             player.stats[i]=save.stats[i]
         }
+
+        // Older saves have no lifetime honey counter. Seed it with the current
+        // balance so the Honey Badge reflects at least the honey they still have.
+        if(!save.stats||save.stats.totalHoneyCollected===undefined)
+            player.stats.totalHoneyCollected=Math.max(0,save.honey||0)
 
         let activeQuests={},activeQuests_beesmas={}
 

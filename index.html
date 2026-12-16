@@ -444,11 +444,11 @@
         border-radius:10px;
     }
     
-    #inventoryButton,#questButton,#beesButton,#settingsButton,#beequipButton,#catalogButton {
+    #inventoryButton,#questButton,#beesButton,#settingsButton,#badgesButton,#catalogButton {
         border-radius:4px;
     }
 
-    #inventoryButton:hover,#questButton:hover,#beesButton:hover,#settingsButton:hover,#beequipButton:hover,#catalogButton:hover{
+    #inventoryButton:hover,#questButton:hover,#beesButton:hover,#settingsButton:hover,#badgesButton:hover,#catalogButton:hover{
         
         transition-duration:0.4s;
         background-color:rgba(0,0,0,0.2);
@@ -2810,6 +2810,11 @@
             
             <path stroke='rgb(195,195,195)' fill='rgb(0,0,0,0)' stroke-width='4' d='M5 15L 10 12L15 18L20 13L25 15'></path>
             
+            <g id='beequipNotificationBadge' style='display:none;pointer-events:none'>
+                <circle cx='25' cy='5' r='6' fill='rgb(220,0,0)'></circle>
+                <text x='25' y='8.5' text-anchor='middle' fill='white' style='font-family:arial;font-size:10px;font-weight:bold'>!</text>
+            </g>
+            
         </svg>
         
         <svg id='questButton' style='width:30px;height:30px;transition-duration:0.4s;overflow:visible'>
@@ -2831,20 +2836,19 @@
             
         </svg>
         
-        <svg id='beequipButton' style='width:30px;height:30px;transition-duration:0.4s;overflow:visible'>
-            
-            <path fill='rgb(255,255,255)' transform='scale(0.056,0.056)' d='M511.883,298.395c-2.781-27.281-54.391-46.141-129.406-51.844c-7.172-42.047-15.469-90.563-17.891-103.75
-            c-5.563-30.203-45.344-47.094-74.891-25.313c-15.5,11.422-29.359,12.234-36.703,12.234s-15.5,1.625-36.703-12.234
-            c-30.719-20.094-69.328-4.891-74.875,25.313c-2.969,16.109-14.688,84.844-22.391,130.203
-            C45.211,293.817-2.711,323.114,0.117,350.723c4.25,41.625,122.266,63.671,263.578,49.218
-            C405.039,385.488,516.148,340.036,511.883,298.395z M132.289,308.348l8.156-42.406c0,0,145.188,22.828,226.75-19.578l8.156,35.891
-            C375.352,282.254,287.258,337.708,132.289,308.348z'></path>
+        <svg id='badgesButton' style='width:30px;height:30px;transition-duration:0.4s;overflow:visible'>
 
-            <g id='beequipNotificationBadge' style='display:none;pointer-events:none'>
+            <path fill='rgb(255,255,255)' d='M11 14 L7.5 27.5 L12 25.5 L15 29 L18 25.5 L22.5 27.5 L19 14 Z'></path>
+
+            <circle cx='15' cy='13' r='10' fill='rgb(255,255,255)'></circle>
+
+            <path fill='rgb(195,195,195)' d='M15 5 L16.38 9.68 L20.66 7.34 L18.33 11.62 L23 13 L18.33 14.38 L20.66 18.66 L16.38 16.32 L15 21 L13.62 16.32 L9.34 18.66 L11.67 14.38 L7 13 L11.67 11.62 L9.34 7.34 L13.62 9.68 Z'></path>
+
+            <g id='badgesNotificationBadge' style='display:none;pointer-events:none'>
                 <circle cx='25' cy='5' r='6' fill='rgb(220,0,0)'></circle>
                 <text x='25' y='8.5' text-anchor='middle' fill='white' style='font-family:arial;font-size:10px;font-weight:bold'>!</text>
             </g>
-            
+
         </svg>
         
         <svg id='catalogButton' style='width:30px;height:30px;transition-duration:0.4s;'>
@@ -4904,6 +4908,8 @@
     </div>
 
     <div class='uiPage catalogPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(0,255,0,0.5);margin-top:5px;display:none;padding:3px;padding-top:0px;font-size:13px;'></div>
+
+    <div class='uiPage badgesPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'></div>
 
 </div>
 
