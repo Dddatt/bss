@@ -40,11 +40,11 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Make the audio setting dropdown just like the quest filter dropdown.
 - [ ] Hive combos?
 - [ ] Improve mobile.
-- [ ] Badges
+- [x] Badges
   - [ ] Rename Badge Bearer's Guild.
     - [ ] Change its requirement to having at least 15 ranked badges above Junior.
     - [ ] Change the Ace Shop requirement to having at least 1 Ace rank badge.
-  - [ ] Don't add a Playtime Badge.
+  - [x] Don't add a Playtime Badge.
   - [x] Merge beequip menu with inventory.
 
 ## Dialogue Revamp
