@@ -98,6 +98,30 @@
         filter:brightness(85%);
     }
 
+    /* White switch button used to jump between the merged inventory and
+       beequip menus. Same size as a settings toggle, with the usual bevel
+       border and hover feedback. */
+    .menuSwitchButton {
+        cursor:pointer;
+        background-color:rgb(255,255,255);
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+        border-radius:8px;
+        color:rgb(0,0,0);
+        font-family:'Comic Sans MS', Comic Sans, trebuchet ms;
+        font-size:15px;
+        padding:2px 0;
+        margin-bottom:5px;
+        text-align:center;
+        transition:filter 0.2s ease;
+    }
+
+    .menuSwitchButton:hover {
+        cursor:pointer;
+        filter:brightness(85%);
+    }
+
     .settingsField {
         background-color:rgb(170,170,170);
         border:2px solid var(--ui-bevel-light);
@@ -170,6 +194,7 @@
     .uiCard,
     .inventoryPage > svg,
     .beequipPage > svg,
+    #beequipPageContent > svg,
     .beesPage > div,
     .beesPage > canvas,
     .catalogPage > div,
@@ -2854,6 +2879,8 @@
     </div>
         
     <div class='uiPage inventoryPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;'>
+
+        <div class='menuSwitchButton' id='inventoryBeequipsButton'>Beequips</div>
         
         <div id='noItemsMessage' style='text-align:center;font-size:17px;color:rgb(0,0,0,0.5)'><br>(You have no items)</div>
 
@@ -4868,7 +4895,13 @@
 
     </div>
 
-    <div class='uiPage beequipPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'></div>
+    <div class='uiPage beequipPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'>
+
+        <div class='menuSwitchButton' id='beequipInventoryButton'>Inventory</div>
+
+        <div id='beequipPageContent'></div>
+
+    </div>
 
     <div class='uiPage catalogPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(0,255,0,0.5);margin-top:5px;display:none;padding:3px;padding-top:0px;font-size:13px;'></div>
 

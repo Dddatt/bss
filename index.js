@@ -612,7 +612,6 @@ function BeeSwarmSimulator(DATA){
     let questButton=document.getElementById('questButton')
     let questCompletionBadge=document.getElementById('questCompletionBadge')
     let beesButton=document.getElementById('beesButton')
-    let beequipButton=document.getElementById('beequipButton')
     let beequipNotificationBadge=document.getElementById('beequipNotificationBadge')
     let catalogButton=document.getElementById('catalogButton')
     let settingsButton=document.getElementById('settingsButton')
@@ -942,7 +941,10 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
-    beequipButton.onclick=function(e){
+    // The inventory and beequip menus are merged: each one has a button that
+    // switches to the other. The beequip tab bar icon is kept for decoration
+    // but no longer opens anything on its own.
+    document.getElementById('inventoryBeequipsButton').onclick=function(e){
         
         if(currentPage!==4){
             
@@ -955,11 +957,17 @@ function BeeSwarmSimulator(DATA){
             player.beequipDragging=false
             player.beequipLookingAt=false
             player.updateBeequipPage()
+        }
+    }
+
+    document.getElementById('beequipInventoryButton').onclick=function(e){
+        
+        if(currentPage!==0){
             
-        } else {
-            
+            if(currentPage!==null)
             pages[currentPage].style.display='none'
-            currentPage=null
+            currentPage=0
+            pages[currentPage].style.display='block'
             player.itemDragging=false
             player.beequipDragging=false
         }
@@ -26161,7 +26169,7 @@ function BeeSwarmSimulator(DATA){
                 statString.innerHTML='<br>FPS: '+(1/dt).toFixed(2)+'<br>Delta Time: '+dt.toFixed(4)+'<br>Particle Count: '+ParticleRenderer.particles.length+'<br>Token Count: '+objects.tokens.length+'<br>Entity Count: '+(objects.bees.length+objects.tempBees.length+objects.bees.length+objects.tokens.length+objects.mobs.length+objects.explosions.length+objects.flames.length+objects.bubbles.length+objects.marks.length+objects.triangulates.length+objects.fuzzBombs.length+objects.balloons.length+objects.targets.length+objects.planters.length)+'<br><br><br>Convert Rate: '+Math.round(player.convertRate*100)+'<br>Instant Red Conversion: '+Math.round(player.instantRedConversion*100)+'%<br>Instant Blue Conversion: '+Math.round(player.instantBlueConversion*100)+'%<br>Instant White Conversion: '+Math.round(player.instantWhiteConversion*100)+'%<br>Instant Flame Conversion: '+Math.round(player.instantFlameConversion*100)+'%<br><br>Capacity Multiplier: '+Math.round(player.capacityMultiplier*100)+'%<br>Capacity Multiplier: '+Math.round(player.capacityMultiplier*100)+'%<br>Red Field Capacity: '+Math.round(player.redFieldCapacity*100)+'%<br>White Field Capacity: '+Math.round(player.whiteFieldCapacity*100)+'%<br>Blue Field Capacity: '+Math.round(player.blueFieldCapacity*100)+'%<br><br>Red Pollen: '+Math.round(player.redPollen*100)+'%<br>Blue Pollen: '+Math.round(player.bluePollen*100)+'%<br>White Pollen: '+Math.round(player.whitePollen*100)+'%<br><br>Walk Speed: '+player.walkSpeed.toFixed(1)+'<br>Jump Power: '+player.jumpPower.toFixed(1)+'%<br><br>Critical Chance: '+Math.round(player.criticalChance*100)+'%<br>Critical Power: '+Math.round(player.criticalPower*100)+'%<br>Super-Crit Chance: '+Math.round(player.superCritChance*100)+'%<br>Super-Crit Power: '+Math.round(player.superCritPower*100)+'%<br><br>Goo: '+Math.round(player.goo*100)+'%<br>Flame Pollen: '+Math.round(player.flamePollen*100)+'%<br>Flame Life: '+Math.round(player.flameLife*100)+'%<br>Bubble Pollen: '+Math.round(player.bubblePollen*100)+'%<br><br>Pollen From Tools: '+Math.round(player.pollenFromTools*100)+'%<br>Pollen From Bees: '+Math.round(player.pollenFromBees*100)+'%<br><br>White Bomb Pollen: '+Math.round(player.whiteBombPollen*100)+'%<br>Red Bomb Pollen: '+Math.round(player.redBombPollen*100)+'%<br>Blue Bomb Pollen: '+Math.round(player.blueBombPollen*100)+'%<br><br>White Bee Attack: '+player.whiteBeeAttack+'<br>Blue Bee Attack: '+player.blueBeeAttack+'<br>Red Bee Attack: '+player.redBeeAttack+'<br>Bee Attack Multiplier: '+Math.round(player.beeAttack*100)+'%<br>Defense: '+Math.round(player.defense*100)+'%<br><br>Honey At Hive: '+Math.round(player.honeyAtHive*100)+'%<br>Honey Per Pollen: '+Math.round(player.honeyPerPollen*100)+'%<br>Honey From Tokens: '+Math.round(player.honeyFromTokens*100)+'%<br><br>Red Bee Ability Rate: '+Math.round(player.redBeeAbilityRate*100)+'%<br>Blue Bee Ability Rate: '+Math.round(player.blueBeeAbilityRate*100)+'%<br>White Bee Ability Rate: '+Math.round(player.whiteBeeAbilityRate*100)+'%<br><br>Bee Movespeed: '+Math.round(player.beeSpeed*100)+'%<br>Bee Energy: '+Math.round(player.beeEnergy*100)+'%<br><br>Loot Luck: '+Math.round(player.lootLuck*100)+'%<br>Ability Duplication Chance: '+Math.round(player.abilityDuplicationChance*100+(player.hasDigitalBee&&player.extraInfo.drives.maxed?1:0))+'%<br>Bond From Treats: '+Math.round(player.bondFromTreats*100)+'%<br>Nectar Multiplier: '+Math.round(player.nectarMultiplier*100)+'%<br>Monster Respawn Rate: '+Math.round((1/player.monsterRespawnRate)*100)+'%<br><br><br>Convert Total: '+Math.round(player.convertTotal)+'<br>Attack Total: '+Math.round(player.attackTotal)
             }else if(currentPage===4){
                 
-                pages[4].innerHTML=player.beequipPageHTML
+                document.getElementById('beequipPageContent').innerHTML=player.beequipPageHTML
             }
             
             for(let i=out.messages.length;i--;){
