@@ -27627,7 +27627,9 @@ function BeeSwarmSimulator(DATA){
 
     let ROBO_BEAR_DIALOGUE=["Beep boop. I'm Robo Bear!",...(isBeesmas?
 
-        ["My sensors state that the time is Beesmas! Which is perfectly fine since the cold temperatures help prevent me from overheating. I don't need to be repaired!!!","And because I'm a robot who utilizes only logical reasoning and objectivity, subjective matters like the puny purple paper party presents don't appeal to me.","No silly decorations or sentimental gifts from me. They'll burn once the world ends. (whoops ive said too much)"]
+        ["My sensors state that the time is Beesmas! Which is perfectly fine since the cold temperatures help prevent me from overheating. I don't need to be repaired!!!",
+            "And because I'm a robot who utilizes only logical reasoning and objectivity, subjective matters like the puny purple paper party presents don't appeal to me.",
+            "No silly decorations or sentimental gifts from me. They'll burn once the world ends. (whoops ive said too much)"]
 
     :[]),(isBeesmas?'Anyways, t':'T') +"alk to me whenever you want to start or learn about the Robo Challenge!",'What do you want to do?',[['Robo Challenge Instructions',function(){NPCs.roboBear.dialogue.push('',"The Robo Challenge is a special questing challenge. To play, you'll a need Robo Pass. At the start, you can select 2 bees to activate and use. The other inactive bees will sleep at the hive.","Then, you can select a quest to complete. You have 3 mins to complete and turn in the quest to me. If you're not happy with the quests given, you can choose to reroll them.","After selecting a quest, you can select an upgrade to help you with challenges. Upgrades can give buffs(or debuffs) to bee attack or pollen, while some can give more rewards like more bees per round.","When the challenge starts, you are given a Robo Challenge debuff, decreasing more pollen and capacity per round. Each round, you need to complete and turn in the quest before the time limit.","While you complete quests, many mobs like Mechsquitos and Cogmowers may spawn. They'll try to stop you from completing the challenge. Some quests may require you to defeat them.","After completing and turning in quests, you can get Cogs and Drives, with the amount depending on how fast you complete the quest.","Cogs can be used to buy more quest rerolls and items like drives. There are 4 colors of drives, which can be used to buff your pollen and bee attack depending on which color the drives are.","The challenge ends when you run out of time. You can get many rewards based on how many rounds you completed. You can also get Cog Amulets, which give many permanent buffs to your hive."," Amulet stats are increased based on how many rounds you do. With enough drives, you can also buy a Digital Bee, which is an event bee that can be hatched and used in your hive!","That's it! Have fun!");NPCs.roboBear.dialogueIndex++}],['Claim a Free Robo Pass',function(){if(Date.now()-player.extraInfo.freeRoboPass<24*60*60*1000){NPCs.roboBear.dialogue.push('','You can claim another free Robo Pass in '+(function(s){return (s>=3600?((0.00027777777*s)|0)+'h ':'')+(s>=60?(((0.0166666667*s)%60)|0)+'m ':'')+(s|0)%60+'s'})((24*60*60-(Date.now()-player.extraInfo.freeRoboPass)*0.001)+'')+'!');}else{NPCs.roboBear.dialogue.push('','Ok!',function(){items.roboPass.amount++;player.addMessage('+1 Robo Pass');player.updateInventory();player.extraInfo.freeRoboPass=Math.ceil(Date.now())});}NPCs.roboBear.dialogueIndex++}],['Start Robo Challenge(1 Robo Pass)',function(){if(items.roboPass.amount){NPCs.roboBear.dialogue.push('',function(){player.roboChallenge={page:'bee',beesPerRound:2,beesPicked:0,activeBees:[],scene:'bee',rerollCost:10,activeUpgrades:[],round:1};player.updateRoboUI()});}else{NPCs.roboBear.dialogue.push('','You need a Robo Pass to start the challenge!');}NPCs.roboBear.dialogueIndex++}]]]
 
@@ -27734,7 +27736,7 @@ function BeeSwarmSimulator(DATA){
                     "Wait, user! I'm just a lifeless robot. THere is no need to give me a present.",
                     "My sensors already indicate that the object weighs exactly 1.156370762 kilograms. From the vibrations while it shook inside the box, I've determined its exact shape, down to the nanometer.",
                     "There is no surprise.",
-                    "You're welcome to give this gift to the <s>poor and homeless</s> others on the mountain.",
+                    "You are welcome to give this gift to the <s>poor and homeless</s> others on the mountain.",
                     "...bye..."]},
         },
 
@@ -27783,12 +27785,23 @@ function BeeSwarmSimulator(DATA){
             ornamentID:8,
             present:()=>{
                 return [
-                    "Hey dear!","What's that? A gift for me?","*Yawn* I just woke up, I'm not ready for an unboxing vlog.","However, I'm much ready for the surprise!","*crumble whooosing crumble*",'...',"A set of wind chimes!","How adorable. I think I should tape them onto my head. Once the wind picks up, I'll know to wake up and sleep rent free inside the coconut cave.","Have a gift! Or two!FOCUSON^","My dearest pocession: The 1983 Memory Match Champion trophy!ORNAMENT","Too bad there aren't any memory matches here. I heard whoever built this nice mountain was too lazy to.FOCUSON","Past that. Time for more gifts!",function(){
+                    "Hey dear!",
+                    "What's that? A gift for me?",
+                    "*Yawn* I just woke up, I'm not ready for an unboxing vlog.",
+                    "However, I'm much ready for the surprise!",
+                    "*crumble whooosing crumble*",
+                    "A set of wind chimes!",
+                    "How adorable. I think I should tape them onto my head. Once the wind picks up, I'll know to wake up and sleep rent free inside the coconut cave.",
+                    "Have a gift! Or two!FOCUSON^",
+                    "My dearest pocession: The 1983 Memory Match Champion trophy!ORNAMENT",
+                    "Too bad there aren't any memory matches here. I heard whoever built this nice mountain was too lazy to.FOCUSON",
+                    "Past that. Time for more gifts!",
+                    function(){
                         items.present.amount--
                         player.addEffect('pepperPatchBoost',false,false,undefined,3)
                         player.addMessage('Activated x3 "Pepper Patch Boost"')
                         addReward([['glitter',3],['snowflake',25]],'Spirit Bear')
-                        player.addMessage('❄️You summoned a snow storm!❄️',[200,200,255])
+                        player.addMessage('❄️Spirit Bear summoned a snow storm!❄️',[200,200,255])
                         player.startSnowStorm()
                     }
                 ]

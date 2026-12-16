@@ -35,16 +35,11 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] When beequip is equipped, equipped button text overflows out of the button.
 - [x] Quests say "Use 1 Stump Snail" instead of "Defeat"??
 - [x] Make the middle stocking have a 25% chance to spawn a beequip token of any beequip but lump of coal.
-- [ ] Hive arrangement overhaul.
+- [x] Hive arrangement overhaul.
   - [x] Overhaul hive slot positioning so they follow the pattern the original game uses.
-  - [ ] Fix up border highlights.
+- [x] Make the audio setting dropdown just like the quest filter dropdown.
 - [ ] Hive combos?
 - [ ] Improve mobile.
-- [ ] Add quality of life update that Onett did in actual BSS.
-  - [ ] "Royal Jelly until" button now opens a menu.
-    - [ ] Royal Jelly until specific bee type.
-  - [ ] Multiple shops now has an amount text field that player can use to buy that many times.
-- [x] Make the audio setting dropdown just like the quest filter dropdown.
 
 ## Dialogue Revamp
 
