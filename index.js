@@ -31763,7 +31763,11 @@ function BeeSwarmSimulator(DATA){
 
     function updateHiveOverviewSubtitle(){
 
-        let total=0,bees=0,gifted=0,mutated=0,beequipped=0,radioactive=0
+        let total=0,bees=0,gifted=0,mutated=0,beequipped=0,radioactive=0,
+            rarityAmounts={common:0,rare:0,epic:0,legendary:0,mythic:0,event:0},eventTypes=0
+
+        for(let i in beeInfo)
+            if(beeInfo[i].rarity==='event') eventTypes++
 
         for(let y=0;y<player.hive.length;y++){
 
@@ -31783,6 +31787,9 @@ function BeeSwarmSimulator(DATA){
 
                 bees++
 
+                let rarity=beeInfo[slot.type]&&beeInfo[slot.type].rarity
+
+                if(rarityAmounts[rarity]!==undefined) rarityAmounts[rarity]++
                 if(slot.gifted) gifted++
                 if(slot.mutation) mutated++
                 if(slot.beequip) beequipped++
@@ -31791,6 +31798,13 @@ function BeeSwarmSimulator(DATA){
         }
 
         document.getElementById('hiveOverviewSubtitle').textContent=bees+' / '+total+' slots filled  ·  '+gifted+' gifted  ·  '+mutated+' mutated  ·  '+beequipped+' beequipped'+(radioactive?'  ·  '+radioactive+' radioactive':'')
+
+        let rarityText=[]
+
+        for(let rarity of ['common','rare','epic','legendary','mythic','event'])
+            rarityText.push(rarityAmounts[rarity]+(rarity==='event'?' / '+eventTypes:'')+' '+rarity[0].toUpperCase()+rarity.slice(1))
+
+        document.getElementById('hiveOverviewRaritySubtitle').textContent=rarityText.join('  ·  ')
     }
 
     function buildHiveOverviewGrid(){

@@ -23,30 +23,11 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## General
 
-- [x] Make Chrome's current button styling consistent for every browser.
-- [x] Make message logs from the same source result in the same message log jumping back down as the most recent log.
-- [x] Make player lose all pollen in bag on death.
-- [x] Interact with hive (press 'e' while on hive) to see a detailed overview of your hive.
-  - [x] All bee's stats, beequips, etc.
-- [x] Dropdown at very top of quest menu.
-  - [x] Filters between regular and beesmas quests.
-  - [x] Only shows during beesmas.
-  - [x] Fix up padding.
-- [x] When beequip is equipped, equipped button text overflows out of the button.
-- [x] Quests say "Use 1 Stump Snail" instead of "Defeat"??
-- [x] Make the middle stocking have a 25% chance to spawn a beequip token of any beequip but lump of coal.
-- [x] Hive arrangement overhaul.
-  - [x] Overhaul hive slot positioning so they follow the pattern the original game uses.
-- [x] Make the audio setting dropdown just like the quest filter dropdown.
+- [x] Create bee egg items for every single bee.
 - [ ] Hive combos?
 - [ ] Improve mobile.
-- [x] Badges
-  - [x] Rename Badge Bearer's Guild.
-    - [x] Change its requirement to having at least 5 ranked badges above Junior.
-    - [x] Change the Ace Shop requirement to having at least 1 Ace rank badge.
-  - [x] Don't add a Playtime Badge.
-  - [x] Merge beequip menu with inventory.
-- [x] Create bee egg items for every single bee.
+- [ ] Add all the field badges.
+- [ ] Add a rarity total count for the hive viewer.
 
 ## Dialogue Revamp
 
