@@ -40,6 +40,10 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Make the audio setting dropdown just like the quest filter dropdown.
 - [ ] Hive combos?
 - [ ] Improve mobile.
+- [ ] Badges
+  - [ ] Rename Badge Bearer's Guild
+  - [ ] Remove Playtime Badge
+  - [ ] Merge beequip menu with inventory.
 
 ## Dialogue Revamp
 
