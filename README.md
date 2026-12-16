@@ -38,6 +38,11 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Jelly until bee type.
 	- [ ] Also a dropdown.
 	- [ ] Dividers to separate each category and also to separate “Off” from everything else.
+- [ ] Creste a new "Sprinkler Builder" item.
+  - [ ] Right after tickets, cogs, and snowflakes when ordered in inventory.
+  - [ ] Not there if player doesn't own any sprinklers.
+  - [ ] Remove 'r' keybind in wiki.
+  - [ ] Dragging item onto field places a sprinkler instead or pressing 'r'.
 
 ## Dialogue Revamp
 
