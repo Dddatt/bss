@@ -5051,7 +5051,7 @@ function BeeSwarmSimulator(DATA){
                     
                     if(!fieldInfo[params.field].haze.start){
                         
-                        objects.explosions.push(new Explosion({col:[1,1,0],pos:[(fieldInfo[params.field].width-1)*0.5+fieldInfo[params.field].x,fieldInfo[params.field].y+0.75,(fieldInfo[params.field].length-1)*0.5+fieldInfo[params.field].z],life:30,size:(fieldInfo[params.field].width+fieldInfo[params.field].length)*0.5*1.5,speed:0.1,aftershock:0,maxAlpha:0.15,backface:true,primitive:'cylinder_explosions',height:8/((fieldInfo[params.field].width+fieldInfo[params.field].length)*0.5*1.5)}))
+                        objects.explosions.push(new BoxExplosion({col:[1,1,0],pos:[(fieldInfo[params.field].width-1)*0.5+fieldInfo[params.field].x,fieldInfo[params.field].y+0.75,(fieldInfo[params.field].length-1)*0.5+fieldInfo[params.field].z],life:30,speed:0.1,aftershock:0,maxAlpha:0.15,height:8,width:fieldInfo[params.field].width,length:fieldInfo[params.field].length}))
                         
                     }
                     
@@ -10386,7 +10386,13 @@ function BeeSwarmSimulator(DATA){
             instanceBuffer:gl.createBuffer(),
             instanceData:[],
         },
-
+        
+        box_explosions:{
+            
+            instanceBuffer:gl.createBuffer(),
+            instanceData:[],
+        },
+        
         sprinkler_water:{
 
             instanceBuffer:gl.createBuffer(),
@@ -11863,6 +11869,38 @@ function BeeSwarmSimulator(DATA){
             this.size+=Math.max((this.params.size-this.size)*this.params.speed,this.params.aftershock)
             
             meshes[this.primitive].instanceData.push(this.params.pos[0],this.params.pos[1],this.params.pos[2],this.params.col[0],this.params.col[1],this.params.col[2],Math.min(this.params.life*this.lifespan,this.maxAlpha),this.backface?-this.size:this.size,this.params.height)
+            
+            return this.params.life<=0
+        }
+    }
+
+    class BoxExplosion {
+        
+        constructor(params){
+            
+            this.lifespan=1/params.life
+            this.params=params
+            this.size=0
+            this.maxAlpha=params.maxAlpha||1
+        }
+        
+        die(index){
+            
+            objects.explosions.splice(index,1)
+        }
+        
+        update(){
+            
+            this.params.life-=dt
+            this.size+=Math.max((1-this.size)*this.params.speed,this.params.aftershock)
+            
+            meshes.box_explosions.instanceData.push(
+                this.params.pos[0],this.params.pos[1],this.params.pos[2],
+                this.params.col[0],this.params.col[1],this.params.col[2],
+                Math.min(this.params.life*this.lifespan,this.maxAlpha),
+                -this.size,this.params.height,
+                this.params.width,this.params.length
+            )
             
             return this.params.life<=0
         }
@@ -20318,6 +20356,8 @@ function BeeSwarmSimulator(DATA){
         gl.enableVertexAttribArray(glCache.explosion_instanceColor)
         glCache.explosion_instanceScale=gl.getAttribLocation(explosionRendererProgram,'instance_scale')
         gl.enableVertexAttribArray(glCache.explosion_instanceScale)
+        glCache.explosion_instanceScaleXZ=gl.getAttribLocation(explosionRendererProgram,'instance_scaleXZ')
+        gl.vertexAttrib2f(glCache.explosion_instanceScaleXZ,1,1)
         glCache.explosion_viewMatrix=gl.getUniformLocation(explosionRendererProgram,'viewMatrix')
         
         glCache.text_vertPos=gl.getAttribLocation(textRendererProgram,'vertPos')
@@ -32363,6 +32403,31 @@ function BeeSwarmSimulator(DATA){
 
     meshes.cylinder_explosion.indexAmount=index.length
 
+    meshes.box_explosion={}
+    meshes.box_explosion.vertBuffer=gl.createBuffer()
+    meshes.box_explosion.indexBuffer=gl.createBuffer()
+
+    verts=[
+        -0.5,-0.5,-0.5, 0.5,-0.5,-0.5, 0.5,0.5,-0.5, -0.5,0.5,-0.5,
+        -0.5,-0.5,0.5, 0.5,-0.5,0.5, 0.5,0.5,0.5, -0.5,0.5,0.5,
+    ]
+
+    index=[
+        4,5,6, 4,6,7,
+        1,0,3, 1,3,2,
+        5,1,2, 5,2,6,
+        0,4,7, 0,7,3,
+        7,6,2, 7,2,3,
+        0,1,5, 0,5,4,
+    ]
+
+    gl.bindBuffer(gl.ARRAY_BUFFER,meshes.box_explosion.vertBuffer)
+    gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(verts),gl.STATIC_DRAW)
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes.box_explosion.indexBuffer)
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,Uint16Array.from(index),gl.STATIC_DRAW)
+
+    meshes.box_explosion.indexAmount=index.length
+
     meshes.sprinkler_water_mesh={}
     meshes.sprinkler_water_mesh.vertBuffer=gl.createBuffer()
     meshes.sprinkler_water_mesh.indexBuffer=gl.createBuffer()
@@ -36879,6 +36944,22 @@ function BeeSwarmSimulator(DATA){
         gl.vertexAttribDivisor(glCache.explosion_instanceScale,1)
         gl.drawElementsInstanced(gl.TRIANGLES,meshes.cylinder_explosion.indexAmount,gl.UNSIGNED_SHORT,0,meshes.cylinder_explosions.instanceData.length*MATH.INV_9)
         
+        gl.bindBuffer(gl.ARRAY_BUFFER,meshes.box_explosion.vertBuffer)
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes.box_explosion.indexBuffer)
+        gl.vertexAttribPointer(glCache.explosion_vertPos,3,gl.FLOAT,gl.FLASE,12,0)
+        
+        gl.bindBuffer(gl.ARRAY_BUFFER,meshes.box_explosions.instanceBuffer)
+        gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(meshes.box_explosions.instanceData),gl.DYNAMIC_DRAW)
+        gl.vertexAttribPointer(glCache.explosion_instancePos,3,gl.FLOAT,gl.FLASE,44,0)
+        gl.vertexAttribPointer(glCache.explosion_instanceColor,4,gl.FLOAT,gl.FLASE,44,12)
+        gl.vertexAttribPointer(glCache.explosion_instanceScale,2,gl.FLOAT,gl.FLASE,44,28)
+        gl.enableVertexAttribArray(glCache.explosion_instanceScaleXZ)
+        gl.vertexAttribPointer(glCache.explosion_instanceScaleXZ,2,gl.FLOAT,gl.FLASE,44,36)
+        gl.vertexAttribDivisor(glCache.explosion_instanceScaleXZ,1)
+        gl.drawElementsInstanced(gl.TRIANGLES,meshes.box_explosion.indexAmount,gl.UNSIGNED_SHORT,0,meshes.box_explosions.instanceData.length*MATH.INV_11)
+        gl.disableVertexAttribArray(glCache.explosion_instanceScaleXZ)
+        gl.vertexAttribDivisor(glCache.explosion_instanceScaleXZ,0)
+        
         gl.bindBuffer(gl.ARRAY_BUFFER,meshes.explosion.vertBuffer)
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes.explosion.indexBuffer)
         gl.vertexAttribPointer(glCache.explosion_vertPos,3,gl.FLOAT,gl.FLASE,12,0)
@@ -36897,6 +36978,7 @@ function BeeSwarmSimulator(DATA){
         
         meshes.explosions.instanceData=player.defense>=1?[player.body.position.x+player.body.velocity.x*dt,player.body.position.y+player.body.velocity.y*dt,player.body.position.z+player.body.velocity.z*dt,0.1,0.05,0,Math.sin(TIME*10)*0.15+0.5,2,1]:[]
         meshes.cylinder_explosions.instanceData=[]
+        meshes.box_explosions.instanceData=[]
         meshes.sprinkler_water.instanceData=[]
         
         textRenderer.render(dt,Math.sin(TIME*20))

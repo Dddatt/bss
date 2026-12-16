@@ -578,6 +578,7 @@ window.glsl_explosion_renderer_vsh = `#version 300 es
     in vec3 instance_pos;
     in vec4 instance_color;
     in vec2 instance_scale;
+    in vec2 instance_scaleXZ;
     
     out vec4 pixColor;
     
@@ -586,7 +587,7 @@ window.glsl_explosion_renderer_vsh = `#version 300 es
     void main(){
         
         pixColor=instance_color;
-        gl_Position=viewMatrix*vec4(vertPos*instance_scale.x*vec3(1,instance_scale.y,1)+instance_pos,1);
+        gl_Position=viewMatrix*vec4(vertPos*instance_scale.x*vec3(instance_scaleXZ.x,instance_scale.y,instance_scaleXZ.y)+instance_pos,1);
     }
 `
 window.glsl_explosion_renderer_fsh = `#version 300 es
