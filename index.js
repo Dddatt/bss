@@ -22581,7 +22581,7 @@ function BeeSwarmSimulator(DATA){
             
             out.restrictionInfo.wall=[0.3,0.7,1.2]
 
-            let amountOfBees=0,redTypes=0,blueTypes=0,epicTypes=0,legendaryTypes=0
+            let amountOfBees=0,redTypes=0,blueTypes=0,badgesAboveJunior=0,badgesAtLeastAce=0
 
             for(let y in out.hive){
                 
@@ -22597,8 +22597,14 @@ function BeeSwarmSimulator(DATA){
 
                 if(beeInfo[out.discoveredBees[i]].color==='red') redTypes++
                 if(beeInfo[out.discoveredBees[i]].color==='blue') blueTypes++
-                if(beeInfo[out.discoveredBees[i]].rarity==='epic') epicTypes++
-                if(beeInfo[out.discoveredBees[i]].rarity==='legendary') legendaryTypes++
+            }
+
+            for(let i in out.badgeTypes){
+
+                let rank=out.getBadgeRank(out.badgeTypes[i])
+
+                if(rank>0) badgesAboveJunior++
+                if(rank>=3) badgesAtLeastAce++
             }
 
             out.restrictionInfo.allowed_5=amountOfBees>=5?true:'You need 5 bees to enter the 5 Bee Zone!'
@@ -22610,8 +22616,8 @@ function BeeSwarmSimulator(DATA){
             out.restrictionInfo.allowed_35=amountOfBees>=35?true:'You need 35 bees to enter the 35 Bee Zone!'
             out.restrictionInfo.allowed_redHQ=redTypes>=4?true:'Discover 4 red bee types to enter the Red HQ!'
             out.restrictionInfo.allowed_blueHQ=blueTypes>=4?true:'Discover 4 blue bee types to enter the Blue HQ!'
-            out.restrictionInfo.allowed_sprinkler=legendaryTypes>=1?true:'Discover 1 legendary bee type to enter the Sprinkler Shop!'
-            out.restrictionInfo.allowed_ace=epicTypes>=5?true:'Discover 5 epic bee types to enter the Ace Shop!'
+            out.restrictionInfo.allowed_badgeBearerGuild=badgesAboveJunior>=5?true:'Earn at least 5 badges over Junior rank to enter the Badge Bearer\'s Guild'
+            out.restrictionInfo.allowed_ace=badgesAtLeastAce>=1?true:'Earn at least 1 Ace rank badge to enter the Ace Shop!'
             out.restrictionInfo.allowed_dapper=out.currentGear.mask!=='helmet'&&out.currentGear.mask!=='none'&&out.currentGear.boots!=='basicBoots'&&out.currentGear.boots!=='none'?true:'You must wear a nice hat and cool boots to enter the Dapper Shop!'
             out.restrictionInfo.allowed_cocoCave=!out.extraInfo.mob_coco||out.extraInfo.mob_coco<=0
 

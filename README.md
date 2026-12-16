@@ -41,9 +41,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Hive combos?
 - [ ] Improve mobile.
 - [x] Badges
-  - [ ] Rename Badge Bearer's Guild.
-    - [ ] Change its requirement to having at least 15 ranked badges above Junior.
-    - [ ] Change the Ace Shop requirement to having at least 1 Ace rank badge.
+  - [x] Rename Badge Bearer's Guild.
+    - [x] Change its requirement to having at least 5 ranked badges above Junior.
+    - [x] Change the Ace Shop requirement to having at least 1 Ace rank badge.
   - [x] Don't add a Playtime Badge.
   - [x] Merge beequip menu with inventory.
 - [x] Create bee egg items for every single bee.

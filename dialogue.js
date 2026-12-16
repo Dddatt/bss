@@ -1259,7 +1259,7 @@ window.dialogue_scienceBear=function(player,items){
 
         "Make sure to use your resources wisely! Many can be used to craft better gear.",
         "Some can also be used to boost your honey making and more!",
-        "You can make many resources by using the Blender, located in the sprinkler shop building in the 15 bee zone.",
+        "You can make many resources by using the Blender, located in the Badge Bearer's Guild in the 15 bee zone.",
         "Here's your next quest, which requires you to use the Blender:",
         function(){player.addQuest('Earth Skills',[['beeTypes',23],['pollen',900000],['goo',35000],['itemsUsingTheBlender',5],['pollenFromDandelionField',50000],['pollenFromSunflowerField',50000],['pollenFromStumpField',25000],['ladybug',8],['rhinoBeetle',8]],'scienceBear');},
         "Good!",

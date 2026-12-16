@@ -1663,7 +1663,7 @@ box(-31-27.5,34-20,68.76-5.25,8,9,1.3,[0,0,90],INFO.allowed_10,typeof INFO.allow
 box(-31,34,68.76,8,9,1.3,[0,0,90],INFO.allowed_25,typeof INFO.allowed_25==='string',false);
 box(-61,4-3.5,26.5+8.75,0.7,6,5,[90,0,0],INFO.allowed_blueHQ,typeof INFO.allowed_blueHQ==='string',false);
 box(52-68,10-3,-19-16,10,7,2,[0,30,0],INFO.allowed_20,typeof INFO.allowed_20==='string',false);
-box(49.25+2,14,68+2,1.5,5,5,[0,45,0],INFO.allowed_sprinkler,typeof INFO.allowed_sprinkler==='string',false);
+box(49.25+2,14,68+2,1.5,5,5,[0,45,0],INFO.allowed_badgeBearerGuild,typeof INFO.allowed_badgeBearerGuild==='string',false);
 box(62.5,14.5,55.5+3,1,4,7,false,INFO.allowed_ace,typeof INFO.allowed_ace==='string',false);
 box(-25,23,95,15,40,4,false,INFO.allowed_30,typeof INFO.allowed_30==='string',false);
 box(23.5,14.1,-30.9,2.5,3,5,[90,0,0],[0.85,0.85,0.85,1],false,true);
