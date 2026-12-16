@@ -46,6 +46,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
     - [ ] Change the Ace Shop requirement to having at least 1 Ace rank badge.
   - [x] Don't add a Playtime Badge.
   - [x] Merge beequip menu with inventory.
+- [x] Create bee egg items for every single bee.
 
 ## Dialogue Revamp
 

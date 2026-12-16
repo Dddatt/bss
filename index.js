@@ -10025,41 +10025,62 @@ function BeeSwarmSimulator(DATA){
         },
     }
 
-    for(let i in beeInfo){
+    // Same order as the bees tab menu: by rarity, then alphabetically.
+    let beesTabOrder=[]
 
-        if(beeInfo[i].rarity==='event'){
+    for(let i in beeInfo) beesTabOrder.push(i)
 
-            let id=i+'BeeEgg'
-            
-            itemSVGCode[id]=itemSVGCode.basicEgg
+    beesTabOrder.sort()
 
-            pages[0].innerHTML+="<svg id='"+id+"' style='width:200px;height:70px;cursor:pointer;border-radius:5px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>"+MATH.doGrammar(i)+" Bee Egg</text><text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A permanent egg that</text><text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>always hatches into</text><text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>a "+MATH.doGrammar(i)+" Bee!</text><text id='"+id+"_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text><path fill='rgb(255,255,0)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path fill='rgb(0,0,0)' d='M20 30 C 20 40 50 40 50 30L50 40C 50 50 20 50 20 40'></path><path fill='rgb(0,0,0,0.3)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path></svg>"
+    beesTabOrder.sort((a,b)=>['common','rare','epic','legendary','mythic','event'].indexOf(beeInfo[a].rarity)-['common','rare','epic','legendary','mythic','event'].indexOf(beeInfo[b].rarity))
 
-            items[i+'BeeEgg']={
-            
-                canUseOnSlot:(slot)=>{
+    for(let i of beesTabOrder){
 
-                    return true
-                },
-                amount:0,u:128*4/2048,v:128*5/2048,value:Infinity,
-                use:function(){
+        let id=i+'BeeEgg',
+            beeName=MATH.doGrammar(i),
+            article=['a','e','i','o','u'].indexOf(i[0].toLowerCase())>-1?'an':'a',
+            isEvent=beeInfo[i].rarity==='event'
+
+        itemSVGCode[id]=itemSVGCode.basicEgg.replace('<title>Basic Egg</title>','<title>'+beeName+' Bee Egg</title>')
+
+        pages[0].innerHTML+="<svg id='"+id+"' style='width:200px;height:70px;cursor:pointer;border-radius:5px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>"+beeName+" Bee Egg</text><text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>An egg that always</text><text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>hatches into</text><text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+article+" "+beeName+" Bee!</text><text id='"+id+"_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text><path fill='rgb(255,255,0)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path fill='rgb(0,0,0)' d='M20 30 C 20 40 50 40 50 30L50 40C 50 50 20 50 20 40'></path><path fill='rgb(0,0,0,0.3)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path></svg>"
+
+        items[id]={
+
+            canUseOnSlot:(slot)=>{
+
+                return true
+            },
+            amount:0,u:128*4/2048,v:128*5/2048,value:Infinity,
+            use:function(){
+
+                if(isEvent){
 
                     for(let j in objects.bees){
 
                         if(objects.bees[j].type===i){
-                            
-                            player.addMessage('You can only have 1 '+MATH.doGrammar(i)+' Bee!',COLORS.redArr)
+
+                            player.addMessage('You can only have 1 '+beeName+' Bee!',COLORS.redArr)
                             return
                         }
                     }
-                    
-                    player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type=i
-                    player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted=false
-                    
-                    player.beePopup={type:i,message:'You hatched a...',time:TIME,gifted:false}
-                    
-                    player.updateHive()
                 }
+
+                let slot=player.hive[player.hiveIndex[1]][player.hiveIndex[0]]
+
+                for(let j in player.currentGear.beequips)
+                    if(slot.beequip&&slot.beequip.id===player.currentGear.beequips[j].id)
+                        player.currentGear.beequips[j].bee=undefined
+
+                slot.beequip=undefined
+                slot.type=i
+                slot.gifted=isEvent?false:Math.random()<1/100
+
+                if(!isEvent) items[id].amount--
+
+                player.beePopup={type:i,message:'You hatched a...',time:TIME,gifted:slot.gifted}
+
+                player.updateHive()
             }
         }
     }
