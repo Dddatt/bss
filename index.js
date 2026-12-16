@@ -944,21 +944,26 @@ function BeeSwarmSimulator(DATA){
     // The inventory and beequip menus are merged: each one has a button that
     // switches to the other. The beequip tab bar icon is kept for decoration
     // but no longer opens anything on its own.
-    document.getElementById('inventoryBeequipsButton').onclick=function(e){
+    // The inventory page's innerHTML is rebuilt during setup (event bee eggs
+    // are appended), which replaces the button element, so this click has to
+    // be caught by delegation on the page instead of on the button itself.
+    pages[0].addEventListener('click',function(e){
         
-        if(currentPage!==4){
+        let button=e.target&&e.target.closest?e.target.closest('#inventoryBeequipsButton'):false
+        
+        if(!button||currentPage===4)
+            return
             
-            if(currentPage!==null)
-            pages[currentPage].style.display='none'
-            currentPage=4
-            beequipNotificationBadge.style.display='none'
-            pages[currentPage].style.display='block'
-            player.itemDragging=false
-            player.beequipDragging=false
-            player.beequipLookingAt=false
-            player.updateBeequipPage()
-        }
-    }
+        if(currentPage!==null)
+        pages[currentPage].style.display='none'
+        currentPage=4
+        beequipNotificationBadge.style.display='none'
+        pages[currentPage].style.display='block'
+        player.itemDragging=false
+        player.beequipDragging=false
+        player.beequipLookingAt=false
+        player.updateBeequipPage()
+    })
 
     document.getElementById('beequipInventoryButton').onclick=function(e){
         
