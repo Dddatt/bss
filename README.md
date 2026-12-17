@@ -39,6 +39,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] Make all effect modifier text (the x2 text on the icon's bottom right corner) also have white text only with a black stroke border.
   - [ ] Make hotbar slots have a "[{key}]" in the top right corner, where key is the number key needed. It is also white with black stroke border.
   - [ ] Why is some text so blurry or low quality?
+  - [ ] Make every single inch of text the same font. EVERY.
+    - [ ] Use "Average Sans".
+    - [ ] Make it consistent with browsers too.
 
 ## Dialogue Revamp
 
