@@ -26757,11 +26757,18 @@ function BeeSwarmSimulator(DATA){
                 
                 m.life-=dt
                 
+                // Re-set the alignment every frame: other UI text changed it
+                // since the message was added, which made messages drift off
+                // center. The coordinates are the center of the background.
+                ctx.save()
+                ctx.textAlign='center'
+                ctx.textBaseline='middle'
                 ctx.font=m.size+'px Average Sans'
                 ctx.fillStyle=m.color+m.life+')'
                 ctx.fillRect(width-250,height-24-(i*22),244,20)
                 ctx.fillStyle='rgba('+(m.textColor||[255,255,255]).join(',')+','+m.life+')'
-                ctx.fillText(m.message,width-125,height-13-(i*22))
+                ctx.fillText(m.message,width-128,height-14-(i*22))
+                ctx.restore()
                 
                 if(m.life<=0){
                     
@@ -31954,12 +31961,26 @@ function BeeSwarmSimulator(DATA){
         if(!rows||!cols)
             return
 
-        let scale=HIVE_OVERVIEW_SCALE,
-            xSpacing=HIVE_SLOT_X_SPACING*scale,
+        let padding=2,
+            hexBase=HIVE_SLOT_X_SPACING/1.5*2,
+            scale=HIVE_OVERVIEW_SCALE,
+            pane=document.getElementById('hiveOverviewLeftPane'),
+            // The pane has 8px of padding on each side; the grid adds its own
+            // padding around the hexes. The whole hive is shrunk to fit, so
+            // the left side never scrolls; only a small window makes it
+            // smaller than its normal size.
+            paneWidth=pane?pane.clientWidth-16-padding*2:0,
+            paneHeight=pane?pane.clientHeight-16-padding*2:0
+
+        if(paneWidth>0&&paneHeight>0)
+            scale=Math.min(scale,
+                paneWidth/((cols-1)*HIVE_SLOT_X_SPACING+hexBase),
+                paneHeight/((rows-1)*HIVE_SLOT_Y_SPACING+HIVE_SLOT_Y_SPACING*0.5+hexBase*Math.sqrt(3)/2))
+
+        let xSpacing=HIVE_SLOT_X_SPACING*scale,
             ySpacing=HIVE_SLOT_Y_SPACING*scale,
-            hexWidth=(HIVE_SLOT_X_SPACING/1.5*2)*scale,
-            hexHeight=hexWidth*Math.sqrt(3)/2,
-            padding=2
+            hexWidth=hexBase*scale,
+            hexHeight=hexWidth*Math.sqrt(3)/2
 
         grid.style.width=((cols-1)*xSpacing+hexWidth+padding*2)+'px'
         grid.style.height=((rows-1)*ySpacing+ySpacing*0.5+hexHeight+padding*2)+'px'

@@ -260,6 +260,19 @@
         filter:brightness(90%);
     }
 
+    /* Press feedback for every button with the two-tone bevel border: swap
+       the light and dark edges so it looks pushed in while clicked. */
+    button:active,
+    .mainMenuWiki:active,
+    .settingsButton:active,
+    .menuSwitchButton:active,
+    .settingsField:active,
+    .questFilterSelect:active {
+        border-color:var(--ui-bevel-dark);
+        border-right-color:var(--ui-bevel-light);
+        border-bottom-color:var(--ui-bevel-light);
+    }
+
     /* Inset card border so item/entry containers keep their existing sizes.
        An explicit outline color keeps the bevel the same in every browser. */
     .uiCard,
@@ -321,7 +334,7 @@
         filter:brightness(80%);
     }
 
-    .saveDeleteButton,#nectarCondenserX,.beequipDeleteButton,.beequipDetailClose {
+    .saveDeleteButton,.beequipDeleteButton,.beequipDetailClose {
         background-color:rgb(255,0,0);
     }
 
@@ -460,11 +473,17 @@
         margin-top:5px;
     }
 
-    #nectarCondenserX {
+    /* Every close "X" button in the game shares the Blender UI's red style. */
+    #blenderX,#shrineX,#nectarCondenserX,#hiveOverviewX,.beequipDetailClose {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:0;
+        background-color:rgb(255,0,0);
         transition-duration:0s;
     }
 
-    #nectarCondenserX:hover {
+    #blenderX:hover,#shrineX:hover,#nectarCondenserX:hover,#hiveOverviewX:hover,.beequipDetailClose:hover {
         background-color:rgb(200,0,0);
     }
 
@@ -615,17 +634,6 @@
         background-color:rgb(0,0,0,0.3);
     }
     
-    #blenderX{
-        
-        background-color:rgb(255,0,0);
-        transition-duration:0s;
-    }
-    
-    #blenderX:hover{
-        
-        background-color:rgb(200,0,0);
-    }
-    
     #leftBlenderButton,#rightBlenderButton{
         
         background-color:rgb(30,90,255);
@@ -651,15 +659,10 @@
         
         transition-duration:0s;
     }
-    
-    #shrineX:hover{
-        
-        background-color:rgb(200,0,0);
-    }
 
-    #shrineX{
+    #blenderTitle{
         
-        background-color:rgb(255,0,0);
+        font-weight:bold;
     }
     
     #shrineDonate{
@@ -2961,7 +2964,7 @@
         <svg id='questButton' style='width:30px;height:30px;transition-duration:0.4s;overflow:visible'>
             
             <path fill='rgb(255,255,255)' d='M 0 6 L 10 2L 20 6L 30 2L 30 24L 20 28L 10 24 L 0 28' transform='translate(3,0) scale(0.8,1)'></path>
-            <text fill='rgb(195,195,195)' stroke='rgb(195,195,195)' stroke-width='0.3' x='11.5' y='20.8' style='font-family:Average Sans;font-size:18px'>?</text>
+            <text fill='rgb(195,195,195)' stroke='rgb(195,195,195)' stroke-width='0.3' x='11.5' y='20.8' style='font-family:Average Sans;font-size:18px;font-weight:bold'>?</text>
             <g id='questCompletionBadge' style='display:none;pointer-events:none'>
                 <circle cx='25' cy='5' r='6' fill='rgb(220,0,0)'></circle>
                 <text x='25' y='8.5' text-anchor='middle' fill='white' style='font-family:Average Sans;font-size:10px;font-weight:bold'>!</text>
@@ -5215,7 +5218,7 @@
 
 <div id='blenderMenu' style='position:fixed;width:400px;height:300px;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(22, 54, 196);border-radius:4px;color:rgb(255,255,255);font-size:17px;text-align:center;display:none'>
     
-    <button id='blenderX' style='border-radius:3px;margin-left:-365px;margin-top:3px;width:30px;height:30px;font-family:Average Sans;padding-bottom:5px;'>X</button>
+    <button id='blenderX' style='border-radius:3px;margin-left:-365px;margin-top:3px;width:30px;height:30px;font-family:Average Sans;'>X</button>
     
     <p id='blenderTitle' style='margin-top:-27px;font-size:18px'></p>
     
@@ -5251,9 +5254,9 @@
 
 <div id='shrineMenu' style='position:fixed;width:400px;height:300px;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(22, 54, 196);border-radius:4px;color:rgb(255,255,255);font-size:17px;text-align:center;display:none'>
     
-    <button id='shrineX' style='border-radius:3px;margin-left:-365px;margin-top:3px;width:30px;height:30px;font-family:Average Sans;padding-bottom:5px;transition-duration:0s'>X</button>
+    <button id='shrineX' style='border-radius:3px;margin-left:-365px;margin-top:3px;width:30px;height:30px;font-family:Average Sans;'>X</button>
     
-    <p style='margin-left:15px;margin-top:-27px;font-size:22px'>What would you like to donate<br>to the Wind Shrine?</p>
+    <p style='margin-left:15px;margin-top:-27px;font-size:22px;font-weight:bold'>What would you like to donate<br>to the Wind Shrine?</p>
     
     <p id='shrineItemName' style='margin-left:-180px;margin-top:29px;font-size:18px'>itemname</p>
     
@@ -5272,9 +5275,9 @@
 
 <div id='nectarCondenserMenu' style='position:fixed;width:400px;max-width:calc(100vw - 20px);height:auto;padding-bottom:12px;box-sizing:border-box;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(22,54,196);border-radius:4px;color:rgb(255,255,255);font-size:17px;text-align:center;display:none'>
 
-    <button id='nectarCondenserX' style='border-radius:3px;margin-left:-365px;margin-top:3px;width:30px;height:30px;font-family:Average Sans;padding-bottom:5px'>X</button>
+    <button id='nectarCondenserX' style='border-radius:3px;margin-left:-365px;margin-top:3px;width:30px;height:30px;font-family:Average Sans;'>X</button>
 
-    <p style='margin: -27px 0 8px 15px;font-size:22px'>Nectar Condenser</p>
+    <p style='margin: -27px 0 8px 15px;font-size:22px;font-weight:bold'>Nectar Condenser</p>
     <p style='font-size:15px;margin:12px 16px'>Convert every 2 hours of Nectar into one Nectar Vial. Unconverted Nectar remains active.</p>
 
     <div id='nectarCondenserOptions' style='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 12px'>
@@ -5310,8 +5313,8 @@
 <div id='hiveOverviewMenu' style='position:fixed;width:900px;max-width:calc(100vw - 20px);height:640px;max-height:calc(100vh - 20px);z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(22,54,196);border-radius:6px;color:rgb(255,255,255);font-size:17px;text-align:center;display:none;box-sizing:border-box;box-shadow:0 12px 45px rgb(0,0,0,0.55);overflow:hidden'>
 
     <div style='display:flex;align-items:center;padding:8px 10px 0 10px'>
-        <button id='hiveOverviewX' style='border-radius:3px;width:30px;height:30px;font-family:Average Sans;padding-bottom:5px;cursor:pointer'>X</button>
-        <div style='flex:1;font-size:22px;margin-right:30px'>Your Hive</div>
+        <button id='hiveOverviewX' style='border-radius:3px;width:30px;height:30px;font-family:Average Sans;cursor:pointer'>X</button>
+        <div style='flex:1;font-size:22px;font-weight:bold;margin-right:30px'>Your Hive</div>
     </div>
 
     <div id='hiveOverviewSubtitle' style='font-size:13px;color:rgb(175,195,255);margin:2px 0 2px'></div>
@@ -5319,8 +5322,8 @@
 
     <div style='display:flex;gap:12px;padding:0 12px 12px 12px;height:calc(100% - 78px);box-sizing:border-box'>
 
-        <div style='flex:0 0 262px;background-color:rgb(0,30,145);border:2px solid rgb(0,20,105);border-radius:8px;overflow:auto;padding:8px;box-sizing:border-box'>
-            <div id='hiveOverviewGrid' style='position:relative;margin:auto'></div>
+        <div id='hiveOverviewLeftPane' style='flex:0 0 262px;background-color:rgb(0,30,145);border:2px solid rgb(0,20,105);border-radius:8px;overflow:hidden;padding:8px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-end'>
+            <div id='hiveOverviewGrid' style='position:relative;margin:0'></div>
         </div>
 
         <div id='hiveOverviewInfo' style='flex:1;min-width:0;background-color:rgb(0,30,145);border:2px solid rgb(0,20,105);border-radius:8px;padding:12px 14px;text-align:left;overflow-y:auto;overflow-x:hidden;box-sizing:border-box'></div>
