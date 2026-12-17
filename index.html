@@ -99,8 +99,9 @@
     }
 
     /* Settings rows put the description on the left in black and the
-       current value on the right, so toggles and dropdowns line up. */
-    .settingsButton.settingsRow {
+       current value on the right, so toggles, fields and dropdowns line up. */
+    .settingsButton.settingsRow,
+    .settingsField.settingsRow {
         display:flex;
         align-items:center;
         justify-content:space-between;
@@ -117,80 +118,43 @@
         text-overflow:ellipsis;
     }
 
-    .settingsRow .settingsValueWrap {
-        display:flex;
-        align-items:center;
-        justify-content:flex-end;
-        gap:4px;
-        min-width:0;
-    }
-
     .settingsRow .settingsValue {
         text-align:right;
         white-space:nowrap;
     }
 
-    .settingsChevron {
+    /* Native dropdowns keep the system popup; only the closed control is
+       restyled so it sits against the chevron on the right of its row. */
+    .settingsSelect {
         flex:none;
-        width:14px;
-        height:14px;
+        max-width:70%;
+        min-width:0;
+        padding:0 20px 0 4px;
+        border:0;
+        outline:none;
+        background-color:transparent;
         background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M4%206l4-4%204%204'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Cpath%20d='M4%2010l4%204%204-4'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
         background-repeat:no-repeat;
-        background-position:center;
+        background-position:right 2px center;
         background-size:14px 14px;
-    }
-
-    .settingsDropdown {
-        position:relative;
-        user-select:none;
-        -webkit-user-select:none;
-    }
-
-    .settingsDropdownMenu {
-        display:none;
-        position:absolute;
-        left:0;
-        right:0;
-        top:calc(100% + 2px);
-        z-index:20;
-        padding:2px 0;
-        background-color:rgb(170,170,170);
-        border:2px solid var(--ui-bevel-light);
-        border-right-color:var(--ui-bevel-dark);
-        border-bottom-color:var(--ui-bevel-dark);
-        border-radius:8px;
-        box-shadow:0 3px 8px rgba(0,0,0,0.35);
-    }
-
-    .settingsDropdown.open .settingsDropdownMenu {
-        display:block;
-    }
-
-    .settingsDropdown.settingsDropdownUp .settingsDropdownMenu {
-        top:auto;
-        bottom:calc(100% + 2px);
-    }
-
-    .settingsDropdownOption {
-        padding:3px 8px;
+        appearance:none;
+        -webkit-appearance:none;
+        -moz-appearance:none;
         color:rgb(0,0,0);
+        font-family:inherit;
+        font-size:inherit;
         text-align:right;
+        text-align-last:right;
         cursor:pointer;
     }
 
-    .settingsDropdownOption:hover {
-        background-color:rgba(255,255,255,0.35);
+    .settingsSelect option {
+        color:rgb(0,0,0);
+        background-color:rgb(170,170,170);
     }
 
-    .settingsDropdownOption.selected {
-        font-weight:bold;
-    }
-
-    .settingsDropdownDivider {
-        height:0;
-        margin:3px 6px;
-        border-top:2px solid var(--ui-bevel-dark);
-        opacity:0.6;
+    .settingsSelect::-ms-expand {
+        display:none;
     }
 
     /* White switch button used to jump between the merged inventory and
@@ -4992,21 +4956,20 @@
         <div class="settingsButton settingsRow" style="margin-top:10px;font-size:15px;" id="togglePollenText"></div>
         <div class="settingsButton settingsRow" style="margin-top:5px;font-size:15px;" id="togglePollenAbv"></div>
         <div class="settingsButton settingsRow" style="margin-top:5px;font-size:15px;" id="toggleLowGraph"></div>
-        <div class="settingsButton settingsRow settingsDropdown" style="margin-top:5px;font-size:15px;" id="toggleAudio" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
+        <div class="settingsButton settingsRow" style="margin-top:5px;font-size:15px;">
             <span class="settingsLabel">Audio</span>
-            <span class="settingsValueWrap">
-                <span class="settingsValue" id="toggleAudioValue">On</span>
-                <span class="settingsChevron"></span>
-            </span>
-            <div class="settingsDropdownMenu" role="listbox">
-                <div class="settingsDropdownOption" role="option" data-value="On">On</div>
-                <div class="settingsDropdownOption" role="option" data-value="Music Only">Music Only</div>
-                <div class="settingsDropdownOption" role="option" data-value="SFX Only">SFX Only</div>
-                <div class="settingsDropdownDivider" role="separator"></div>
-                <div class="settingsDropdownOption" role="option" data-value="Off">Off</div>
-            </div>
+            <select class="settingsSelect" id="toggleAudio">
+                <option value="On">On</option>
+                <option value="Music Only">Music Only</option>
+                <option value="SFX Only">SFX Only</option>
+                <hr>
+                <option value="Off">Off</option>
+            </select>
         </div>
-        <div class="settingsField" style="margin-top:5px;font-size:15px;">Sensitivity: <input id='sensitivitySetting' type='number' value='10' min='0' max='100' style='background-color:rgb(255,255,255,0.5);padding-left:4px;width:40px;transform:scale(0.8,0.8);font-family:comic sans ms'></input></div>
+        <div class="settingsField settingsRow" style="margin-top:5px;font-size:15px;">
+            <span class="settingsLabel">Sensitivity</span>
+            <input id='sensitivitySetting' type='number' value='10' min='0' max='100' style='background-color:rgba(255,255,255,0.5);padding:0 4px;width:48px;border:0;border-radius:4px;font-family:comic sans ms;font-size:13px;text-align:right;'></input>
+        </div>
 
         <div style='font-size:17px;text-align:center;margin-top:10px'>Statistics</div>
 
@@ -5014,20 +4977,16 @@
 
         <div style='font-size:17px;text-align:center;margin-top:10px'>Auto Jelly Settings<br><div style='font-size:12px'>When you use a royal jelly or star jelly, more will be automatically used until the following requirements(or better) are met:</div></div>
 
-        <div class="settingsButton settingsRow settingsDropdown settingsDropdownUp" style="margin-top:10px;font-size:15px;" id="autoJellySettingsUntil" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
+        <div class="settingsButton settingsRow" style="margin-top:10px;font-size:15px;">
             <span class="settingsLabel">Roll until</span>
-            <span class="settingsValueWrap">
-                <span class="settingsValue" id="autoJellySettingsUntilValue">Rare</span>
-                <span class="settingsChevron"></span>
-            </span>
-            <div class="settingsDropdownMenu" role="listbox">
-                <div class="settingsDropdownOption" role="option" data-value="rare">Rare</div>
-                <div class="settingsDropdownOption" role="option" data-value="epic">Epic</div>
-                <div class="settingsDropdownOption" role="option" data-value="legendary">Legendary</div>
-                <div class="settingsDropdownOption" role="option" data-value="mythic">Mythic</div>
-                <div class="settingsDropdownDivider" role="separator"></div>
-                <div class="settingsDropdownOption" role="option" data-value="off">Off</div>
-            </div>
+            <select class="settingsSelect" id="autoJellySettingsUntil">
+                <option value="rare">Rare</option>
+                <option value="epic">Epic</option>
+                <option value="legendary">Legendary</option>
+                <option value="mythic">Mythic</option>
+                <hr>
+                <option value="off">Off</option>
+            </select>
         </div>
         <div class="settingsButton settingsRow" style="margin-top:3px;font-size:15px;" id="autoJellySettingsGifted"></div>
 

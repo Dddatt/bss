@@ -1135,25 +1135,6 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
-    function closeSettingsDropdowns(except){
-
-        let open=document.getElementsByClassName('settingsDropdown open')
-
-        for(let i=open.length-1;i>=0;i--){
-
-            if(open[i]!==except){
-
-                open[i].classList.remove('open')
-                open[i].setAttribute('aria-expanded','false')
-            }
-        }
-    }
-
-    document.addEventListener('click',function(e){
-
-        closeSettingsDropdowns(e.target&&e.target.closest?e.target.closest('.settingsDropdown'):null)
-    },true)
-
     settingsButton.onclick=function(e){
 
         if(currentPage!==3){
@@ -1170,72 +1151,17 @@ function BeeSwarmSimulator(DATA){
                 document.getElementById(id).innerHTML='<span class="settingsLabel">'+label+'</span><span class="settingsValue" style="color:'+(enabled?'rgb(0,150,0)':'rgb(180,0,0)')+'">'+(enabled?onText:offText)+'</span>'
             }
 
-            function markDropdownSelection(id,value){
-
-                let options=document.getElementById(id).getElementsByClassName('settingsDropdownOption')
-
-                for(let i=0;i<options.length;i++){
-
-                    let selected=options[i].getAttribute('data-value')===value
-
-                    options[i].classList.toggle('selected',selected)
-                    options[i].setAttribute('aria-selected',selected?'true':'false')
-                }
-            }
-
-            function setupSettingsDropdown(row,onSelect){
-
-                row.onclick=function(e){
-
-                    let option=e.target&&e.target.closest?e.target.closest('.settingsDropdownOption'):null
-
-                    if(option){
-
-                        onSelect(option.getAttribute('data-value'))
-                        row.classList.remove('open')
-                        row.setAttribute('aria-expanded','false')
-                        return
-                    }
-
-                    let open=!row.classList.contains('open')
-
-                    closeSettingsDropdowns(row)
-                    row.classList.toggle('open',open)
-                    row.setAttribute('aria-expanded',open?'true':'false')
-                }
-
-                row.onkeydown=function(e){
-
-                    if(e.key==='Enter'||e.key===' '){
-
-                        e.preventDefault()
-                        row.click()
-
-                    } else if(e.key==='Escape'){
-
-                        row.classList.remove('open')
-                        row.setAttribute('aria-expanded','false')
-                    }
-                }
-            }
-
             function re(){
 
                 setToggleRow('togglePollenText','Pollen Text',player.extraInfo.enablePollenText,'On','Off')
                 setToggleRow('togglePollenAbv','Abbreviate Pollen',player.extraInfo.enablePollenAbv,'On','Off')
                 setToggleRow('toggleLowGraph','Ugly Graphics',player.extraInfo.enableLowGraph,'On','Off')
 
-                let audioValue=document.getElementById('toggleAudioValue')
+                toggleAudio.value=player.extraInfo.audioSetting
+                toggleAudio.style.color=player.extraInfo.audioSetting==='On'?'rgb(0,150,0)':player.extraInfo.audioSetting==='Off'?'rgb(180,0,0)':'rgb(180,100,0)'
 
-                audioValue.innerHTML=player.extraInfo.audioSetting
-                audioValue.style.color=player.extraInfo.audioSetting==='On'?'rgb(0,150,0)':player.extraInfo.audioSetting==='Off'?'rgb(180,0,0)':'rgb(180,100,0)'
-                markDropdownSelection('toggleAudio',player.extraInfo.audioSetting)
-
-                let untilValue=document.getElementById('autoJellySettingsUntilValue')
-
-                untilValue.innerHTML=MATH.doGrammar(player.autoRJSettings.until)
-                untilValue.style.color='rgb(0,0,0)'
-                markDropdownSelection('autoJellySettingsUntil',player.autoRJSettings.until)
+                autoJellySettingsUntil.value=player.autoRJSettings.until
+                autoJellySettingsUntil.style.color='rgb(0,0,0)'
 
                 setToggleRow('autoJellySettingsGifted','Require gifted',player.autoRJSettings.gifted,'Yes','No')
             }
@@ -1260,12 +1186,14 @@ function BeeSwarmSimulator(DATA){
                 },50)
             }
 
-            setupSettingsDropdown(document.getElementById('toggleAudio'),function(value){
+            toggleAudio.onkeydown=preventSelectTypeAhead
 
-                player.extraInfo.audioSetting=value
+            toggleAudio.onchange=function(){
+
+                player.extraInfo.audioSetting=toggleAudio.value
                 applyAudioSetting()
                 re()
-            })
+            }
 
             document.getElementById('sensitivitySetting').onchange=function(){
 
@@ -1283,11 +1211,13 @@ function BeeSwarmSimulator(DATA){
                 player.health=-100
             }
 
-            setupSettingsDropdown(document.getElementById('autoJellySettingsUntil'),function(value){
+            autoJellySettingsUntil.onkeydown=preventSelectTypeAhead
 
-                player.autoRJSettings.until=value
+            autoJellySettingsUntil.onchange=function(){
+
+                player.autoRJSettings.until=autoJellySettingsUntil.value
                 re()
-            })
+            }
 
             document.getElementById('autoJellySettingsGifted').onclick=function(){
                 
