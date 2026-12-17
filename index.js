@@ -1160,6 +1160,9 @@ function BeeSwarmSimulator(DATA){
                 toggleAudio.value=player.extraInfo.audioSetting
                 toggleAudio.style.color=player.extraInfo.audioSetting==='On'?'rgb(0,150,0)':player.extraInfo.audioSetting==='Off'?'rgb(180,0,0)':'rgb(180,100,0)'
 
+                if(['off','epic','legendary','mythic'].indexOf(player.autoRJSettings.until)<0)
+                    player.autoRJSettings.until='off'
+
                 autoJellySettingsUntil.value=player.autoRJSettings.until
                 autoJellySettingsUntil.style.color='rgb(0,0,0)'
 
@@ -10074,7 +10077,7 @@ function BeeSwarmSimulator(DATA){
                     player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type=type
                     player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted=Math.random()<1/100
                     
-                    if(player.autoRJSettings.until==='off'||(['rare','epic','legendary','mythic'].indexOf(beeInfo[type].rarity)>=['rare','epic','legendary','mythic'].indexOf(player.autoRJSettings.until)&&(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted&&player.autoRJSettings.gifted||!player.autoRJSettings.gifted))){
+                    if(['rare','epic','legendary','mythic'].indexOf(beeInfo[type].rarity)>=Math.max(0,['rare','epic','legendary','mythic'].indexOf(player.autoRJSettings.until))&&(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted&&player.autoRJSettings.gifted||!player.autoRJSettings.gifted)){
 
                         break
                     }
@@ -10135,7 +10138,7 @@ function BeeSwarmSimulator(DATA){
                     player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type=type
                     player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted=true
                     
-                    if(player.autoRJSettings.until==='off'||['rare','epic','legendary','mythic'].indexOf(beeInfo[type].rarity)>=['rare','epic','legendary','mythic'].indexOf(player.autoRJSettings.until)){
+                    if(['rare','epic','legendary','mythic'].indexOf(beeInfo[type].rarity)>=Math.max(0,['rare','epic','legendary','mythic'].indexOf(player.autoRJSettings.until))){
 
                         break
                     }
@@ -22584,7 +22587,7 @@ function BeeSwarmSimulator(DATA){
 
     player=(function(out){
 
-        out.autoRJSettings={until:'rare',gifted:false}
+        out.autoRJSettings={until:'off',gifted:false}
 
         out.restrictionInfo={}
         
