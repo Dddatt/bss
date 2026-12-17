@@ -42,6 +42,14 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] Make every single inch of text the same font. EVERY.
     - [ ] Use "Average Sans".
     - [ ] Make it consistent with browsers too.
+- [ ] Buttons with dual border color and hover feedback need click feedback.
+  - [ ] Dual border's colors swap on mouse press.
+- [ ] Make Nectar Condenser look like a vial.
+- [ ] Quest rewards modal.
+  - [ ] Possibly borrow from Stickbug and Robo Challenge modals.
+- [ ] Quest requirements that have been completed say "Complete" is the parentheses instead of the number.
+- [ ] Center the text in log messages properly.
+- [ ] Show rewards in the badges menu.
 
 ## Dialogue Revamp
 
