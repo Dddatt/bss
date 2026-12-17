@@ -1630,7 +1630,7 @@ function BeeSwarmSimulator(DATA){
         
         red_cannon:{
             
-            isMachine:true,minX:30-3,maxX:30+3,minY:0,maxY:5,minZ:-9-3,maxZ:-9+3,message:'Use Red Cannon',func:function(player){
+            isMachine:true,cooldown:5,minX:30-3,maxX:30+3,minY:0,maxY:5,minZ:-9-3,maxZ:-9+3,message:'Use Red Cannon',func:function(player){
                 
                 playEffectSound('Cannon',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 player.stats.timesUsingTheRedCannon++
@@ -1652,7 +1652,7 @@ function BeeSwarmSimulator(DATA){
         
         yellow_cannon:{
             
-            isMachine:true,minX:-67-3,maxX:-67+3,minY:22,maxY:26,minZ:49-3,maxZ:49+3,message:'Use Yellow Cannon',func:function(player){
+            isMachine:true,cooldown:5,minX:-67-3,maxX:-67+3,minY:22,maxY:26,minZ:49-3,maxZ:49+3,message:'Use Yellow Cannon',func:function(player){
                 
                 playEffectSound('Cannon',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 player.stats.timesUsingTheYellowCannon++
@@ -1674,7 +1674,7 @@ function BeeSwarmSimulator(DATA){
 
         blue_cannon:{
             
-            isMachine:true,minX:36.5-4,maxX:36.5+4,minY:10,maxY:16,minZ:57.25-4,maxZ:57.25+4,message:'Use Blue Cannon',func:function(player){
+            isMachine:true,cooldown:5,minX:36.5-4,maxX:36.5+4,minY:10,maxY:16,minZ:57.25-4,maxZ:57.25+4,message:'Use Blue Cannon',func:function(player){
                 
                 playEffectSound('Cannon',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 player.stats.timesUsingTheBlueCannon++
@@ -1696,7 +1696,7 @@ function BeeSwarmSimulator(DATA){
         
         slingshot:{
             
-            isMachine:true,minX:-25-2.5,maxX:-25+2.5,minY:1,maxY:8,minZ:24.5-2.5,maxZ:24.5+2.5,message:'Use Slingshot',func:function(player){
+            isMachine:true,cooldown:5,minX:-25-2.5,maxX:-25+2.5,minY:1,maxY:8,minZ:24.5-2.5,maxZ:24.5+2.5,message:'Use Slingshot',func:function(player){
                 
                 playEffectSound('Slingshot',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 player.stats.timesUsingTheSlingshot++
@@ -31471,12 +31471,26 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
+    function getMachineCooldownRemaining(trigger){
+
+        if(!trigger.cooldown||!trigger.cooldownEnd)
+            return 0
+
+        return Math.max(0,trigger.cooldownEnd-Date.now())
+    }
+
     function activateMachineTrigger(trigger){
+
+        if(getMachineCooldownRemaining(trigger)>0)
+            return
 
         if(trigger.sound)
             playEffectSound(trigger.sound,[player.body.position.x,player.body.position.y,player.body.position.z],trigger.soundFolder||'other')
 
         trigger.func(player)
+
+        if(trigger.cooldown)
+            trigger.cooldownEnd=Date.now()+trigger.cooldown*1000
     }
 
     const nectarCondenserTypes=[
@@ -36849,22 +36863,32 @@ function BeeSwarmSimulator(DATA){
 
                         actionWarning.style.display='block'
 
-                        let useReq=triggers[i].requirements?triggers[i].requirements(player):false
+                        if(getMachineCooldownRemaining(triggers[i])>0){
 
-                        if(!useReq){
-
-                            actionName.innerHTML=triggers[i].message
-                            actionNameBox.style.backgroundColor='rgb(30,70,255,0.8)'
-                            document.getElementById('actionEButton').style.display='block'
-                            actionWarning.style.cursor='pointer'
-                            player.currentMachineTrigger=triggers[i]
-
-                        } else {
-                            
-                            actionName.innerHTML=useReq
+                            actionName.innerHTML=triggers[i].message+' (5s)'
                             actionNameBox.style.backgroundColor='rgb(255,0,0,0.6)'
                             document.getElementById('actionEButton').style.display='none'
                             actionWarning.style.cursor='default'
+
+                        } else {
+
+                            let useReq=triggers[i].requirements?triggers[i].requirements(player):false
+
+                            if(!useReq){
+
+                                actionName.innerHTML=triggers[i].message
+                                actionNameBox.style.backgroundColor='rgb(30,70,255,0.8)'
+                                document.getElementById('actionEButton').style.display='block'
+                                actionWarning.style.cursor='pointer'
+                                player.currentMachineTrigger=triggers[i]
+
+                            } else {
+                                
+                                actionName.innerHTML=useReq
+                                actionNameBox.style.backgroundColor='rgb(255,0,0,0.6)'
+                                document.getElementById('actionEButton').style.display='none'
+                                actionWarning.style.cursor='default'
+                            }
                         }
 
                     } else if(actionName.innerHTML===triggers[i].message){
