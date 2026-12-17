@@ -28,6 +28,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Improve mobile.
 - [ ] Add all the field badges.
   - [ ] Sprinklers will require 10 badges of the rank corresponding to itself (cadet for regular, hotshot for silver soakers, etc.).
+  - [ ] Also increase amount of cadet badges needed to access Bade Bearer's Guild.
 - [x] Add a rarity total count for the hive viewer.
 - [x] Buttons in settings redesigned.
   - [x] Title text is left-aligned.
@@ -36,9 +37,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Jelly until rarity is now a dropdown.
 	- [x] Divider used to separate “Off” from the rarity selection.
 	- [x] Rarity is in order.
-- [ ] Jelly until bee type.
-	- [ ] Also a dropdown.
-	- [ ] Dividers to separate each category and also to separate “Off” from everything else.
+- [x] Jelly until bee type.
+	- [x] Also a dropdown.
+	- [x] Dividers to separate each category and also to separate “Off” from everything else.
 - [x] Create a new "Sprinkler Builder" item.
   - [x] Right after tickets, cogs, and snowflakes when ordered in inventory.
   - [x] Not there if player doesn't own any sprinklers.
