@@ -60,7 +60,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 	- [ ] Nectar Condenser UI
 	- [ ] View Hive UI
 	- [ ] Also go through other UIs and add the dual-colored border to EVERYTHING.
-- [ ] Remove the white text black stroke for all bottom-right message logs.
+- [x] Remove the white text black stroke for all bottom-right message logs.
 
 ## Dialogue Revamp
 
