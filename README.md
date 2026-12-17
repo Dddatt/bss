@@ -27,6 +27,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Hive combos?
 - [ ] Improve mobile.
 - [ ] Add all the field badges.
+  - [ ] Sprinklers will require 10 badges of the rank corresponding to itself (cadet for regular, hotshot for silver soakers, etc.).
 - [ ] Add a rarity total count for the hive viewer.
 - [ ] Buttons in settings redesigned.
   - [ ] Title text is left-aligned.
@@ -38,11 +39,11 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Jelly until bee type.
 	- [ ] Also a dropdown.
 	- [ ] Dividers to separate each category and also to separate “Off” from everything else.
-- [ ] Creste a new "Sprinkler Builder" item.
+- [ ] Create a new "Sprinkler Builder" item.
   - [ ] Right after tickets, cogs, and snowflakes when ordered in inventory.
   - [ ] Not there if player doesn't own any sprinklers.
   - [ ] Remove 'r' keybind in wiki.
-  - [ ] Dragging item onto field places a sprinkler instead or pressing 'r'.
+  - [ ] Dragging item onto field places a sprinkler instead of pressing 'r'.
 - [ ] Add a 5s cooldown to cannons and slingshot.
   - [ ] Red cooldown message "Use the {cannon} (5s)".
 

@@ -931,7 +931,7 @@ function BeeSwarmSimulator(DATA){
             
             if(player.itemDragging&&player.itemDragging!==hotbarSlots[i].itemType){
                 
-                hotbarSlots[i].innerHTML=itemSVGCode[player.itemDragging].replace('SCALE','scale(0.67,0.67);margin-left:-12px;margin-top:-15px')+"<div style='font-size:9.5px;text-align:right;margin-top:-24px'>x"+items[player.itemDragging].amount+"</div>"
+                hotbarSlots[i].innerHTML=itemSVGCode[player.itemDragging].replace('SCALE','scale(0.67,0.67);margin-left:-12px;margin-top:-15px')+(player.itemDragging==='sprinklerBuilder'?'':"<div style='font-size:9.5px;text-align:right;margin-top:-24px'>x"+items[player.itemDragging].amount+"</div>")
                 
                 hotbarSlots[i].style.backgroundColor=items[player.itemDragging].amount>0?'rgb(235,235,235)':'rgb(190,190,190)'
                 hotbarSlots[i].itemType=player.itemDragging
@@ -10188,6 +10188,21 @@ function BeeSwarmSimulator(DATA){
                     player.addEffect('coolBreeze',9/(15*60))   
                     items.snowflake.amount--
                 }
+            }
+        },
+        sprinklerBuilder:{
+            amount:1,u:128*0/2048,v:128*0/2048,value:Infinity,cooldown:1,
+            use:function(){
+                if(!player.currentGear.sprinkler||player.currentGear.sprinkler==='none'){
+                    player.addMessage('You need to have a sprinkler equipped to use the Sprinkler Builder!',COLORS.redArr)
+                    return
+                }
+                if(!player.fieldIn){
+                    player.addMessage('You must be standing in a field to place a Sprinkler!',COLORS.redArr)
+                    return
+                }
+                if(player.placeSprinkler())
+                    items.sprinklerBuilder.cooldown=Date.now()
             }
         },
         gingerbreadBear:{
@@ -24527,6 +24542,7 @@ function BeeSwarmSimulator(DATA){
                         out.currentGear[shops[out.currentShop].items[shops[out.currentShop].currentIndex].slot]=shops[out.currentShop].items[shops[out.currentShop].currentIndex].name
 
                         out.updateGear()
+                        out.updateInventory()
                     }
                         
                     return
@@ -24685,15 +24701,20 @@ function BeeSwarmSimulator(DATA){
                 
                 items[i].amount=Math.floor(items[i].amount)
 
-                if(items[i].amount<=0){
+                let isVisible=items[i].amount>0
+
+                if(i==='sprinklerBuilder')
+                    isVisible=!!(out.currentGear&&out.currentGear.sprinkler&&out.currentGear.sprinkler!=='none')
+
+                if(!isVisible){
                     
-                    items[i].amount=0
+                    if(i!=='sprinklerBuilder') items[i].amount=0
                     items[i].svg.style.display='none'
                     
                 } else {
 
                     items[i].svg.style.display='inline'
-                    items[i].amountText.textContent='x'+items[i].amount
+                    items[i].amountText.textContent=i==='sprinklerBuilder'?'':'x'+items[i].amount
                     
                     noItemsMessage.style.display='none'
                 }
@@ -24702,7 +24723,7 @@ function BeeSwarmSimulator(DATA){
                     
                     if(hotbarSlots[j].itemType===i){
 
-                        hotbarSlots[j].innerHTML=itemSVGCode[i].replace('SCALE','scale(0.67,0.67);margin-left:-12px;margin-top:-15px')+"<div style='font-size:9.5px;text-align:right;margin-top:-24px'>x"+items[i].amount+"</div>"
+                        hotbarSlots[j].innerHTML=itemSVGCode[i].replace('SCALE','scale(0.67,0.67);margin-left:-12px;margin-top:-15px')+(i==='sprinklerBuilder'?'':"<div style='font-size:9.5px;text-align:right;margin-top:-24px'>x"+items[i].amount+"</div>")
 
                         hotbarSlots[j].style.backgroundColor=items[i].amount>0?'rgb(235,235,235)':'rgb(190,190,190)'
 
@@ -26393,6 +26414,37 @@ function BeeSwarmSimulator(DATA){
         out.fov=75
         out.setProjectionMatrix(out.fov,aspect,0.1,275)
         
+        out.placeSprinkler=function(){
+            
+            if(!out.sprinklers.length||!out.fieldIn)
+                return false
+            
+            out.sprinklers[out.currentSprinkler].set(out.fieldIn,out.flowerIn.x,out.flowerIn.z)
+            playEffectSound('Sprinkler',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
+            out.currentSprinkler=(out.currentSprinkler+1)%(out.sprinklers.length)
+            
+            out.sprinklerMesh.setMeshFromFunction(function(box,a,cylinder){
+                
+                for(let i in out.sprinklers){
+                    
+                    let s=out.sprinklers[i]
+                    
+                    if(s.field){
+                        
+                        let x=s.x+fieldInfo[s.field].x,
+                            y=fieldInfo[s.field].y+0.5,
+                            z=s.z+fieldInfo[s.field].z
+                        
+                        gear.sprinkler[out.currentGear.sprinkler].mesh(x,y,z,box,cylinder)
+                    }
+                }
+            })
+            
+            out.sprinklerMesh.setBuffers()
+            
+            return true
+        }
+        
         out.updateUI=function(){
             
             out.pollen=Math.round(Math.max(out.pollen,0))
@@ -26507,33 +26559,6 @@ function BeeSwarmSimulator(DATA){
             healthBar.setAttribute('width',out.health*0.72)
             healthBar.style.fill='rgb('+(100-out.health)*3.75+','+out.health*3.75+',0)'
 
-            if(user.clickedKeys.r&&out.sprinklers.length){
-
-                out.sprinklers[out.currentSprinkler].set(player.fieldIn,player.flowerIn.x,player.flowerIn.z)
-                if(player.fieldIn)
-                    playEffectSound('Sprinkler',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
-                out.currentSprinkler=(out.currentSprinkler+1)%(out.sprinklers.length)
-                
-                out.sprinklerMesh.setMeshFromFunction(function(box,a,cylinder){
-                    
-                    for(let i in out.sprinklers){
-                        
-                        let s=out.sprinklers[i]
-                        
-                        if(s.field){
-                            
-                            let x=s.x+fieldInfo[s.field].x,
-                                y=fieldInfo[s.field].y+0.5,
-                                z=s.z+fieldInfo[s.field].z
-                            
-                            gear.sprinkler[out.currentGear.sprinkler].mesh(x,y,z,box,cylinder)
-                        }
-                    }
-                })
-                
-                out.sprinklerMesh.setBuffers()
-            }
-            
             if(out.itemDragging||out.beequipDragging){
                 
                 itemBeingDraggedIcon.style.display='block'
