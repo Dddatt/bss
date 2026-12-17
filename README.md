@@ -53,6 +53,14 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Improve Gummy Bear logic.
   - [ ] Gummy Bear should only kill the player if they don't own any of the three items available in the Gummy Lair's Shop.
   - [ ] Player shouldn't be able to get his beesmas quest unless they can normally talk to him (buying at least one item).
+- [ ] Fix the height of tokens spawned from honey wreath, beesmas fast, and samovar.
+- [ ] In the “View Hive” window, make it so that the hive preview doesn’t scroll.
+- [ ] Make x-buttons red!
+	- [ ] Use Blender UIs button.
+	- [ ] Nectar Condenser UI
+	- [ ] View Hive UI
+	- [ ] Also go through other UIs and add the dual-colored border to EVERYTHING.
+- [ ] Remove the white text black stroke for all bottom-right message logs.
 
 ## Dialogue Revamp
 
