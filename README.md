@@ -29,13 +29,13 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Add all the field badges.
   - [ ] Sprinklers will require 10 badges of the rank corresponding to itself (cadet for regular, hotshot for silver soakers, etc.).
 - [x] Add a rarity total count for the hive viewer.
-- [ ] Buttons in settings redesigned.
-  - [ ] Title text is left-aligned.
-	- [ ] Selected option text is now right-aligned.
-	- [ ] Same for dropdowns, where the selected option text is aligned against the dropdown chevron.
-- [ ] Jelly until rarity is now a dropdown.
-	- [ ] Divider used to separate “Off” from the rarity selection.
-	- [ ] Rarity is in order.
+- [x] Buttons in settings redesigned.
+  - [x] Title text is left-aligned.
+	- [x] Selected option text is now right-aligned.
+	- [x] Same for dropdowns, where the selected option text is aligned against the dropdown chevron.
+- [x] Jelly until rarity is now a dropdown.
+	- [x] Divider used to separate “Off” from the rarity selection.
+	- [x] Rarity is in order.
 - [ ] Jelly until bee type.
 	- [ ] Also a dropdown.
 	- [ ] Dividers to separate each category and also to separate “Off” from everything else.

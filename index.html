@@ -123,6 +123,17 @@
         white-space:nowrap;
     }
 
+    .settingsButton.settingsRow.settingsRowStacked {
+        flex-direction:column;
+        align-items:stretch;
+        gap:2px;
+    }
+
+    .settingsRowStacked .settingsSelect {
+        max-width:none;
+        width:100%;
+    }
+
     /* Native dropdowns keep the system popup; only the closed control is
        restyled so it sits against the chevron on the right of its row. */
     .settingsSelect {
@@ -4978,7 +4989,7 @@
         <div style='font-size:17px;text-align:center;margin-top:10px'>Auto Jelly Settings<br><div style='font-size:12px'>When you use a royal jelly or star jelly, more will be automatically used until the following requirements(or better) are met:</div></div>
 
         <div class="settingsButton settingsRow" style="margin-top:10px;font-size:15px;">
-            <span class="settingsLabel">Roll until</span>
+            <span class="settingsLabel">Roll until rarity</span>
             <select class="settingsSelect" id="autoJellySettingsUntil">
                 <option value="off">Off</option>
                 <hr>
@@ -4986,6 +4997,10 @@
                 <option value="legendary">Legendary</option>
                 <option value="mythic">Mythic</option>
             </select>
+        </div>
+        <div class="settingsButton settingsRow settingsRowStacked" style="margin-top:5px;font-size:15px;">
+            <span class="settingsLabel">Roll until type</span>
+            <select class="settingsSelect" id="autoJellySettingsType"></select>
         </div>
         <div class="settingsButton settingsRow" style="margin-top:3px;font-size:15px;" id="autoJellySettingsGifted"></div>
 

@@ -1151,6 +1151,38 @@ function BeeSwarmSimulator(DATA){
                 document.getElementById(id).innerHTML='<span class="settingsLabel">'+label+'</span><span class="settingsValue" style="color:'+(enabled?'rgb(0,150,0)':'rgb(180,0,0)')+'">'+(enabled?onText:offText)+'</span>'
             }
 
+            function updateTypeOptions(){
+
+                if(autoJellySettingsType.options.length>0)
+                    return
+
+                let rarityOrder=['common','rare','epic','legendary','mythic','event'],beeOrder=[]
+
+                for(let i in beeInfo) beeOrder.push(i)
+
+                beeOrder.sort()
+                beeOrder.sort((a,b)=>rarityOrder.indexOf(beeInfo[a].rarity)-rarityOrder.indexOf(beeInfo[b].rarity))
+
+                let html="<option value='off'>Off</option>"
+
+                for(let r of ['common','rare','epic','legendary','mythic']){
+
+                    html+="<hr>"
+
+                    if(r!=='common')
+                        html+="<optgroup label='"+MATH.doGrammar(r)+" Bees'>"
+
+                    for(let i of beeOrder)
+                        if(beeInfo[i].rarity===r)
+                            html+="<option value='"+i+"'>"+MATH.doGrammar(i)+" Bee</option>"
+
+                    if(r!=='common')
+                        html+="</optgroup>"
+                }
+
+                autoJellySettingsType.innerHTML=html
+            }
+
             function re(){
 
                 setToggleRow('togglePollenText','Pollen Text',player.extraInfo.enablePollenText,'On','Off')
@@ -1166,9 +1198,16 @@ function BeeSwarmSimulator(DATA){
                 autoJellySettingsUntil.value=player.autoRJSettings.until
                 autoJellySettingsUntil.style.color='rgb(0,0,0)'
 
+                if(!autoJellySettingsType.querySelector('option[value="'+player.autoRJSettings.type+'"]'))
+                    player.autoRJSettings.type='off'
+
+                autoJellySettingsType.value=player.autoRJSettings.type
+                autoJellySettingsType.style.color='rgb(0,0,0)'
+
                 setToggleRow('autoJellySettingsGifted','Require gifted',player.autoRJSettings.gifted,'Yes','No')
             }
             
+            updateTypeOptions()
             re()
             
             document.getElementById('togglePollenText').onclick=function(){
@@ -1219,6 +1258,14 @@ function BeeSwarmSimulator(DATA){
             autoJellySettingsUntil.onchange=function(){
 
                 player.autoRJSettings.until=autoJellySettingsUntil.value
+                re()
+            }
+
+            autoJellySettingsType.onkeydown=preventSelectTypeAhead
+
+            autoJellySettingsType.onchange=function(){
+
+                player.autoRJSettings.type=autoJellySettingsType.value
                 re()
             }
 
@@ -8084,6 +8131,13 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
+    function autoJellyShouldStop(type,gifted){
+
+        let targetType=player.autoRJSettings.type
+
+        return (targetType===undefined||targetType==='off'||targetType===type)&&['rare','epic','legendary','mythic'].indexOf(beeInfo[type].rarity)>=Math.max(0,['rare','epic','legendary','mythic'].indexOf(player.autoRJSettings.until))&&(!player.autoRJSettings.gifted||gifted)
+    }
+
     let items={
 
         translator:{
@@ -10077,7 +10131,7 @@ function BeeSwarmSimulator(DATA){
                     player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type=type
                     player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted=Math.random()<1/100
                     
-                    if(['rare','epic','legendary','mythic'].indexOf(beeInfo[type].rarity)>=Math.max(0,['rare','epic','legendary','mythic'].indexOf(player.autoRJSettings.until))&&(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted&&player.autoRJSettings.gifted||!player.autoRJSettings.gifted)){
+                    if(autoJellyShouldStop(type,player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted)){
 
                         break
                     }
@@ -10138,7 +10192,7 @@ function BeeSwarmSimulator(DATA){
                     player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type=type
                     player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted=true
                     
-                    if(['rare','epic','legendary','mythic'].indexOf(beeInfo[type].rarity)>=Math.max(0,['rare','epic','legendary','mythic'].indexOf(player.autoRJSettings.until))){
+                    if(autoJellyShouldStop(type,true)){
 
                         break
                     }
@@ -22587,7 +22641,7 @@ function BeeSwarmSimulator(DATA){
 
     player=(function(out){
 
-        out.autoRJSettings={until:'off',gifted:false}
+        out.autoRJSettings={until:'off',type:'off',gifted:false}
 
         out.restrictionInfo={}
         
