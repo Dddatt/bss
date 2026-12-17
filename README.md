@@ -50,7 +50,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Quest requirements that have been completed say "Complete" is the parentheses instead of the number.
 - [ ] Center the text in log messages properly.
 - [ ] Show rewards in the badges menu.
-- [ ] Gummy Bear should only kill the player if they don't own any of the three items available in the Gummy Lair's Shop.
+- [ ] Improve Gummy Bear logic.
+  - [ ] Gummy Bear should only kill the player if they don't own any of the three items available in the Gummy Lair's Shop.
+  - [ ] Player shouldn't be able to get his beesmas quest unless they can normally talk to him (buying at least one item).
 
 ## Dialogue Revamp
 
