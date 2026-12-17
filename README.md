@@ -42,23 +42,23 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [x] Make every single inch of text the same font. EVERY.
     - [x] Use "Average Sans".
     - [x] Make it consistent with browsers too.
-- [ ] Buttons with dual border color and hover feedback need click feedback.
-  - [ ] Dual border's colors swap on mouse press.
+- [x] Buttons with dual border color and hover feedback need click feedback.
+  - [x] Dual border's colors swap on mouse press.
 - [ ] Make Nectar Condenser look like a vial.
 - [ ] Quest rewards modal.
   - [ ] Possibly borrow from Stickbug and Robo Challenge modals.
 - [ ] Quest requirements that have been completed say "Complete" is the parentheses instead of the number.
-- [ ] Center the text in log messages properly.
+- [x] Center the text in log messages properly.
 - [ ] Show rewards in the badges menu.
 - [ ] Improve Gummy Bear logic.
   - [ ] Gummy Bear should only kill the player if they don't own any of the three items available in the Gummy Lair's Shop.
   - [ ] Player shouldn't be able to get his beesmas quest unless they can normally talk to him (buying at least one item).
 - [ ] Fix the height of tokens spawned from honey wreath, beesmas fast, and samovar.
-- [ ] In the “View Hive” window, make it so that the hive preview doesn’t scroll.
-- [ ] Make x-buttons red!
-	- [ ] Use Blender UIs button.
-	- [ ] Nectar Condenser UI
-	- [ ] View Hive UI
+- [x] In the “View Hive” window, make it so that the hive preview doesn’t scroll.
+- [x] Make x-buttons red!
+	- [x] Use Blender UIs button.
+	- [x] Nectar Condenser UI
+	- [x] View Hive UI
 - [x] Remove the white text black stroke for all bottom-right message logs.
 
 ## Dialogue Revamp
