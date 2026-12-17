@@ -24763,6 +24763,11 @@ function BeeSwarmSimulator(DATA){
 
             for(let i in items){
                 
+                // Honey has no inventory icon, and the console can overwrite an
+                // entry with a plain value, so there may be nothing to update.
+                if(!items[i]||!items[i].svg)
+                    continue
+                
                 items[i].amount=Math.floor(items[i].amount)
 
                 let isVisible=items[i].amount>0
@@ -36758,7 +36763,7 @@ function BeeSwarmSimulator(DATA){
 
         backgroundMusic.pause()
     })
-    window.addEventListener('focus',playBackgroundMusic)
+    window.addEventListener('focus',function(){playBackgroundMusic()})
     document.addEventListener('visibilitychange',function(){
 
         if(document.hidden){
