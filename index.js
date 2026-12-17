@@ -36863,9 +36863,11 @@ function BeeSwarmSimulator(DATA){
 
                         actionWarning.style.display='block'
 
-                        if(getMachineCooldownRemaining(triggers[i])>0){
+                        let cooldownRemaining=getMachineCooldownRemaining(triggers[i])
 
-                            actionName.innerHTML=triggers[i].message+' (5s)'
+                        if(cooldownRemaining>0){
+
+                            actionName.innerHTML=triggers[i].message+' ('+Math.ceil(cooldownRemaining/1000)+'s)'
                             actionNameBox.style.backgroundColor='rgb(255,0,0,0.6)'
                             document.getElementById('actionEButton').style.display='none'
                             actionWarning.style.cursor='default'
