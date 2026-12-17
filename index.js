@@ -444,10 +444,26 @@ function BeeSwarmSimulator(DATA){
         return
     }
 
+    // The UI canvas is drawn in CSS pixels but displayed on a device-pixel
+    // grid. Sizing its backing store by the device pixel ratio keeps text
+    // crisp on high-DPI screens instead of letting the browser upscale it.
+    let uiPixelRatio=Math.min(window.devicePixelRatio||1,2)
+
+    function sizeUICanvas(){
+
+        uiPixelRatio=Math.min(window.devicePixelRatio||1,2)
+        uiCanvas.width=Math.round(width*uiPixelRatio)
+        uiCanvas.height=Math.round(height*uiPixelRatio)
+        uiCanvas.style.width=width+'px'
+        uiCanvas.style.height=height+'px'
+        ctx.setTransform(uiPixelRatio,0,0,uiPixelRatio,0,0)
+        ctx.textAlign='center'
+        ctx.textBaseline='middle'
+    }
+
     glCanvas.width=width
     glCanvas.height=height
-    uiCanvas.width=width
-    uiCanvas.height=height
+    sizeUICanvas()
 
     gl.canvas.width=width
     gl.canvas.height=height
@@ -460,8 +476,7 @@ function BeeSwarmSimulator(DATA){
         
         glCanvas.width=width
         glCanvas.height=height
-        uiCanvas.width=width
-        uiCanvas.height=height
+        sizeUICanvas()
         
         gl.canvas.width=width
         gl.canvas.height=height
@@ -931,7 +946,7 @@ function BeeSwarmSimulator(DATA){
             
             if(player.itemDragging&&player.itemDragging!==hotbarSlots[i].itemType){
                 
-                hotbarSlots[i].innerHTML=itemSVGCode[player.itemDragging].replace('SCALE','scale(0.67,0.67);margin-left:-12px;margin-top:-15px')+(player.itemDragging==='sprinklerBuilder'?'':"<div style='font-size:9.5px;text-align:right;margin-top:-24px'>x"+items[player.itemDragging].amount+"</div>")
+                hotbarSlots[i].innerHTML=itemSVGCode[player.itemDragging].replace('SCALE','scale(0.67,0.67);margin-left:-12px;margin-top:-15px')+(player.itemDragging==='sprinklerBuilder'?'':"<div class='hotbarAmount'>x"+items[player.itemDragging].amount+"</div>")
                 
                 hotbarSlots[i].style.backgroundColor=items[player.itemDragging].amount>0?'rgb(235,235,235)':'rgb(190,190,190)'
                 hotbarSlots[i].itemType=player.itemDragging
@@ -24792,7 +24807,7 @@ function BeeSwarmSimulator(DATA){
                     
                     if(hotbarSlots[j].itemType===i){
 
-                        hotbarSlots[j].innerHTML=itemSVGCode[i].replace('SCALE','scale(0.67,0.67);margin-left:-12px;margin-top:-15px')+(i==='sprinklerBuilder'?'':"<div style='font-size:9.5px;text-align:right;margin-top:-24px'>x"+items[i].amount+"</div>")
+                        hotbarSlots[j].innerHTML=itemSVGCode[i].replace('SCALE','scale(0.67,0.67);margin-left:-12px;margin-top:-15px')+(i==='sprinklerBuilder'?'':"<div class='hotbarAmount'>x"+items[i].amount+"</div>")
 
                         hotbarSlots[j].style.backgroundColor=items[i].amount>0?'rgb(235,235,235)':'rgb(190,190,190)'
 
@@ -25571,6 +25586,7 @@ function BeeSwarmSimulator(DATA){
                     
                     let _=document.createElement('div')
                     _.style="position:absolute;left:50%;top:10px;width:195px;height:60px;text-align:center;font-size:15px;color:white;transform:translate(-50%,0px)"
+                    _.className='textStrokeWhite'
                     _.innerHTML='Do you want to purchase "'+bundle.name+'"?'
                     div.appendChild(_)
                     
@@ -25630,6 +25646,7 @@ function BeeSwarmSimulator(DATA){
 
                 let costDiv=document.createElement('div')
                 costDiv.style="background:rgb(0,0,0,0.1);border-radius:4px;position:absolute;left:50%;bottom:4px;width:150px;height:14px;font-size:10px;color:white;padding:4px;transform:translate(-50%,0px)"
+                costDiv.className='textStrokeWhite'
                 costDiv.innerHTML='Cost:'
                 let shiftOver=0,costFntSizes=[10,12.5,12,11.5,11,10],costFnt
                 if(bundle.cost[0]){
@@ -25646,6 +25663,7 @@ function BeeSwarmSimulator(DATA){
 
                 let bunDesc=document.createElement('div')
                 bunDesc.style="position:absolute;left:66px;top:"+(bundle.topDesc||4)+"px;width:129px;height:65px;text-align:center;font-size:"+(bundle.fntSize||11)+"px;color:white"
+                bunDesc.className='textStrokeWhite'
 
                 if(bundle.desc)
                     bunDesc.innerHTML=bundle.desc
@@ -26742,7 +26760,26 @@ function BeeSwarmSimulator(DATA){
                 ctx.font=m.size+'px Arial'
                 ctx.fillStyle=m.color+m.life+')'
                 ctx.fillRect(width-250,height-24-(i*22),244,20)
-                ctx.fillStyle='rgba('+(m.textColor||[255,255,255]).join(',')+','+m.life+')'
+
+                // White message text gets a black outline unless it sits on a
+                // black or blue panel.
+                let textColor=m.textColor||[255,255,255],
+                    bg=(m.color.match(/\d+(\.\d+)?/g)||[0,0,0]).map(Number),
+                    isWhite=textColor[0]>200&&textColor[1]>200&&textColor[2]>200,
+                    isBlackBg=bg[0]<60&&bg[1]<60&&bg[2]<60,
+                    isBlueBg=bg[2]>bg[0]*1.4&&bg[2]>bg[1]*1.15&&bg[2]>90
+
+                ctx.fillStyle='rgba('+textColor.join(',')+','+m.life+')'
+
+                if(isWhite&&!isBlackBg&&!isBlueBg){
+
+                    ctx.save()
+                    ctx.strokeStyle='rgba(0,0,0,'+m.life+')'
+                    ctx.lineWidth=3
+                    ctx.strokeText(m.message,width-125,height-13-(i*22))
+                    ctx.restore()
+                }
+
                 ctx.fillText(m.message,width-125,height-13-(i*22))
                 
                 if(m.life<=0){
@@ -26926,10 +26963,13 @@ function BeeSwarmSimulator(DATA){
                 ctx.stroke()
                 ctx.lineWidth=1.5
                 
+                let beePopupName=(player.beePopup.gifted?'Gifted ':'')+MATH.doGrammar(bee+'Bee')+'!'.repeat({common:1,rare:1,epic:2,legendary:3,mythic:4,event:5}[beeInfo[bee].rarity])
                 ctx.fillStyle={common:'rgb(255,255,255)',rare:'rgb(200,200,200)',epic:'rgb(255,220,0)',legendary:'rgb(0,200,255)',mythic:'rgb(255, 0, 255)',event:'rgb(100,230,0)'}[beeInfo[bee].rarity]
                 ctx.font='bold 27px arial'
-                ctx.fillText((player.beePopup.gifted?'Gifted ':'')+MATH.doGrammar(bee+'Bee')+'!'.repeat({common:1,rare:1,epic:2,legendary:3,mythic:4,event:5}[beeInfo[bee].rarity]),0,-120)
-                ctx.strokeText((player.beePopup.gifted?'Gifted ':'')+MATH.doGrammar(bee+'Bee')+'!'.repeat({common:1,rare:1,epic:2,legendary:3,mythic:4,event:5}[beeInfo[bee].rarity]),0,-120)
+                ctx.strokeStyle='rgb(0,0,0)'
+                ctx.lineWidth=3
+                ctx.strokeText(beePopupName,0,-120)
+                ctx.fillText(beePopupName,0,-120)
                 
                 ctx.font='bold 13px arial'
                 ctx.fillStyle='black'
@@ -26965,7 +27005,7 @@ function BeeSwarmSimulator(DATA){
                 ctx.rotate(Math.cos(TIME*5)*0.1)
                 ctx.drawImage(beeCanvas,beeInfo[bee].u*2048,beeInfo[bee].v*2048,128,128,-45,-95+Math.sin(TIME*2)*7,90,90)
                 
-                ctx.setTransform(1,0,0,1,0,0)
+                ctx.setTransform(uiPixelRatio,0,0,uiPixelRatio,0,0)
             }
             
             if(out.sunSwitchTimer>0)

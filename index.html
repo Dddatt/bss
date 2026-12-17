@@ -685,6 +685,64 @@
         filter:brightness(85%) !important;
         cursor:pointer;
     }
+
+    /* White text drawn over the game world gets a black outline so it stays
+       readable. Elements that sit on black or blue panels are deliberately
+       left alone. */
+    .textStrokeWhite {
+        -webkit-text-stroke:2px rgb(0,0,0);
+        paint-order:stroke fill;
+    }
+
+    /* Text that is explicitly black inside an outlined container keeps its
+       original look (the stroke would only make it look bold). */
+    .textStrokeWhite [style*="color:black"],
+    .textStrokeWhite [style*="color: black"],
+    .textStrokeWhite [style*="color:rgb(0,0,0)"],
+    .textStrokeWhite [style*="color: rgb(0,0,0)"] {
+        -webkit-text-stroke:0;
+    }
+
+    /* Stack count on a hotbar icon: always white with a black outline. */
+    .hotbarAmount {
+        position:absolute;
+        right:2px;
+        bottom:0px;
+        z-index:2;
+        font-family:'Trebuchet MS', sans-serif;
+        font-size:10px;
+        font-weight:bold;
+        line-height:1;
+        color:rgb(255,255,255);
+        -webkit-text-stroke:2px rgb(0,0,0);
+        paint-order:stroke fill;
+        pointer-events:none;
+    }
+
+    /* Number-key hint in the top-right corner of each hotbar slot. */
+    .hotbarSlot::after {
+        content:'[' attr(data-key) ']';
+        position:absolute;
+        top:0px;
+        right:1px;
+        z-index:2;
+        font-family:'Trebuchet MS', sans-serif;
+        font-size:11px;
+        font-weight:bold;
+        line-height:1;
+        color:rgb(255,255,255);
+        -webkit-text-stroke:2px rgb(0,0,0);
+        paint-order:stroke fill;
+        pointer-events:none;
+    }
+
+    /* Effect and passive icon amounts (the x2 in the bottom-right corner). */
+    #abilityUI text[id$='_amount'] {
+        fill:rgb(255,255,255);
+        stroke:rgb(0,0,0);
+        stroke-width:2px;
+        paint-order:stroke fill;
+    }
     
 </style>
 
@@ -5247,7 +5305,7 @@
 
 </div>
 
-<div id='roboMenu' style='position:fixed;width:500px;height:500px;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(0,140,0);color:rgb(255,255,255);font-size:17px;text-align:center;border-radius:5px;display:none'>
+<div id='roboMenu' class='textStrokeWhite' style='position:fixed;width:500px;height:500px;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(0,140,0);color:rgb(255,255,255);font-size:17px;text-align:center;border-radius:5px;display:none'>
     
     <div id='roboCogsAmount' style='position:fixed;left:22%;top:3%;transform:translate(-50%,-50%);font-size:20px;color:black;width:200px;text-align:left'></div>
 
@@ -5290,7 +5348,7 @@
     
 </div>
 
-<div id='roboQuestMenu' style='position:fixed;width:200px;height:250px;z-index:-3;left:-5px;top:50%;transform:translate(0%,-50%);background-color:rgb(0,140,0);color:rgb(255,255,255);font-size:21px;text-align:center;border-radius:9px;display:none;border:4px solid rgb(100,100,100)'>
+<div id='roboQuestMenu' class='textStrokeWhite' style='position:fixed;width:200px;height:250px;z-index:-3;left:-5px;top:50%;transform:translate(0%,-50%);background-color:rgb(0,140,0);color:rgb(255,255,255);font-size:21px;text-align:center;border-radius:9px;display:none;border:4px solid rgb(100,100,100)'>
         
     <div id='roboQuestSeparator'></div>
 
@@ -5298,7 +5356,7 @@
 
 </div>
 
-<div id='stickbugMenu' style='position:fixed;width:200px;height:200px;z-index:3;right:-5px;top:50%;transform:translate(0%,-50%);background-color:rgb(120,70,45,0.7);color:rgb(255,255,255);font-size:21px;text-align:center;display:none'>
+<div id='stickbugMenu' class='textStrokeWhite' style='position:fixed;width:200px;height:200px;z-index:3;right:-5px;top:50%;transform:translate(0%,-50%);background-color:rgb(120,70,45,0.7);color:rgb(255,255,255);font-size:21px;text-align:center;display:none'>
         <div style='position:absolute;width:100%;height:30px;background-color:rgb(120,70,45);color:white;font-size:18px;font-family:trebuchet ms;padding-top:8px'>Stick Bug Challenge</div>
         <div style='margin-top:55px;margin-left:15px;color:white;font-size:20px;font-family:trebuchet ms;text-align:left' id='stickbugTime'></div>
         <div style='margin-top:30px;margin-left:15px;color:white;font-size:18px;font-family:trebuchet ms;text-align:left' id='stickbugScore'></div>
@@ -5309,7 +5367,7 @@
     
     <div style='position:fixed;margin-left:60px;margin-top:5.5px;width:300px;min-height:50px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background-color:rgb(30,70,255,0.8);border-radius:3px;padding:4px 6px;font-size:18px;color:white;text-align:center' id='actionNameBox'><div id='actionName' style='width:100%;line-height:1.15;pointer-events:none'></div></div>
 
-    <div style='position:fixed;margin-left:-5px;margin-top:0px;width:45px;height:55px;background-color:rgb(150,150,150);border-radius:3px;font-size:40px;color:white;padding-left:15px;padding-top:0px;border:3px solid rgb(50,50,50);pointer-events:none' id='actionEButton'>E</div>
+    <div class='textStrokeWhite' style='position:fixed;margin-left:-5px;margin-top:0px;width:45px;height:55px;background-color:rgb(150,150,150);border-radius:3px;font-size:40px;color:white;padding-left:15px;padding-top:0px;border:3px solid rgb(50,50,50);pointer-events:none' id='actionEButton'>E</div>
     
 </div>
 
@@ -5324,12 +5382,12 @@
     
 </div>
 
-<div class='hotbarSlot' style='position:fixed;bottom:35px;left:25%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
-<div class='hotbarSlot' style='position:fixed;bottom:35px;left:35%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
-<div class='hotbarSlot' style='position:fixed;bottom:35px;left:45%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
-<div class='hotbarSlot' style='position:fixed;bottom:35px;left:55%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
-<div class='hotbarSlot' style='position:fixed;bottom:35px;left:65%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
-<div class='hotbarSlot' style='position:fixed;bottom:35px;left:75%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
+<div class='hotbarSlot' data-key='1' style='position:fixed;bottom:35px;left:25%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
+<div class='hotbarSlot' data-key='2' style='position:fixed;bottom:35px;left:35%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
+<div class='hotbarSlot' data-key='3' style='position:fixed;bottom:35px;left:45%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
+<div class='hotbarSlot' data-key='4' style='position:fixed;bottom:35px;left:55%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
+<div class='hotbarSlot' data-key='5' style='position:fixed;bottom:35px;left:65%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
+<div class='hotbarSlot' data-key='6' style='position:fixed;bottom:35px;left:75%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
 <div class='autoHotbarButton' style='position:fixed;bottom:15px;left:25%;width:45px;height:13px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;padding-top:1px;font-family:trebuchet ms;font-size:8px;text-align:center'></div>
 <div class='autoHotbarButton' style='position:fixed;bottom:15px;left:35%;width:45px;height:13px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;padding-top:1px;font-family:trebuchet ms;font-size:8px;text-align:center'></div>
 <div class='autoHotbarButton' style='position:fixed;bottom:15px;left:45%;width:45px;height:13px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;padding-top:1px;font-family:trebuchet ms;font-size:8px;text-align:center'></div>
@@ -5347,8 +5405,8 @@
     <div style='position:fixed;margin-left:0px;margin-top:75px;width:120px;height:220px;z-index:2;font-size:10.5px;font-family:trebuchet ms;padding-left:5px' id='oldAmuletStats'></div>
     <div style='position:fixed;margin-left:50%;margin-top:75px;width:120px;height:220px;z-index:2;font-size:10.5px;font-family:trebuchet ms;padding-left:5px' id='newAmuletStats'></div>
     
-    <div style='position:fixed;margin-left:4%;margin-top:310px;width:100px;height:28px;z-index:2;background-color:rgb(200,0,0);text-align:center;font-size:19px;font-family:trebuchet ms;padding-top:4px;color:white;border-radius:2px' id='keepAmulet'>Keep Old</div>
-    <div style='position:fixed;margin-left:56%;margin-top:310px;width:100px;height:28px;z-index:2;background-color:rgb(0,130,20);text-align:center;font-size:19px;font-family:trebuchet ms;padding-top:4px;color:white;border-radius:2px' id='replaceAmulet'>Replace</div>
+    <div class='textStrokeWhite' style='position:fixed;margin-left:4%;margin-top:310px;width:100px;height:28px;z-index:2;background-color:rgb(200,0,0);text-align:center;font-size:19px;font-family:trebuchet ms;padding-top:4px;color:white;border-radius:2px' id='keepAmulet'>Keep Old</div>
+    <div class='textStrokeWhite' style='position:fixed;margin-left:56%;margin-top:310px;width:100px;height:28px;z-index:2;background-color:rgb(0,130,20);text-align:center;font-size:19px;font-family:trebuchet ms;padding-top:4px;color:white;border-radius:2px' id='replaceAmulet'>Replace</div>
 </div>
 
 <div id='joystickContainer' style='z-index:0;position:fixed;left:0px;bottom:0px;border-radius:10000px'>
