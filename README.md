@@ -34,6 +34,11 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Add all the field badges.
   - [ ] Sprinklers will require 10 badges of the rank corresponding to itself (cadet for regular, hotshot for silver soakers, etc.).
   - [ ] Also increase amount of cadet badges needed to access Bade Bearer's Guild.
+- [ ] Text stroke changes.
+  - [ ] Make all white text in game, except when on black background, have black stroke border.
+  - [ ] Make all effect modifier text (the x2 text on the icon's bottom right corner) also have white text only with a black stroke border.
+  - [ ] Make hotbar slots have a "[{key}]" in the top right corner, where key is the number key needed. It is also white with black stroke border.
+  - [ ] Why is some text so blurry or low quality?
 
 ## Dialogue Revamp
 
