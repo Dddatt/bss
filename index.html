@@ -98,6 +98,101 @@
         filter:brightness(85%);
     }
 
+    /* Settings rows put the description on the left in black and the
+       current value on the right, so toggles and dropdowns line up. */
+    .settingsButton.settingsRow {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:6px;
+        padding:2px 6px;
+        text-align:left;
+    }
+
+    .settingsRow .settingsLabel {
+        color:rgb(0,0,0);
+        text-align:left;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+    }
+
+    .settingsRow .settingsValueWrap {
+        display:flex;
+        align-items:center;
+        justify-content:flex-end;
+        gap:4px;
+        min-width:0;
+    }
+
+    .settingsRow .settingsValue {
+        text-align:right;
+        white-space:nowrap;
+    }
+
+    .settingsChevron {
+        flex:none;
+        width:14px;
+        height:14px;
+        background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M4%206l4-4%204%204'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Cpath%20d='M4%2010l4%204%204-4'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat:no-repeat;
+        background-position:center;
+        background-size:14px 14px;
+    }
+
+    .settingsDropdown {
+        position:relative;
+        user-select:none;
+        -webkit-user-select:none;
+    }
+
+    .settingsDropdownMenu {
+        display:none;
+        position:absolute;
+        left:0;
+        right:0;
+        top:calc(100% + 2px);
+        z-index:20;
+        padding:2px 0;
+        background-color:rgb(170,170,170);
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+        border-radius:8px;
+        box-shadow:0 3px 8px rgba(0,0,0,0.35);
+    }
+
+    .settingsDropdown.open .settingsDropdownMenu {
+        display:block;
+    }
+
+    .settingsDropdown.settingsDropdownUp .settingsDropdownMenu {
+        top:auto;
+        bottom:calc(100% + 2px);
+    }
+
+    .settingsDropdownOption {
+        padding:3px 8px;
+        color:rgb(0,0,0);
+        text-align:right;
+        cursor:pointer;
+    }
+
+    .settingsDropdownOption:hover {
+        background-color:rgba(255,255,255,0.35);
+    }
+
+    .settingsDropdownOption.selected {
+        font-weight:bold;
+    }
+
+    .settingsDropdownDivider {
+        height:0;
+        margin:3px 6px;
+        border-top:2px solid var(--ui-bevel-dark);
+        opacity:0.6;
+    }
+
     /* White switch button used to jump between the merged inventory and
        beequip menus. Same size as a settings toggle, with the usual bevel
        border and hover feedback. */
@@ -164,29 +259,6 @@
 
     .questFilterSelect:hover {
         filter:brightness(90%);
-    }
-
-    /* Audio setting dropdown. It keeps the settings button look and only adds
-       the room and chevron for the native dropdown. */
-    .audioSelect {
-        display:block;
-        width:100%;
-        box-sizing:border-box;
-        padding:2px 26px 2px 6px;
-        text-align:center;
-        text-align-last:center;
-        appearance:none;
-        -webkit-appearance:none;
-        -moz-appearance:none;
-        outline:none;
-        background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M4%206l4-4%204%204'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Cpath%20d='M4%2010l4%204%204-4'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
-        background-repeat:no-repeat;
-        background-position:right 6px center;
-        background-size:14px 14px;
-    }
-
-    .audioSelect::-ms-expand {
-        display:none;
     }
 
     /* Inset card border so item/entry containers keep their existing sizes.
@@ -4917,15 +4989,23 @@
         
         <div class="settingsButton" style="margin-top:5px;font-size:23px" id="resetChar">Respawn</div>
         
-        <div class="settingsButton" style="margin-top:10px;font-size:15px;" id="togglePollenText"></div>
-        <div class="settingsButton" style="margin-top:5px;font-size:15px;" id="togglePollenAbv"></div>
-        <div class="settingsButton" style="margin-top:5px;font-size:15px;" id="toggleLowGraph"></div>
-        <select class="settingsButton audioSelect" style="margin-top:5px;font-size:15px;" id="toggleAudio">
-            <option value="On">Audio: On</option>
-            <option value="Music Only">Audio: Music Only</option>
-            <option value="SFX Only">Audio: SFX Only</option>
-            <option value="Off">Audio: Off</option>
-        </select>
+        <div class="settingsButton settingsRow" style="margin-top:10px;font-size:15px;" id="togglePollenText"></div>
+        <div class="settingsButton settingsRow" style="margin-top:5px;font-size:15px;" id="togglePollenAbv"></div>
+        <div class="settingsButton settingsRow" style="margin-top:5px;font-size:15px;" id="toggleLowGraph"></div>
+        <div class="settingsButton settingsRow settingsDropdown" style="margin-top:5px;font-size:15px;" id="toggleAudio" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
+            <span class="settingsLabel">Audio</span>
+            <span class="settingsValueWrap">
+                <span class="settingsValue" id="toggleAudioValue">On</span>
+                <span class="settingsChevron"></span>
+            </span>
+            <div class="settingsDropdownMenu" role="listbox">
+                <div class="settingsDropdownOption" role="option" data-value="On">On</div>
+                <div class="settingsDropdownOption" role="option" data-value="Music Only">Music Only</div>
+                <div class="settingsDropdownOption" role="option" data-value="SFX Only">SFX Only</div>
+                <div class="settingsDropdownDivider" role="separator"></div>
+                <div class="settingsDropdownOption" role="option" data-value="Off">Off</div>
+            </div>
+        </div>
         <div class="settingsField" style="margin-top:5px;font-size:15px;">Sensitivity: <input id='sensitivitySetting' type='number' value='10' min='0' max='100' style='background-color:rgb(255,255,255,0.5);padding-left:4px;width:40px;transform:scale(0.8,0.8);font-family:comic sans ms'></input></div>
 
         <div style='font-size:17px;text-align:center;margin-top:10px'>Statistics</div>
@@ -4934,8 +5014,22 @@
 
         <div style='font-size:17px;text-align:center;margin-top:10px'>Auto Jelly Settings<br><div style='font-size:12px'>When you use a royal jelly or star jelly, more will be automatically used until the following requirements(or better) are met:</div></div>
 
-        <div class="settingsButton" style="margin-top:10px;font-size:15px;" id="autoJellySettingsUntil">Roll until: Rare</div>
-        <div class="settingsButton" style="margin-top:3px;font-size:15px;" id="autoJellySettingsGifted">Require gifted: No</div>
+        <div class="settingsButton settingsRow settingsDropdown settingsDropdownUp" style="margin-top:10px;font-size:15px;" id="autoJellySettingsUntil" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
+            <span class="settingsLabel">Roll until</span>
+            <span class="settingsValueWrap">
+                <span class="settingsValue" id="autoJellySettingsUntilValue">Rare</span>
+                <span class="settingsChevron"></span>
+            </span>
+            <div class="settingsDropdownMenu" role="listbox">
+                <div class="settingsDropdownOption" role="option" data-value="rare">Rare</div>
+                <div class="settingsDropdownOption" role="option" data-value="epic">Epic</div>
+                <div class="settingsDropdownOption" role="option" data-value="legendary">Legendary</div>
+                <div class="settingsDropdownOption" role="option" data-value="mythic">Mythic</div>
+                <div class="settingsDropdownDivider" role="separator"></div>
+                <div class="settingsDropdownOption" role="option" data-value="off">Off</div>
+            </div>
+        </div>
+        <div class="settingsButton settingsRow" style="margin-top:3px;font-size:15px;" id="autoJellySettingsGifted"></div>
 
     </div>
 

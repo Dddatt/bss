@@ -28,7 +28,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Improve mobile.
 - [ ] Add all the field badges.
   - [ ] Sprinklers will require 10 badges of the rank corresponding to itself (cadet for regular, hotshot for silver soakers, etc.).
-- [ ] Add a rarity total count for the hive viewer.
+- [x] Add a rarity total count for the hive viewer.
 - [ ] Buttons in settings redesigned.
   - [ ] Title text is left-aligned.
 	- [ ] Selected option text is now right-aligned.
@@ -44,8 +44,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [x] Not there if player doesn't own any sprinklers.
   - [x] Remove 'r' keybind in wiki.
   - [x] Dragging item onto field places a sprinkler instead of pressing 'r'.
-- [ ] Add a 5s cooldown to cannons and slingshot.
-  - [ ] Red cooldown message "Use the {cannon} (5s)".
+- [x] Add a 5s cooldown to cannons and slingshot.
 
 ## Dialogue Revamp
 

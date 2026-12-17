@@ -1135,8 +1135,27 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
+    function closeSettingsDropdowns(except){
+
+        let open=document.getElementsByClassName('settingsDropdown open')
+
+        for(let i=open.length-1;i>=0;i--){
+
+            if(open[i]!==except){
+
+                open[i].classList.remove('open')
+                open[i].setAttribute('aria-expanded','false')
+            }
+        }
+    }
+
+    document.addEventListener('click',function(e){
+
+        closeSettingsDropdowns(e.target&&e.target.closest?e.target.closest('.settingsDropdown'):null)
+    },true)
+
     settingsButton.onclick=function(e){
-        
+
         if(currentPage!==3){
             
             if(currentPage!==null)
@@ -1146,16 +1165,79 @@ function BeeSwarmSimulator(DATA){
             player.itemDragging=false
             player.beequipDragging=false
 
+            function setToggleRow(id,label,enabled,onText,offText){
+
+                document.getElementById(id).innerHTML='<span class="settingsLabel">'+label+'</span><span class="settingsValue" style="color:'+(enabled?'rgb(0,150,0)':'rgb(180,0,0)')+'">'+(enabled?onText:offText)+'</span>'
+            }
+
+            function markDropdownSelection(id,value){
+
+                let options=document.getElementById(id).getElementsByClassName('settingsDropdownOption')
+
+                for(let i=0;i<options.length;i++){
+
+                    let selected=options[i].getAttribute('data-value')===value
+
+                    options[i].classList.toggle('selected',selected)
+                    options[i].setAttribute('aria-selected',selected?'true':'false')
+                }
+            }
+
+            function setupSettingsDropdown(row,onSelect){
+
+                row.onclick=function(e){
+
+                    let option=e.target&&e.target.closest?e.target.closest('.settingsDropdownOption'):null
+
+                    if(option){
+
+                        onSelect(option.getAttribute('data-value'))
+                        row.classList.remove('open')
+                        row.setAttribute('aria-expanded','false')
+                        return
+                    }
+
+                    let open=!row.classList.contains('open')
+
+                    closeSettingsDropdowns(row)
+                    row.classList.toggle('open',open)
+                    row.setAttribute('aria-expanded',open?'true':'false')
+                }
+
+                row.onkeydown=function(e){
+
+                    if(e.key==='Enter'||e.key===' '){
+
+                        e.preventDefault()
+                        row.click()
+
+                    } else if(e.key==='Escape'){
+
+                        row.classList.remove('open')
+                        row.setAttribute('aria-expanded','false')
+                    }
+                }
+            }
+
             function re(){
 
-                togglePollenText.innerHTML='Pollen Text: '+(player.extraInfo.enablePollenText?'On':'Off')
-                togglePollenText.style.color=player.extraInfo.enablePollenText?'rgb(0,150,0)':'rgb(180,0,0)'
-                togglePollenAbv.innerHTML='Abbreviate Pollen: '+(player.extraInfo.enablePollenAbv?'On':'Off')
-                togglePollenAbv.style.color=player.extraInfo.enablePollenAbv?'rgb(0,150,0)':'rgb(180,0,0)'
-                toggleLowGraph.innerHTML='Ugly Graphics: '+(player.extraInfo.enableLowGraph?'On':'Off')
-                toggleLowGraph.style.color=player.extraInfo.enableLowGraph?'rgb(0,150,0)':'rgb(180,0,0)'
-                toggleAudio.value=player.extraInfo.audioSetting
-                toggleAudio.style.color=player.extraInfo.audioSetting==='On'?'rgb(0,150,0)':player.extraInfo.audioSetting==='Off'?'rgb(180,0,0)':'rgb(180,100,0)'
+                setToggleRow('togglePollenText','Pollen Text',player.extraInfo.enablePollenText,'On','Off')
+                setToggleRow('togglePollenAbv','Abbreviate Pollen',player.extraInfo.enablePollenAbv,'On','Off')
+                setToggleRow('toggleLowGraph','Ugly Graphics',player.extraInfo.enableLowGraph,'On','Off')
+
+                let audioValue=document.getElementById('toggleAudioValue')
+
+                audioValue.innerHTML=player.extraInfo.audioSetting
+                audioValue.style.color=player.extraInfo.audioSetting==='On'?'rgb(0,150,0)':player.extraInfo.audioSetting==='Off'?'rgb(180,0,0)':'rgb(180,100,0)'
+                markDropdownSelection('toggleAudio',player.extraInfo.audioSetting)
+
+                let untilValue=document.getElementById('autoJellySettingsUntilValue')
+
+                untilValue.innerHTML=MATH.doGrammar(player.autoRJSettings.until)
+                untilValue.style.color='rgb(0,0,0)'
+                markDropdownSelection('autoJellySettingsUntil',player.autoRJSettings.until)
+
+                setToggleRow('autoJellySettingsGifted','Require gifted',player.autoRJSettings.gifted,'Yes','No')
             }
             
             re()
@@ -1178,13 +1260,12 @@ function BeeSwarmSimulator(DATA){
                 },50)
             }
 
-            toggleAudio.onkeydown=preventSelectTypeAhead
+            setupSettingsDropdown(document.getElementById('toggleAudio'),function(value){
 
-            document.getElementById('toggleAudio').onchange=function(){
-                player.extraInfo.audioSetting=toggleAudio.value
+                player.extraInfo.audioSetting=value
                 applyAudioSetting()
                 re()
-            }
+            })
 
             document.getElementById('sensitivitySetting').onchange=function(){
 
@@ -1202,17 +1283,16 @@ function BeeSwarmSimulator(DATA){
                 player.health=-100
             }
 
-            document.getElementById('autoJellySettingsUntil').onclick=function(){
-                
-                player.autoRJSettings.until={rare:'epic',epic:'legendary',legendary:'mythic',mythic:'rare'}[player.autoRJSettings.until]
+            setupSettingsDropdown(document.getElementById('autoJellySettingsUntil'),function(value){
 
-                autoJellySettingsUntil.innerHTML='Roll until: '+MATH.doGrammar(player.autoRJSettings.until)
-            }
+                player.autoRJSettings.until=value
+                re()
+            })
 
             document.getElementById('autoJellySettingsGifted').onclick=function(){
                 
                 player.autoRJSettings.gifted=!player.autoRJSettings.gifted
-                autoJellySettingsGifted.innerHTML='Require gifted: '+(player.autoRJSettings.gifted?'Yes':'No')
+                re()
             }
             
         } else {
@@ -10064,12 +10144,9 @@ function BeeSwarmSimulator(DATA){
                     player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type=type
                     player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted=Math.random()<1/100
                     
-                    if(['rare','epic','legendary','mythic'].indexOf(beeInfo[type].rarity)>=['rare','epic','legendary','mythic'].indexOf(player.autoRJSettings.until)){
+                    if(player.autoRJSettings.until==='off'||(['rare','epic','legendary','mythic'].indexOf(beeInfo[type].rarity)>=['rare','epic','legendary','mythic'].indexOf(player.autoRJSettings.until)&&(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted&&player.autoRJSettings.gifted||!player.autoRJSettings.gifted))){
 
-                        if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted&&player.autoRJSettings.gifted||!player.autoRJSettings.gifted){
-
-                            break
-                        }
+                        break
                     }
                 }
 
@@ -10128,7 +10205,7 @@ function BeeSwarmSimulator(DATA){
                     player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type=type
                     player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted=true
                     
-                    if(['rare','epic','legendary','mythic'].indexOf(beeInfo[type].rarity)>=['rare','epic','legendary','mythic'].indexOf(player.autoRJSettings.until)){
+                    if(player.autoRJSettings.until==='off'||['rare','epic','legendary','mythic'].indexOf(beeInfo[type].rarity)>=['rare','epic','legendary','mythic'].indexOf(player.autoRJSettings.until)){
 
                         break
                     }
