@@ -22720,7 +22720,9 @@ function BeeSwarmSimulator(DATA){
         
         out.endRoboChallenge=function(){
 
-            setRoboChallengeMusic(false)
+            // Stop the round first: music off, bees back to normal, buff
+            // gone, mobs removed and the HUD hidden.
+            out.endRoboChallengeRound()
             out.addMessage('The Robo Challenge is over! Your score is '+out.roboChallenge.round+'!',[0,150,0])
 
             let arr=[['honey',out.roboChallenge.round*out.roboChallenge.round*out.roboChallenge.round*out.roboChallenge.round*out.roboChallenge.round*25+10000],[['redDrive','blueDrive','whiteDrive','glitchedDrive'][(Math.random()*(out.roboChallenge.round>=10?4:3))|0],1]]
@@ -22959,6 +22961,54 @@ function BeeSwarmSimulator(DATA){
         }
 
         window.endRoboChallenge=out.endRoboChallenge
+
+        // Called when a round's requirements are all complete. Unlike
+        // endRoboChallenge, the challenge itself stays alive (with its cogs)
+        // so the player can talk to Robo Bear later and continue.
+        out.endRoboChallengeRound=function(){
+
+            if(!out.roboChallenge)
+                return
+
+            out.roboChallenge.isPlaying=false
+            setRoboChallengeMusic(false)
+
+            document.getElementById('roboQuestMenu').style.display='none'
+            document.getElementById('roboMenu').style.display='none'
+
+            if(out.roboChallenge.mobSpawnIntervalID!==undefined){
+
+                window.clearInterval(out.roboChallenge.mobSpawnIntervalID)
+                out.roboChallenge.mobSpawnIntervalID=undefined
+            }
+
+            // Let the Robo Challenge buff wear off immediately.
+            for(let i in out.effects){
+
+                if(out.effects[i].type==='roboChallengeBuff'){
+
+                    out.effects[i].cooldown=0
+                    break
+                }
+            }
+
+            // Re-enable every hive slot so all bees behave normally again.
+            for(let y in out.hive){
+
+                for(let x in out.hive[y]){
+
+                    if(out.hive[y][x])
+                        out.hive[y][x].roboDisabled=false
+                }
+            }
+
+            out.updateHive()
+
+            // Remove the mobs the challenge spawned.
+            for(let i=objects.mobs.length;i--;)
+                if(objects.mobs[i] instanceof Mechsquito||objects.mobs[i] instanceof Cogmower||objects.mobs[i] instanceof CogTurret)
+                    objects.mobs[i].die(i)
+        }
 
         out.updateRoboChallenge=function(){
 
@@ -23231,7 +23281,6 @@ function BeeSwarmSimulator(DATA){
                 window.clearInterval(out.roboChallenge.mobSpawnIntervalID)
 
             out.roboChallenge.isPlaying=false
-            setRoboChallengeMusic(false)
             document.getElementById('roboMenu').style.display='block'
             document.getElementById('roboCogsAmount').innerHTML='<u>Cogs: '+MATH.addCommas(items.cog.amount+'')+'</u>'
             document.getElementById('roboStartRound').style.display='none'
@@ -24342,6 +24391,11 @@ function BeeSwarmSimulator(DATA){
         out.onStartChat=function(i){
 
             out.questCompletionDialogue=false
+
+            // Talking to Robo Bear during a challenge restarts its music,
+            // since it stops each time a round's requirements are completed.
+            if(i==='roboBear'&&player.roboChallenge)
+                setRoboChallengeMusic(true)
             
             if(items.present.amount&&NPCs[i].present&&!player.extraInfo.unlockedOrnaments[NPCs[i].ornamentID]&&(i==='roboBear'&&!player.roboChallenge||i!=='roboBear')&&(!NPCs[i].needsTranslator||NPCs[i].translatored)){
                 
@@ -24401,6 +24455,7 @@ function BeeSwarmSimulator(DATA){
                     if(i==='roboBear'){
 
                         NPCs[i].dialogue=out.roboChallenge?["Nice! You're moving on to the next round!",function(){
+                            player.roboChallenge.questCompleted=false
                             player.roboChallenge.page='bee'
                             player.roboChallenge.beesPicked=0
                             player.roboChallenge.scene='bee'
@@ -26782,7 +26837,7 @@ function BeeSwarmSimulator(DATA){
                     
                     for(let i in NPCs){
                         
-                        if(triggers[i+'_NPC'].colliding&&((!NPCs[i].activeQuest&&NPCs[i].dialogue[NPCs[i].dialogueIndex]!==undefined||isBeesmas&&!NPCs[i].activeQuest_beesmas&&NPCs[i].dialogue_beesmas[NPCs[i].dialogueIndex_beesmas]!==undefined||NPCs[i].repeatable&&!NPCs[i].activeQuest)&&i!=='roboBear'||i==='roboBear'&&player.roboChallenge&&player.roboChallenge.questCompleted&&player.roboChallenge.isPlaying||i==='roboBear'&&!player.roboChallenge||items.present.amount&&NPCs[i].present&&!player.extraInfo.unlockedOrnaments[NPCs[i].ornamentID]&&(i==='roboBear'&&!player.roboChallenge||i!=='roboBear'))&&(i==='stickbug'&&!player.activeStickbug||i!=='stickbug')){
+                        if(triggers[i+'_NPC'].colliding&&((!NPCs[i].activeQuest&&NPCs[i].dialogue[NPCs[i].dialogueIndex]!==undefined||isBeesmas&&!NPCs[i].activeQuest_beesmas&&NPCs[i].dialogue_beesmas[NPCs[i].dialogueIndex_beesmas]!==undefined||NPCs[i].repeatable&&!NPCs[i].activeQuest)&&i!=='roboBear'||i==='roboBear'&&player.roboChallenge&&player.roboChallenge.questCompleted||i==='roboBear'&&!player.roboChallenge||items.present.amount&&NPCs[i].present&&!player.extraInfo.unlockedOrnaments[NPCs[i].ornamentID]&&(i==='roboBear'&&!player.roboChallenge||i!=='roboBear'))&&(i==='stickbug'&&!player.activeStickbug||i!=='stickbug')){
                             
                             actionWarning.style.display='block'
                             actionName.innerHTML=(i!=='antChallengeSign'?'Talk To ':'Look at ')+MATH.doGrammar(i)
@@ -27162,6 +27217,10 @@ function BeeSwarmSimulator(DATA){
                         out.roboChallenge.questCompleted=false
                     }
                 }
+
+                // All requirements are done: stop the round right away.
+                if(out.roboChallenge.questCompleted)
+                    out.endRoboChallengeRound()
             }
         }
 
@@ -28228,7 +28287,7 @@ function BeeSwarmSimulator(DATA){
             "And because I'm a robot who utilizes only logical reasoning and objectivity, subjective matters like the puny purple paper party presents don't appeal to me.",
             "No silly decorations or sentimental gifts from me. They'll burn once the world ends. (whoops ive said too much)"]
 
-    :[]),(isBeesmas?'Anyways, t':'T') +"alk to me whenever you want to start or learn about the Robo Challenge!",'What do you want to do?',[['Robo Challenge Instructions',function(){NPCs.roboBear.dialogue.push('',"The Robo Challenge is a special questing challenge. To play, you'll a need Robo Pass. At the start, you can select 2 bees to activate and use. The other inactive bees will sleep at the hive.","Then, you can select a quest to complete. You have 3 mins to complete and turn in the quest to me. If you're not happy with the quests given, you can choose to reroll them.","After selecting a quest, you can select an upgrade to help you with challenges. Upgrades can give buffs(or debuffs) to bee attack or pollen, while some can give more rewards like more bees per round.","When the challenge starts, you are given a Robo Challenge debuff, decreasing more pollen and capacity per round. Each round, you need to complete and turn in the quest before the time limit.","While you complete quests, many mobs like Mechsquitos and Cogmowers may spawn. They'll try to stop you from completing the challenge. Some quests may require you to defeat them.","After completing and turning in quests, you can get Cogs and Drives, with the amount depending on how fast you complete the quest.","Cogs can be used to buy more quest rerolls and items like drives. There are 4 colors of drives, which can be used to buff your pollen and bee attack depending on which color the drives are.","The challenge ends when you run out of time. You can get many rewards based on how many rounds you completed. You can also get Cog Amulets, which give many permanent buffs to your hive."," Amulet stats are increased based on how many rounds you do. With enough drives, you can also buy a Digital Bee, which is an event bee that can be hatched and used in your hive!","That's it! Have fun!");NPCs.roboBear.dialogueIndex++}],['Claim a Free Robo Pass',function(){if(Date.now()-player.extraInfo.freeRoboPass<24*60*60*1000){NPCs.roboBear.dialogue.push('','You can claim another free Robo Pass in '+(function(s){return (s>=3600?((0.00027777777*s)|0)+'h ':'')+(s>=60?(((0.0166666667*s)%60)|0)+'m ':'')+(s|0)%60+'s'})((24*60*60-(Date.now()-player.extraInfo.freeRoboPass)*0.001)+'')+'!');}else{NPCs.roboBear.dialogue.push('','Ok!',function(){items.roboPass.amount++;player.addMessage('+1 Robo Pass');player.updateInventory();player.extraInfo.freeRoboPass=Math.ceil(Date.now())});}NPCs.roboBear.dialogueIndex++}],['Start Robo Challenge(1 Robo Pass)',function(){if(items.roboPass.amount){NPCs.roboBear.dialogue.push('',function(){player.roboChallenge={page:'bee',beesPerRound:2,beesPicked:0,activeBees:[],scene:'bee',rerollCost:10,activeUpgrades:[],round:1};player.updateRoboUI()});}else{NPCs.roboBear.dialogue.push('','You need a Robo Pass to start the challenge!');}NPCs.roboBear.dialogueIndex++}]]]
+    :[]),(isBeesmas?'Anyways, t':'T') +"alk to me whenever you want to start or learn about the Robo Challenge!",'What do you want to do?',[['Robo Challenge Instructions',function(){NPCs.roboBear.dialogue.push('',"The Robo Challenge is a special questing challenge. To play, you'll a need Robo Pass. At the start, you can select 2 bees to activate and use. The other inactive bees will sleep at the hive.","Then, you can select a quest to complete. You have 3 mins to complete and turn in the quest to me. If you're not happy with the quests given, you can choose to reroll them.","After selecting a quest, you can select an upgrade to help you with challenges. Upgrades can give buffs(or debuffs) to bee attack or pollen, while some can give more rewards like more bees per round.","When the challenge starts, you are given a Robo Challenge debuff, decreasing more pollen and capacity per round. Each round, you need to complete and turn in the quest before the time limit.","While you complete quests, many mobs like Mechsquitos and Cogmowers may spawn. They'll try to stop you from completing the challenge. Some quests may require you to defeat them.","After completing and turning in quests, you can get Cogs and Drives, with the amount depending on how fast you complete the quest.","Cogs can be used to buy more quest rerolls and items like drives. There are 4 colors of drives, which can be used to buff your pollen and bee attack depending on which color the drives are.","The challenge ends when you run out of time. You can get many rewards based on how many rounds you completed. You can also get Cog Amulets, which give many permanent buffs to your hive."," Amulet stats are increased based on how many rounds you do. With enough drives, you can also buy a Digital Bee, which is an event bee that can be hatched and used in your hive!","That's it! Have fun!");NPCs.roboBear.dialogueIndex++}],['Claim a Free Robo Pass',function(){if(Date.now()-player.extraInfo.freeRoboPass<24*60*60*1000){NPCs.roboBear.dialogue.push('','You can claim another free Robo Pass in '+(function(s){return (s>=3600?((0.00027777777*s)|0)+'h ':'')+(s>=60?(((0.0166666667*s)%60)|0)+'m ':'')+(s|0)%60+'s'})((24*60*60-(Date.now()-player.extraInfo.freeRoboPass)*0.001)+'')+'!');}else{NPCs.roboBear.dialogue.push('','Ok!',function(){items.roboPass.amount++;player.addMessage('+1 Robo Pass');player.updateInventory();player.extraInfo.freeRoboPass=Math.ceil(Date.now())});}NPCs.roboBear.dialogueIndex++}],['Start Robo Challenge(1 Robo Pass)',function(){if(items.roboPass.amount){NPCs.roboBear.dialogue.push('',function(){player.roboChallenge={page:'bee',beesPerRound:2,beesPicked:0,activeBees:[],scene:'bee',rerollCost:10,activeUpgrades:[],round:1};setRoboChallengeMusic(true);player.updateRoboUI()});}else{NPCs.roboBear.dialogue.push('','You need a Robo Pass to start the challenge!');}NPCs.roboBear.dialogueIndex++}]]]
 
     let addReward=(arr,npc)=>{
         let source=typeof NPCs!=='undefined'&&NPCs[npc]?MATH.doGrammar(npc):npc
@@ -37267,7 +37326,7 @@ function BeeSwarmSimulator(DATA){
                 NPCs[i].mesh.render()
         }
         
-        if(((!NPCs[minNPC].activeQuest&&NPCs[minNPC].dialogue[NPCs[minNPC].dialogueIndex]!==undefined||isBeesmas&&!NPCs[minNPC].activeQuest_beesmas&&NPCs[minNPC].dialogue_beesmas[NPCs[minNPC].dialogueIndex_beesmas]!==undefined||NPCs[minNPC].repeatable&&!NPCs[minNPC].activeQuest)&&minNPC!=='roboBear'||minNPC==='roboBear'&&player.roboChallenge&&player.roboChallenge.questCompleted&&player.roboChallenge.isPlaying||minNPC==='roboBear'&&!player.roboChallenge||items.present.amount&&NPCs[minNPC].present&&!player.extraInfo.unlockedOrnaments[NPCs[minNPC].ornamentID]&&(minNPC==='roboBear'&&!player.roboChallenge||minNPC!=='roboBear'))&&(minNPC==='stickbug'&&!player.activeStickbug||minNPC!=='stickbug')){
+        if(((!NPCs[minNPC].activeQuest&&NPCs[minNPC].dialogue[NPCs[minNPC].dialogueIndex]!==undefined||isBeesmas&&!NPCs[minNPC].activeQuest_beesmas&&NPCs[minNPC].dialogue_beesmas[NPCs[minNPC].dialogueIndex_beesmas]!==undefined||NPCs[minNPC].repeatable&&!NPCs[minNPC].activeQuest)&&minNPC!=='roboBear'||minNPC==='roboBear'&&player.roboChallenge&&player.roboChallenge.questCompleted||minNPC==='roboBear'&&!player.roboChallenge||items.present.amount&&NPCs[minNPC].present&&!player.extraInfo.unlockedOrnaments[NPCs[minNPC].ornamentID]&&(minNPC==='roboBear'&&!player.roboChallenge||minNPC!=='roboBear'))&&(minNPC==='stickbug'&&!player.activeStickbug||minNPC!=='stickbug')){
             
             textRenderer.addDecalRaw(...NPCs[minNPC].exclaimPos,0,0,...textRenderer.decalUV.exclaim,1,1,1,5,4,Math.PI)
         }
