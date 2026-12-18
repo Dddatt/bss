@@ -10904,8 +10904,6 @@ function BeeSwarmSimulator(DATA){
                     bee.anywhereTokens.push(t)
             }
         }
-
-        bee.anywhereTokenTimer=Math.random()*Math.max(bee.gatherSpeed||1,0.5)
     }
 
     function spawnAbilityToken(bee,type){
@@ -10921,24 +10919,82 @@ function BeeSwarmSimulator(DATA){
         }))
     }
 
-    function updateAnywhereTokens(bee){
+    // The whole swarm shares one spawn schedule so tokens stay occasional:
+    // one or two bees give a single token roughly every 5-20 seconds.
+    let anywhereTokenSpawnTimer=MATH.random(5,20),anywhereTokenExtraTimer=-1,anywhereTokenExtraExclude=null
 
-        if(!bee.anywhereTokens||!bee.anywhereTokens.length) return
+    function getAnywhereTokenOptions(){
 
-        bee.anywhereTokenTimer-=dt
+        let options=[]
 
-        if(bee.anywhereTokenTimer>0) return
+        for(let bee of objects.bees.concat(objects.tempBees)){
 
-        bee.anywhereTokenTimer=Math.max(bee.gatherSpeed||1,0.5)
+            if(bee.state==='sleep'||bee.state==='moveToSleep'||!bee.anywhereTokens||!bee.anywhereTokens.length)
+                continue
 
-        for(let i in bee.anywhereTokens){
+            let tokens=[]
 
-            let t=bee.anywhereTokens[i]
+            for(let t of bee.anywhereTokens){
 
-            if((TIME-t.timer)*player[beeInfo[bee.type].color+'BeeAbilityRate']*(bee.abilityRate||1)>=t.cooldown&&Math.random()<=t.rate&&(!t.requireGifted||bee.gifted)){
+                if((!t.requireGifted||bee.gifted)&&(TIME-t.timer)*player[beeInfo[bee.type].color+'BeeAbilityRate']*(bee.abilityRate||1)>=t.cooldown)
+                    tokens.push(t)
+            }
 
-                t.timer=TIME
-                spawnAbilityToken(bee,t.type)
+            if(tokens.length)
+                options.push({bee:bee,tokens:tokens})
+        }
+
+        return options
+    }
+
+    function spawnAnywhereTokens(amount,exclude){
+
+        let options=getAnywhereTokenOptions()
+
+        if(exclude)
+            options=options.filter(o=>o.bee!==exclude)
+
+        let spawned=[]
+
+        for(let i=0;i<amount&&options.length;i++){
+
+            let option=options.splice((Math.random()*options.length)|0,1)[0],
+                t=option.tokens[(Math.random()*option.tokens.length)|0]
+
+            t.timer=TIME
+            spawnAbilityToken(option.bee,t.type)
+            spawned.push(option.bee)
+        }
+
+        return spawned
+    }
+
+    function updateAnywhereTokenSpawns(){
+
+        anywhereTokenSpawnTimer-=dt
+
+        if(anywhereTokenSpawnTimer<=0){
+
+            anywhereTokenSpawnTimer=MATH.random(5,20)
+
+            let spawned=spawnAnywhereTokens(1)
+
+            if(spawned.length&&Math.random()<0.5){
+
+                anywhereTokenExtraTimer=MATH.random(0.5,4)
+                anywhereTokenExtraExclude=spawned[0]
+            }
+        }
+
+        if(anywhereTokenExtraTimer>=0){
+
+            anywhereTokenExtraTimer-=dt
+
+            if(anywhereTokenExtraTimer<=0){
+
+                anywhereTokenExtraTimer=-1
+                spawnAnywhereTokens(1,anywhereTokenExtraExclude)
+                anywhereTokenExtraExclude=null
             }
         }
     }
@@ -11168,9 +11224,6 @@ function BeeSwarmSimulator(DATA){
 
             if(this.state!=='convertHoney')
                 this.hideHoneyTrail()
-
-            if(this.state!=='sleep'&&this.state!=='moveToSleep')
-                updateAnywhereTokens(this)
             
             switch(this.state){
                 
@@ -12012,8 +12065,6 @@ function BeeSwarmSimulator(DATA){
                 let _a=Math.random()*MATH.TWO_PI
                 this.attackOffset=[Math.cos(_a)*2,Math.sin(_a)*2]
             }
-
-            updateAnywhereTokens(this)
             
             switch(this.state){
                 
@@ -37556,6 +37607,8 @@ function BeeSwarmSimulator(DATA){
         gl.useProgram(beeGeometryProgram)
         
         gl.uniformMatrix4fv(glCache.bee_viewMatrix,gl.FALSE,player.viewMatrix)
+
+        updateAnywhereTokenSpawns()
         
         for(let i in objects.bees){
             
