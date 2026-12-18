@@ -10887,6 +10887,7 @@ function BeeSwarmSimulator(DATA){
     // These ability tokens spawn from the bee itself, anywhere on the map,
     // instead of at a flower in the field the player is standing in.
     const ANYWHERE_TOKEN_TYPES=new Set(['haste','babyLove','festiveGifts','link','bearMorphToken','mapCorruption'])
+    const ANYWHERE_TOKEN_MAX_DISTANCE=30
 
     function buildAnywhereTokens(bee){
 
@@ -10925,11 +10926,12 @@ function BeeSwarmSimulator(DATA){
 
     function getAnywhereTokenOptions(){
 
-        let options=[]
+        let options=[],
+            playerPos=[player.body.position.x,player.body.position.y,player.body.position.z]
 
         for(let bee of objects.bees.concat(objects.tempBees)){
 
-            if(bee.state==='sleep'||bee.state==='moveToSleep'||!bee.anywhereTokens||!bee.anywhereTokens.length)
+            if(bee.state==='sleep'||bee.state==='moveToSleep'||vec3.sqrDist(bee.pos,playerPos)>ANYWHERE_TOKEN_MAX_DISTANCE*ANYWHERE_TOKEN_MAX_DISTANCE||!bee.anywhereTokens||!bee.anywhereTokens.length)
                 continue
 
             let tokens=[]
