@@ -303,6 +303,118 @@
         margin-top:0;
     }
 
+    /* Badge cards: warm parchment panel with a two-tone chocolate bevel,
+       a rank tag, tier chips and a green/red progress bar. */
+    .badgesPage .badgeCardWrap {
+        padding-bottom:5px;
+    }
+
+    .badgesPage .badgeCard {
+        box-sizing:border-box;
+        background-color:rgb(255,243,214);
+        border:2px solid;
+        border-color:rgb(138,102,64) rgb(74,44,18) rgb(74,44,18) rgb(138,102,64);
+        border-radius:8px;
+        padding:5px 6px 6px;
+        box-shadow:inset 0 0 0 1px rgb(255,250,235);
+        color:rgb(43,28,12);
+        font-family:'Average Sans',sans-serif;
+        text-align:left;
+    }
+
+    .badgesPage .badgeCardHeader {
+        display:flex;
+        align-items:center;
+        gap:5px;
+        line-height:17px;
+    }
+
+    .badgesPage .badgeCardTitle {
+        font-size:16px;
+        font-weight:bold;
+    }
+
+    .badgesPage .badgeRankChip {
+        font-size:10px;
+        font-weight:bold;
+        line-height:13px;
+        padding:0 5px;
+        border:2px solid rgb(58,36,16);
+        border-radius:3px;
+        box-shadow:inset 1px 1px 0 rgba(255,255,255,0.5),inset -1px -1px 0 rgba(0,0,0,0.25);
+    }
+
+    .badgesPage .badgeCardBonus {
+        font-size:10px;
+        font-weight:bold;
+        margin:1px 0 3px 1px;
+        color:rgb(74,49,23);
+    }
+
+    .badgesPage .badgeTierRow {
+        display:flex;
+        gap:2px;
+        margin-bottom:4px;
+    }
+
+    .badgesPage .badgeTier {
+        flex:1;
+        overflow:hidden;
+        white-space:nowrap;
+        text-align:center;
+        font-size:9px;
+        font-weight:bold;
+        line-height:12px;
+        background-color:rgb(201,201,201);
+        color:rgb(85,85,85);
+        border:1px solid;
+        border-color:rgb(238,238,238) rgb(138,138,138) rgb(138,138,138) rgb(238,238,238);
+        border-radius:2px;
+    }
+
+    .badgesPage .badgeTier.done {
+        background-color:rgb(164,242,106);
+        color:rgb(29,58,10);
+        border-color:rgb(216,255,184) rgb(79,154,42) rgb(79,154,42) rgb(216,255,184);
+    }
+
+    .badgesPage .badgeTier.current {
+        background-color:rgb(126,240,63);
+        border-color:rgb(230,255,210) rgb(63,138,31) rgb(63,138,31) rgb(230,255,210);
+    }
+
+    .badgesPage .badgeProgress {
+        position:relative;
+        box-sizing:border-box;
+        min-height:19px;
+        border-radius:5px;
+        overflow:hidden;
+        background-color:rgb(242,105,92);
+        border:1px solid rgba(120,45,35,0.55);
+        box-shadow:inset 0 1px 2px rgba(90,30,20,0.35);
+    }
+
+    .badgesPage .badgeProgressFill {
+        position:absolute;
+        left:0;
+        top:0;
+        bottom:0;
+        background-color:rgb(124,240,92);
+        border-right:1px solid rgba(30,110,20,0.35);
+    }
+
+    .badgesPage .badgeProgressText {
+        position:relative;
+        z-index:1;
+        padding:2px 3px;
+        text-align:center;
+        font-size:10px;
+        font-weight:bold;
+        line-height:13px;
+        color:rgb(28,28,28);
+        text-shadow:0 1px 0 rgba(255,255,255,0.4);
+    }
+
     .saveActionButton,.beequipActionButton {
         width:52px;
         height:27px;

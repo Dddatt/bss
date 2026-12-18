@@ -10455,6 +10455,71 @@ function BeeSwarmSimulator(DATA){
 
     beesTabOrder.sort((a,b)=>['common','rare','epic','legendary','mythic','event'].indexOf(beeInfo[a].rarity)-['common','rare','epic','legendary','mythic','event'].indexOf(beeInfo[b].rarity))
 
+    // Each bee egg uses the egg of its rarity as a base and shows the bee's face on top.
+    let beeEggTemplates={common:'basicEgg',rare:'silverEgg',epic:'goldEgg',legendary:'diamondEgg',mythic:'mythicEgg',event:'starEgg'},
+        beeEggIconTypes={},
+        beeEggIconCache={},
+        BEE_EGG_ICON_X=23,
+        BEE_EGG_ICON_Y=23,
+        BEE_EGG_ICON_SIZE=24
+
+    function getBeeEggIconMarkup(type){
+
+        return "<image data-bee-icon='"+type+"' x='"+BEE_EGG_ICON_X+"' y='"+BEE_EGG_ICON_Y+"' width='"+BEE_EGG_ICON_SIZE+"' height='"+BEE_EGG_ICON_SIZE+"'></image>"
+    }
+
+    function getBeeEggFace(type){
+
+        if(beeEggIconCache[type])
+            return beeEggIconCache[type]
+
+        let info=beeInfo[type]
+
+        if(!beeCanvas||!info)
+            return ''
+
+        let size=64,r=18,c=document.createElement('canvas')
+
+        c.width=size
+        c.height=size
+
+        let ctx=c.getContext('2d')
+
+        ctx.beginPath()
+        ctx.moveTo(r,0)
+        ctx.lineTo(size-r,0)
+        ctx.quadraticCurveTo(size,0,size,r)
+        ctx.lineTo(size,size-r)
+        ctx.quadraticCurveTo(size,size,size-r,size)
+        ctx.lineTo(r,size)
+        ctx.quadraticCurveTo(0,size,0,size-r)
+        ctx.lineTo(0,r)
+        ctx.quadraticCurveTo(0,0,r,0)
+        ctx.closePath()
+        ctx.clip()
+        ctx.drawImage(beeCanvas,info.u*2048,info.v*2048,128,128,0,0,size,size)
+
+        return beeEggIconCache[type]=c.toDataURL()
+    }
+
+    function refreshBeeEggIcons(){
+
+        for(let id in beeEggIconTypes){
+
+            let type=beeEggIconTypes[id],face=getBeeEggFace(type)
+
+            if(!face)
+                continue
+
+            let svg=items[id]&&items[id].svg,img=svg&&svg.querySelector('image')
+
+            if(img)
+                img.setAttribute('href',face)
+
+            itemSVGCode[id]=itemSVGCode[id].replace("<image data-bee-icon='"+type+"'","<image href='"+face+"'")
+        }
+    }
+
     for(let i of beesTabOrder){
 
         let id=i+'BeeEgg',
@@ -10462,11 +10527,16 @@ function BeeSwarmSimulator(DATA){
             article=['a','e','i','o','u'].indexOf(i[0].toLowerCase())>-1?'an':'a',
             isEvent=beeInfo[i].rarity==='event',
             eggDesc1=isEvent?'A permanent egg that':'An egg that always',
-            eggDesc2=isEvent?'always hatches into':'hatches into'
+            eggDesc2=isEvent?'always hatches into':'hatches into',
+            template=itemSVGCode[beeEggTemplates[beeInfo[i].rarity]||'basicEgg'],
+            eggIconCode=template.substring(template.indexOf('>')+1,template.lastIndexOf('<title>')),
+            beeIconMarkup=getBeeEggIconMarkup(i)
 
-        itemSVGCode[id]=itemSVGCode.basicEgg.replace('<title>Basic Egg</title>','<title>'+beeName+' Bee Egg</title>')
+        beeEggIconTypes[id]=i
 
-        pages[0].innerHTML+="<svg id='"+id+"' style='width:200px;height:70px;cursor:pointer;border-radius:5px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>"+beeName+" Bee Egg</text><text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc1+"</text><text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc2+"</text><text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+article+" "+beeName+" Bee!</text><text id='"+id+"_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text><path fill='rgb(255,255,0)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path fill='rgb(0,0,0)' d='M20 30 C 20 40 50 40 50 30L50 40C 50 50 20 50 20 40'></path><path fill='rgb(0,0,0,0.3)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path></svg>"
+        itemSVGCode[id]="<svg style=\"pointer-events:none;width:70px;height:70px;transform:SCALE\">"+eggIconCode+beeIconMarkup+"<title>"+beeName+" Bee Egg</title></svg>"
+
+        pages[0].innerHTML+="<svg id='"+id+"' style='width:200px;height:70px;cursor:pointer;border-radius:5px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>"+beeName+" Bee Egg</text><text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc1+"</text><text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc2+"</text><text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+article+" "+beeName+" Bee!</text><text id='"+id+"_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>"+eggIconCode+beeIconMarkup+"</svg>"
 
         fitSVGDescriptions(pages[0].lastElementChild)
 
@@ -22202,6 +22272,8 @@ function BeeSwarmSimulator(DATA){
         
     })({})
 
+    refreshBeeEggIcons()
+
     let dialogueBox=document.getElementById('dialogueBox'),
         NPCName=document.getElementById('NPCName'),
         NPCDialogue=document.getElementById('NPCDialogue'),
@@ -24321,10 +24393,27 @@ function BeeSwarmSimulator(DATA){
         }
 
         out.getBadgesPageHTML=function(){
+            let fmtNumber=function(n){
+                n=Math.floor(n)
+                return n<1000?n.toString():MATH.abvNumber(n.toString()).replace(/\.0([KMBTQ])$/,'$1')
+            }
+            let fmtBonus=function(v,oper){
+                if(oper==='*') return '+'+Math.round((v-1)*1000)/10+'%'
+                v=Math.round(v*100)/100
+                let parts=v.toString().split('.')
+                return '+'+MATH.addCommas(parts[0])+(parts[1]?'.'+parts[1]:'')
+            }
             let s=''
             for(let i in out.badgeTypes){
-                let type=out.badgeTypes[i],info=out.badgeInfo[type],progress=out.getBadgeProgress(type),rank=out.getBadgeRank(type),rankName=out.badgeRankNames[rank],isMax=rank===out.badgeRankNames.length-1,color=out.badgeRankColors[rank],textColor=out.badgeTextColor(color),target=isMax?progress:info.thresholds[rank],percent=isMax?100:Math.min(progress/target*100,100),progressText=MATH.addCommas(Math.floor(progress).toString())+(isMax?'':'/'+MATH.addCommas(target.toString()))+'<br>'+info.unit
-                s+="<div style='padding-bottom:3px'><div class='uiCard' style='background-color:rgb(240,240,240);font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p style='margin-top:0;margin-bottom:5px;background-color:rgb("+color.join(',')+");color:"+textColor+"'>["+info.name+" Badge]<br>"+rankName+"</p><div style='border-radius:3px;width:calc(100% - 10px);margin-top:0px;margin-bottom:5px;background-color:rgb(255,0,0);color:black;font-family:Average Sans;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:"+(100-percent)+"%;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:0px;bottom:0px'>"+progressText+"</div><u style='color:rgb(0,0,0,0)'>"+progressText+"</u></div><p style='font-size:2px;margin:0'><br></p></div></div>"
+                let type=out.badgeTypes[i],info=out.badgeInfo[type],progress=out.getBadgeProgress(type),rank=out.getBadgeRank(type),rankName=out.badgeRankNames[rank],isMax=rank===out.badgeRankNames.length-1,color=out.badgeRankColors[rank],textColor=out.badgeTextColor(color),target=isMax?progress:info.thresholds[rank],percent=isMax?100:Math.min(Math.round(progress/target*1000)/10,100),exactProgress=MATH.addCommas(Math.floor(progress).toString())+(isMax?'':' / '+MATH.addCommas(target.toString()))+' '+info.unit,tiers='',bgColor=color.map(v=>Math.round(255-(255-v)*0.2))
+                for(let t=0;t<info.thresholds.length;t++)
+                    tiers+="<span class='badgeTier"+(progress>=info.thresholds[t]?" done":"")+(t===rank-1?" current":"")+"'>"+fmtNumber(info.thresholds[t])+"</span>"
+                s+="<div class='badgeCardWrap'><div class='badgeCard' style='background-color:rgb("+bgColor.join(',')+")'>"
+                    +"<div class='badgeCardHeader'><span class='badgeCardTitle'>"+info.name+"</span><span class='badgeRankChip' style='background-color:rgb("+color.join(',')+");color:"+textColor+"'>"+rankName+"</span></div>"
+                    +"<div class='badgeCardBonus'>Badge Bonus: "+(rank>0?fmtBonus(info.values[rank-1],info.oper)+' '+MATH.doGrammar(info.stat):'None yet')+"</div>"
+                    +"<div class='badgeTierRow'>"+tiers+"</div>"
+                    +"<div class='badgeProgress' title='"+exactProgress+"'><div class='badgeProgressFill' style='width:"+percent+"%'></div><div class='badgeProgressText'>"+fmtNumber(progress)+(isMax?'':' / '+fmtNumber(target))+' '+info.unit+"</div></div>"
+                    +"</div></div>"
             }
             return s
         }
