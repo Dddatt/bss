@@ -4081,6 +4081,90 @@
         canvg(tex_ctx.canvas,"<svg><rect fill='rgb(0,255,0)' x='0' y='0' width='128' height='128'></rect><g transform='translate(66,36) scale(2,2)'> <path fill='rgb(255,0,0)' stroke='rgb(0,0,0)' stroke-width='2' d='M2 -7L-12 19L7 22z'></path> <path fill='rgb(0,0,0)' stroke='rgb(255,255,255)' stroke-width='8' stroke-linecap='round' d='M-12 19L7 22'></path> <circle cx='2' cy='-7' r='6' fill='rgb(255,255,255'></circle> <path fill='rgb(255,0,0)' stroke='rgb(120, 92, 49)' stroke-width='7' d='M -3 24L -3 47'></path> </g></svg>")
         tex_ctx.setTransform(1,0,0,1,0,0)
     
+
+        // Night Bell token icon (items.nightBell.u/v point to cols 8-9, row 15)
+        tex_ctx.translate(128*8,128*15)
+        tex_ctx.save()
+        tex_ctx.translate(115,68)
+        tex_ctx.scale(1.9,1.9)
+        tex_ctx.lineCap='round'
+        tex_ctx.lineJoin='round'
+
+        tex_ctx.strokeStyle='rgb(160,0,0)'
+        tex_ctx.lineWidth=1.6
+        tex_ctx.beginPath()
+        tex_ctx.moveTo(2,-28)
+        tex_ctx.bezierCurveTo(6,-34,12,-34,14,-29)
+        tex_ctx.bezierCurveTo(16,-24,13,-18,12,-14)
+        tex_ctx.stroke()
+
+        tex_ctx.strokeStyle='black'
+        tex_ctx.lineWidth=1.5
+        tex_ctx.fillStyle='rgb(120,120,120)'
+        tex_ctx.beginPath()
+        tex_ctx.ellipse(0,15,19,4,0,0,7)
+        tex_ctx.fill()
+        tex_ctx.stroke()
+
+        tex_ctx.fillStyle='rgb(150,150,150)'
+        tex_ctx.beginPath()
+        tex_ctx.moveTo(-12,-7)
+        tex_ctx.bezierCurveTo(-12,6,-15,12,-18,14)
+        tex_ctx.lineTo(18,14)
+        tex_ctx.bezierCurveTo(15,12,12,6,12,-7)
+        tex_ctx.bezierCurveTo(12,-19,6,-24,0,-24)
+        tex_ctx.bezierCurveTo(-6,-24,-12,-19,-12,-7)
+        tex_ctx.closePath()
+        tex_ctx.fill()
+        tex_ctx.stroke()
+
+        tex_ctx.fillStyle='rgb(205,205,205)'
+        tex_ctx.beginPath()
+        tex_ctx.moveTo(-8,-16)
+        tex_ctx.bezierCurveTo(-5,-21,1,-22,4,-19)
+        tex_ctx.bezierCurveTo(0,-20,-5,-17,-7,-12)
+        tex_ctx.closePath()
+        tex_ctx.fill()
+        tex_ctx.beginPath()
+        tex_ctx.ellipse(6,-2,3,6,0.15,0,7)
+        tex_ctx.fill()
+
+        tex_ctx.strokeStyle='black'
+        tex_ctx.lineWidth=2
+        tex_ctx.fillStyle='rgb(150,150,150)'
+        tex_ctx.beginPath()
+        tex_ctx.arc(0,-30,4,0,7)
+        tex_ctx.fill()
+        tex_ctx.stroke()
+
+        tex_ctx.fillStyle='rgb(225,190,90)'
+        tex_ctx.lineWidth=1.2
+        tex_ctx.beginPath()
+        tex_ctx.arc(0,21,4.5,0,7)
+        tex_ctx.fill()
+        tex_ctx.stroke()
+
+        tex_ctx.save()
+        tex_ctx.translate(19,2)
+        tex_ctx.rotate(0.28)
+        tex_ctx.fillStyle='rgb(248,248,248)'
+        tex_ctx.lineWidth=1.2
+        tex_ctx.beginPath()
+        tex_ctx.rect(-7,-11,14,22)
+        tex_ctx.fill()
+        tex_ctx.stroke()
+        tex_ctx.fillStyle='rgb(170,175,150)'
+        tex_ctx.beginPath()
+        tex_ctx.arc(0,1,5.5,0,7)
+        tex_ctx.fill()
+        tex_ctx.fillStyle='rgb(248,248,248)'
+        tex_ctx.beginPath()
+        tex_ctx.arc(2.5,-0.5,5,0,7)
+        tex_ctx.fill()
+        tex_ctx.restore()
+
+        tex_ctx.restore()
+        tex_ctx.setTransform(1,0,0,1,0,0)
     }
     
     window.textures_bees=function(tex_ctx){

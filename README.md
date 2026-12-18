@@ -100,3 +100,4 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Bubble pop sound.
 - [x] Coconut impact sound.
 - [ ] Mondo Chick noises.
+- [ ] All items if they have one.

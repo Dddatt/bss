@@ -8264,6 +8264,62 @@ function BeeSwarmSimulator(DATA){
             }
         },
 
+        nightBell:{
+            
+            amount:0,u:128*4/2048,v:128*15/2048,value:250,
+            use:function(){
+                
+                if(!player.fieldIn){
+                    
+                    player.addMessage('You must be in a field to use Night Bells!',COLORS.redArr)
+                    return
+                }
+
+                if(player.fieldIn==='AntField'){
+                        
+                    player.addMessage('You can\'t use this item in the Ant Field!',COLORS.redArr)
+                    return
+                }
+                
+                for(let i in objects.mobs){
+
+                    if(objects.mobs[i] instanceof Sprout&&objects.mobs[i].field===player.fieldIn){
+
+                        player.addMessage('There is already a sprout in this field!',COLORS.redArr)
+                        return
+                    }
+                }
+
+                items.nightBell.amount--
+                
+                if(player.isNight>=0.9&&!player.nightTransitionPending){
+                    
+                    player.nightTransitionPending=true
+                    player.targetLight=NIGHT_DARKNESS
+                    player.isNight=NIGHT_DARKNESS+0.0001
+                    
+                    setBackgroundMusicNight(true,function(){
+                        
+                        player.nightTransitionPending=false
+                        player.sunSwitchTimer=nightTrackDuration||0
+                        player.nightTrackDurationReady=nightTrackDuration>0
+                    },true)
+                }
+
+                player.addMessage('🌙 Night falls... 🌙',[140,200,230])
+
+                objects.mobs.push(new FireflyPatch())
+                objects.mobs.push(new Sprout(player.fieldIn,'moon'))
+
+                let levelRange={Cl:[1,4],Sp:[2,5],Ca:[4,8],Ro:[5,8],Mo:[6,9],Pe:[9,12]}[player.fieldIn.substring(0,2)]
+
+                objects.mobs.push(new RogueViciousBee(player.fieldIn,levelRange?MATH.random(levelRange[0],levelRange[1])|0:1))
+
+                player.computeMapDetails()
+                UPDATE_MAP_MESH()
+            }
+        },
+
         magicBean:{
             
             amount:0,u:128*4/2048,v:128*12/2048,value:25,
@@ -36595,6 +36651,7 @@ function BeeSwarmSimulator(DATA){
     let backgroundMusicTransitionInProgress=false
     let backgroundMusicTransitionTimeout
     let backgroundMusicTransitionOnStarted
+    let backgroundMusicTransitionInstant=false
     let pendingBackgroundMusicTransition
     let nightTrackDuration=0
     const nightTrackMetadata=new Audio()
@@ -36636,11 +36693,11 @@ function BeeSwarmSimulator(DATA){
     backgroundMusicGain.connect(backgroundMusicCompressor)
     backgroundMusicCompressor.connect(backgroundMusicContext.destination)
 
-    function setBackgroundMusicNight(isNight,onStarted){
+    function setBackgroundMusicNight(isNight,onStarted,instant){
 
         if(roboChallengeMusicActive||antChallengeMusicActive){
 
-            pendingBackgroundMusicTransition={isNight:isNight,onStarted:onStarted}
+            pendingBackgroundMusicTransition={isNight:isNight,onStarted:onStarted,instant:instant}
 
             return
         }
@@ -36656,6 +36713,7 @@ function BeeSwarmSimulator(DATA){
         backgroundMusicIsNight=isNight
         backgroundMusicTransitionInProgress=true
         backgroundMusicTransitionOnStarted=onStarted
+        backgroundMusicTransitionInstant=!!instant
 
         const switchTrack=function(){
 
@@ -36667,7 +36725,7 @@ function BeeSwarmSimulator(DATA){
 
             if(isNight){
 
-                backgroundMusicTransitionTimeout=window.setTimeout(function(){
+                if(backgroundMusicTransitionInstant){
 
                     backgroundMusicTransitionInProgress=false
                     playBackgroundMusic(function(){
@@ -36677,7 +36735,21 @@ function BeeSwarmSimulator(DATA){
 
                         backgroundMusicTransitionOnStarted=undefined
                     })
-                },BACKGROUND_MUSIC_TRANSITION_DELAY*1000)
+
+                } else {
+
+                    backgroundMusicTransitionTimeout=window.setTimeout(function(){
+
+                        backgroundMusicTransitionInProgress=false
+                        playBackgroundMusic(function(){
+
+                            if(onStarted)
+                                onStarted()
+
+                            backgroundMusicTransitionOnStarted=undefined
+                        })
+                    },BACKGROUND_MUSIC_TRANSITION_DELAY*1000)
+                }
 
             }else{
 
@@ -36694,12 +36766,19 @@ function BeeSwarmSimulator(DATA){
 
         if(isNight){
 
-            let now=backgroundMusicContext.currentTime
-            backgroundMusicGain.gain.cancelScheduledValues(now)
-            backgroundMusicGain.gain.setValueAtTime(1,now)
-            backgroundMusicGain.gain.linearRampToValueAtTime(0,now+BACKGROUND_MUSIC_FADE_DURATION)
+            if(instant){
 
-            backgroundMusicTransitionTimeout=window.setTimeout(switchTrack,BACKGROUND_MUSIC_FADE_DURATION*1000)
+                switchTrack()
+
+            } else {
+
+                let now=backgroundMusicContext.currentTime
+                backgroundMusicGain.gain.cancelScheduledValues(now)
+                backgroundMusicGain.gain.setValueAtTime(1,now)
+                backgroundMusicGain.gain.linearRampToValueAtTime(0,now+BACKGROUND_MUSIC_FADE_DURATION)
+
+                backgroundMusicTransitionTimeout=window.setTimeout(switchTrack,BACKGROUND_MUSIC_FADE_DURATION*1000)
+            }
 
         }else{
 
@@ -36734,7 +36813,8 @@ function BeeSwarmSimulator(DATA){
 
             pendingBackgroundMusicTransition={
                 isNight:backgroundMusicIsNight,
-                onStarted:backgroundMusicTransitionOnStarted
+                onStarted:backgroundMusicTransitionOnStarted,
+                instant:backgroundMusicTransitionInstant
             }
             backgroundMusicTransitionOnStarted=undefined
         }
@@ -36755,7 +36835,7 @@ function BeeSwarmSimulator(DATA){
 
             let transition=pendingBackgroundMusicTransition
             pendingBackgroundMusicTransition=undefined
-            setBackgroundMusicNight(transition.isNight,transition.onStarted)
+            setBackgroundMusicNight(transition.isNight,transition.onStarted,transition.instant)
             return
         }else{
             backgroundMusic.pause()
