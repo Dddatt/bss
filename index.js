@@ -7300,7 +7300,8 @@ function BeeSwarmSimulator(DATA){
                     f.push(i)
                 }
 
-                f.splice(f.indexOf(params.field),1)
+                if(params.field)
+                    f.splice(f.indexOf(params.field),1)
                 
                 f=f[(Math.random()*f.length)|0]
                 
@@ -7895,7 +7896,22 @@ function BeeSwarmSimulator(DATA){
                     dropTable.push('glitter','oil','enzymes','fieldDice','starJelly')
                 }
 
-                let x=fieldInfo[params.field].x+params.x,y=fieldInfo[params.field].y+1,z=fieldInfo[params.field].z+params.z
+                let x,y,z
+
+                if(params.field&&params.x!==undefined&&params.z!==undefined){
+
+                    x=fieldInfo[params.field].x+params.x
+                    y=fieldInfo[params.field].y+1
+                    z=fieldInfo[params.field].z+params.z
+
+                } else {
+
+                    let p=params.pos||params.bee.pos
+
+                    x=p[0]
+                    y=p[1]
+                    z=p[2]
+                }
         
                 for(let i=0,inc=MATH.TWO_PI/amountOfTokens;i<MATH.TWO_PI;i+=inc){
                     
@@ -10450,7 +10466,7 @@ function BeeSwarmSimulator(DATA){
 
         itemSVGCode[id]=itemSVGCode.basicEgg.replace('<title>Basic Egg</title>','<title>'+beeName+' Bee Egg</title>')
 
-        pages[0].innerHTML+="<svg id='"+id+"' style='width:200px;height:70px;cursor:pointer;border-radius:5px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>"+beeName+" Bee Egg</text><text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc1+"</text><text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc2+"</text><text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+article+" "+beeName+" Bee!</text><text id='"+id+"_amount' x='67' y='67' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text><path fill='rgb(255,255,0)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path fill='rgb(0,0,0)' d='M20 30 C 20 40 50 40 50 30L50 40C 50 50 20 50 20 40'></path><path fill='rgb(0,0,0,0.3)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path></svg>"
+        pages[0].innerHTML+="<svg id='"+id+"' style='width:200px;height:70px;cursor:pointer;border-radius:5px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>"+beeName+" Bee Egg</text><text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc1+"</text><text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc2+"</text><text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+article+" "+beeName+" Bee!</text><text id='"+id+"_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text><path fill='rgb(255,255,0)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path fill='rgb(0,0,0)' d='M20 30 C 20 40 50 40 50 30L50 40C 50 50 20 50 20 40'></path><path fill='rgb(0,0,0,0.3)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path></svg>"
 
         fitSVGDescriptions(pages[0].lastElementChild)
 
@@ -10868,6 +10884,65 @@ function BeeSwarmSimulator(DATA){
         },
     }
 
+    // These ability tokens spawn from the bee itself, anywhere on the map,
+    // instead of at a flower in the field the player is standing in.
+    const ANYWHERE_TOKEN_TYPES=new Set(['haste','babyLove','festiveGifts','link','bearMorphToken','mapCorruption'])
+
+    function buildAnywhereTokens(bee){
+
+        bee.anywhereTokens=[]
+
+        for(let list of [bee.gatheringTokens,bee.attackTokens]){
+
+            if(!list) continue
+
+            for(let i in list){
+
+                let t=list[i]
+
+                if(ANYWHERE_TOKEN_TYPES.has(t.type)&&!bee.anywhereTokens.some(a=>a.type===t.type))
+                    bee.anywhereTokens.push(t)
+            }
+        }
+
+        bee.anywhereTokenTimer=Math.random()*Math.max(bee.gatherSpeed||1,0.5)
+    }
+
+    function spawnAbilityToken(bee,type){
+
+        let pos=[bee.pos[0],bee.pos[1],bee.pos[2]]
+
+        objects.tokens.push(new Token(effects[type].tokenLife,pos,type,{
+            field:player.fieldIn,
+            x:bee.flowerCollecting?bee.flowerCollecting[0]:undefined,
+            z:bee.flowerCollecting?bee.flowerCollecting[1]:undefined,
+            bee:bee,
+            pos:pos
+        }))
+    }
+
+    function updateAnywhereTokens(bee){
+
+        if(!bee.anywhereTokens||!bee.anywhereTokens.length) return
+
+        bee.anywhereTokenTimer-=dt
+
+        if(bee.anywhereTokenTimer>0) return
+
+        bee.anywhereTokenTimer=Math.max(bee.gatherSpeed||1,0.5)
+
+        for(let i in bee.anywhereTokens){
+
+            let t=bee.anywhereTokens[i]
+
+            if((TIME-t.timer)*player[beeInfo[bee.type].color+'BeeAbilityRate']*(bee.abilityRate||1)>=t.cooldown&&Math.random()<=t.rate&&(!t.requireGifted||bee.gifted)){
+
+                t.timer=TIME
+                spawnAbilityToken(bee,t.type)
+            }
+        }
+    }
+
     class Bee {
         
         constructor(pos,type,lvl,gifted,x,y,mutation){
@@ -11016,6 +11091,8 @@ function BeeSwarmSimulator(DATA){
             this.speed/=3.5
             
             this.energy=MATH.random(0.35,1)*this.maxEnergy
+
+            buildAnywhereTokens(this)
         }
 
         updateHoneyTrail(){
@@ -11091,6 +11168,9 @@ function BeeSwarmSimulator(DATA){
 
             if(this.state!=='convertHoney')
                 this.hideHoneyTrail()
+
+            if(this.state!=='sleep'&&this.state!=='moveToSleep')
+                updateAnywhereTokens(this)
             
             switch(this.state){
                 
@@ -11168,7 +11248,7 @@ function BeeSwarmSimulator(DATA){
                             
                             let g=this.attackTokens[i]
                             
-                            if((TIME-g.timer)*player[beeInfo[this.type].color+'BeeAbilityRate']*this.abilityRate>=g.cooldown&&Math.random()<g.rate*0.35&&(g.requireGifted&&this.gifted||!g.requireGifted)){
+                            if((TIME-g.timer)*player[beeInfo[this.type].color+'BeeAbilityRate']*this.abilityRate>=g.cooldown&&Math.random()<g.rate*0.35&&!ANYWHERE_TOKEN_TYPES.has(g.type)&&(g.requireGifted&&this.gifted||!g.requireGifted)){
                                 
                                 openTokens.push(i)
                             }
@@ -11326,7 +11406,7 @@ function BeeSwarmSimulator(DATA){
                             
                             let g=this.gatheringTokens[i]
                             
-                            if((TIME-g.timer)*player[beeInfo[this.type].color+'BeeAbilityRate']*this.abilityRate>=g.cooldown&&Math.random()<=g.rate&&(g.requireGifted&&this.gifted||!g.requireGifted)){
+                            if((TIME-g.timer)*player[beeInfo[this.type].color+'BeeAbilityRate']*this.abilityRate>=g.cooldown&&Math.random()<=g.rate&&!ANYWHERE_TOKEN_TYPES.has(g.type)&&(g.requireGifted&&this.gifted||!g.requireGifted)){
                                 
                                 openTokens.push(i)
                             }
@@ -11411,7 +11491,7 @@ function BeeSwarmSimulator(DATA){
                             
                             let g=this.gatheringTokens[i]
                             
-                            if((TIME-g.timer)*player[beeInfo[this.type].color+'BeeAbilityRate']*this.abilityRate>=g.cooldown&&Math.random()<=g.rate&&(g.requireGifted&&this.gifted||!g.requireGifted)){
+                            if((TIME-g.timer)*player[beeInfo[this.type].color+'BeeAbilityRate']*this.abilityRate>=g.cooldown&&Math.random()<=g.rate&&!ANYWHERE_TOKEN_TYPES.has(g.type)&&(g.requireGifted&&this.gifted||!g.requireGifted)){
                                 
                                 openTokens.push(i)
                             }
@@ -11888,6 +11968,8 @@ function BeeSwarmSimulator(DATA){
                 this.attackTokens[i]={type:beeInfo[this.type].attackTokens[i],cooldown:effects[beeInfo[this.type].attackTokens[i]].trialCooldown,rate:effects[beeInfo[this.type].attackTokens[i]].trialRate,timer:-10000}
                 
             }
+
+            buildAnywhereTokens(this)
             
         }
         
@@ -11930,6 +12012,8 @@ function BeeSwarmSimulator(DATA){
                 let _a=Math.random()*MATH.TWO_PI
                 this.attackOffset=[Math.cos(_a)*2,Math.sin(_a)*2]
             }
+
+            updateAnywhereTokens(this)
             
             switch(this.state){
                 
@@ -11997,7 +12081,7 @@ function BeeSwarmSimulator(DATA){
                             
                             let g=this.attackTokens[i]
                             
-                            if((TIME-g.timer)*player[beeInfo[this.type].color+'BeeAbilityRate']>=g.cooldown&&Math.random()<=g.rate*0.35){
+                            if((TIME-g.timer)*player[beeInfo[this.type].color+'BeeAbilityRate']>=g.cooldown&&Math.random()<=g.rate*0.35&&!ANYWHERE_TOKEN_TYPES.has(g.type)){
                                 
                                 openTokens.push(i)
                             }
@@ -12111,7 +12195,7 @@ function BeeSwarmSimulator(DATA){
                             
                             let g=this.gatheringTokens[i]
                             
-                            if((TIME-g.timer)*player[beeInfo[this.type].color+'BeeAbilityRate']>=g.cooldown&&Math.random()<=g.rate){
+                            if((TIME-g.timer)*player[beeInfo[this.type].color+'BeeAbilityRate']>=g.cooldown&&Math.random()<=g.rate&&!ANYWHERE_TOKEN_TYPES.has(g.type)){
                                 
                                 openTokens.push(i)
                             }
@@ -24920,7 +25004,18 @@ function BeeSwarmSimulator(DATA){
                 } else {
 
                     items[i].svg.style.display='inline'
-                    items[i].amountText.textContent=i==='sprinklerBuilder'?'':'x'+items[i].amount
+
+                    // Keep the xN inside the 70px icon square: shrink the font
+                    // as the amount gets longer instead of spilling out.
+                    let amountText=i==='sprinklerBuilder'?'':'x'+items[i].amount
+                    items[i].amountText.textContent=amountText
+
+                    let amountFontSize=14
+                    if(amountText){
+                        let amountWidth=measureTextWidth(amountText,'14px Average Sans')
+                        if(amountWidth>54) amountFontSize=Math.max(5,14*54/amountWidth)
+                    }
+                    items[i].amountText.style.fontSize=amountFontSize+'px'
                     
                     noItemsMessage.style.display='none'
                 }
