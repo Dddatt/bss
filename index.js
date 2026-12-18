@@ -2463,7 +2463,7 @@ function BeeSwarmSimulator(DATA){
 
                 player.extraInfo.honeyStormSummoner=Math.ceil(Date.now())
                 player.startHoneyStorm()
-                player.addMessage('🍯You summoned a honeystorm!🍯')
+                player.addMessage('🍯 You summoned a honeystorm! 🍯')
             }
         },
         mythicMeteorShowerSummoner:{
@@ -2601,6 +2601,7 @@ function BeeSwarmSimulator(DATA){
                 loots+='mythicEgg,'.repeat(1)
                 loots+='starTreat,'.repeat(1)
                 loots+='turpentine,'.repeat(1)
+                loots+='nightBell,'.repeat(1)
                 loots=loots.substring(0,loots.length-1).split(',')
 
                 let pp=[player.body.position.x,player.body.position.y,player.body.position.z]
@@ -2651,7 +2652,7 @@ function BeeSwarmSimulator(DATA){
             },unfin:'An unattractive pile of snow....'},
             {name:'snowMachine',npc:'giftedBuckoBee',cooldown:4*60*60,bounds:{minX:-66,maxX:-63,minY:13.5,maxY:18.15,minZ:31.63,maxZ:34.63},func:function(){
                 player.startSnowStorm()
-                player.addMessage('❄️You summoned a snow storm!❄️',[200,200,255])
+                player.addMessage('❄️ You summoned a snow storm! ❄️',[200,200,255])
             },unfin:'The Snow Machine is missing some integral parts...'},
             {name:'honeydayCandles',npc:'giftedRileyBee',cooldown:4*60*60,bounds:{minX:57-0.5,maxX:60+0.5,minY:6.5,maxY:11.5,minZ:7.5,maxZ:10.5},func:function(){
 
@@ -2693,7 +2694,7 @@ function BeeSwarmSimulator(DATA){
                 if(f.length){
                     f=f[(Math.random()*f.length)|0]
                     objects.mobs.push(new GuidingStar(f))
-                    player.addMessage('⭐Guiding Star on'+MATH.doGrammar(f)+'!⭐')
+                    player.addMessage('⭐ Guiding Star on '+MATH.doGrammar(f)+'! ⭐')
                 }
 
                 let loots=''
@@ -6183,7 +6184,7 @@ function BeeSwarmSimulator(DATA){
                     
                     f=f[(Math.random()*f.length)|0]
                     objects.mobs.push(new GuidingStar(f))
-                    player.addMessage('⭐Guiding Star on'+MATH.doGrammar(f)+'!⭐')
+                    player.addMessage('⭐ Guiding Star on '+MATH.doGrammar(f)+'! ⭐')
                 }
             },
             
@@ -6970,7 +6971,7 @@ function BeeSwarmSimulator(DATA){
                 
                 objects.mobs.push(new Cloud(f,(Math.random()*fieldInfo[f].width)|0,(Math.random()*fieldInfo[f].length)|0,60+params.bee.level*5))
                 
-                player.addMessage('☁️Your windy bee made a cloud in the '+MATH.doGrammar(f)+'!☁️')
+                player.addMessage('☁️ Your windy bee made a cloud in the '+MATH.doGrammar(f)+'! ☁️')
                 
             },
         },
@@ -8101,7 +8102,7 @@ function BeeSwarmSimulator(DATA){
             if(args.hasFavorites&&beeInfo[slot.bee.type].favoriteTreat===type||args.alwaysGiftedable){
 
                 if(!args.alwaysGiftedable){
-                    player.addMessage(MATH.doGrammar(slot.bee.type)+' Bee loves '+pluralTreatName+'!😊',COLORS.bondArr)
+                    player.addMessage('😊 '+MATH.doGrammar(slot.bee.type)+' Bee loves '+pluralTreatName+'! 😊',COLORS.bondArr)
                     addedBond*=slot.bee.type==='buoyant'?3:2
                 }
 
@@ -8269,27 +8270,6 @@ function BeeSwarmSimulator(DATA){
             amount:0,u:128*4/2048,v:128*15/2048,value:250,
             use:function(){
                 
-                if(!player.fieldIn){
-                    
-                    player.addMessage('You must be in a field to use Night Bells!',COLORS.redArr)
-                    return
-                }
-
-                if(player.fieldIn==='AntField'){
-                        
-                    player.addMessage('You can\'t use this item in the Ant Field!',COLORS.redArr)
-                    return
-                }
-                
-                for(let i in objects.mobs){
-
-                    if(objects.mobs[i] instanceof Sprout&&objects.mobs[i].field===player.fieldIn){
-
-                        player.addMessage('There is already a sprout in this field!',COLORS.redArr)
-                        return
-                    }
-                }
-
                 items.nightBell.amount--
                 
                 if(player.isNight>=0.9&&!player.nightTransitionPending){
@@ -8297,6 +8277,8 @@ function BeeSwarmSimulator(DATA){
                     player.nightTransitionPending=true
                     player.targetLight=NIGHT_DARKNESS
                     player.isNight=NIGHT_DARKNESS+0.0001
+
+                    player.addMessage('🌙 You have summoned nighttime... 🌙',[144,140,140])
                     
                     setBackgroundMusicNight(true,function(){
                         
@@ -8306,14 +8288,29 @@ function BeeSwarmSimulator(DATA){
                     },true)
                 }
 
-                player.addMessage('🌙 Night falls... 🌙',[140,200,230])
-
                 objects.mobs.push(new FireflyPatch())
-                objects.mobs.push(new Sprout(player.fieldIn,'moon'))
 
-                let levelRange={Cl:[1,4],Sp:[2,5],Ca:[4,8],Ro:[5,8],Mo:[6,9],Pe:[9,12]}[player.fieldIn.substring(0,2)]
+                let availableFields=[]
 
-                objects.mobs.push(new RogueViciousBee(player.fieldIn,levelRange?MATH.random(levelRange[0],levelRange[1])|0:1))
+                for(let field in fieldInfo){
+
+                    if(field==='AntField'||objects.mobs.some(mob=>mob instanceof Sprout&&mob.field===field))
+                        continue
+
+                    availableFields.push(field)
+                }
+
+                if(availableFields.length){
+
+                    let field=availableFields[(Math.random()*availableFields.length)|0]
+
+                    objects.mobs.push(new Sprout(field,'moon'))
+                    player.addMessage('🌱 Moon Sprout has spawned in the '+MATH.doGrammar(field)+'! 🌱')
+                }
+
+                let f=['CloverField','SpiderField','CactusField','RoseField','MountainTopField','PepperPatch'][(Math.random()*6)|0]
+
+                objects.mobs.push(new RogueViciousBee(f,MATH.random(...({Cl:[1,4],Sp:[2,5],Ca:[4,8],Ro:[5,8],Mo:[6,9],Pe:[9,12]}[f.substring(0,2)]))|0))
 
                 player.computeMapDetails()
                 UPDATE_MAP_MESH()
@@ -13742,6 +13739,11 @@ function BeeSwarmSimulator(DATA){
                                 }
                             }
                         }
+
+                        let nightBellChance={werewolf:0.05,kingBeetle:0.05,tunnelBear:0.1}[this.type]
+
+                        if(nightBellChance&&Math.random()<1-Math.pow(1-nightBellChance,player.lootLuck))
+                            objects.tokens.push(new LootToken(45,[this.pos[0],this.pos[1]-1,this.pos[2]],'nightBell',1,true,dropSource,undefined,this))
                         
                         return
                     }
@@ -14441,7 +14443,7 @@ function BeeSwarmSimulator(DATA){
 
                         objects.explosions.push(new Explosion({col:[1,0,0],pos:[this.pos[0],this.pos[1]+0.5,this.pos[2]],life:1,size:5,speed:0.25,aftershock:0.005}))
 
-                        player.addMessage("⚠️You've found a Rogue Vicious Bee!⚠️",[0,0,0])
+                        player.addMessage("⚠️ You've found a Rogue Vicious Bee! ⚠️",[0,0,0])
                         this.state='attack'
                         playEffectSound('Spike',this.pos,'other')
                         playEffectSound('ViciousBeeSummoned',this.pos,'other')
@@ -14787,6 +14789,9 @@ function BeeSwarmSimulator(DATA){
                             }
                         }
 
+                        if(Math.random()<1-Math.pow(1-0.06,player.lootLuck))
+                            objects.tokens.push(new LootToken(45,[center[0],center[1],center[2]],'nightBell',1,true,'Wild Windy Bee',['tokensFromWildWindyBee'],this))
+
                         this.whipWarning.addPos([])
                         this.whipWarning.addPos([])
                         this.whipWarning.addPos([])
@@ -14814,7 +14819,7 @@ function BeeSwarmSimulator(DATA){
                         vec3.normalize(this.moveDir,this.moveDir)
                         vec3.scale(this.moveDir,this.moveDir,7)
 
-                        player.addMessage('☁️Wild Windy Bee is fleeing...☁️',[160,160,160])
+                        player.addMessage('☁️ Wild Windy Bee is fleeing... ☁️',[160,160,160])
 
                         return
                     }
@@ -15167,7 +15172,7 @@ function BeeSwarmSimulator(DATA){
         
         die(){
             
-            player.addMessage('Stick Bug Challenge over!'+MATH.doGrammar(this.field)+'! ⚠',[80,40,20])
+            player.addMessage('⚠ Stick Bug Challenge over! '+MATH.doGrammar(this.field)+'! ⚠',[80,40,20])
             player.addMessage(stickbugScore.innerHTML,[80,40,20])
 
             let amulet=[],t
@@ -15497,7 +15502,7 @@ function BeeSwarmSimulator(DATA){
             this.pollenBefore=player.stats['pollenFrom'+this.field]+this.amount
             this.pos=[fieldInfo[this.field].x+fieldInfo[this.field].width*0.5,fieldInfo[this.field].y,fieldInfo[this.field].z+fieldInfo[this.field].length*0.5,0]
             
-            player.addMessage('⚠ Stick Bug has built a Defense Totem in the'+MATH.doGrammar(this.field)+'! ⚠',[80,40,20])
+            player.addMessage('⚠ Stick Bug has built a Defense Totem in the '+MATH.doGrammar(this.field)+'! ⚠',[80,40,20])
             
             this.trail=new TrailRenderer.Trail({length:2,size:0.1,color:[1,1,1,0.2]})
         }
@@ -15691,6 +15696,7 @@ function BeeSwarmSimulator(DATA){
                     if(Math.random()<0.1)dropTable.push('glue')
                     if(Math.random()<0.1)dropTable.push('glitter')
                     if(Math.random()<0.08)dropTable.push('starJelly')
+                    if(Math.random()<0.05)dropTable.push('nightBell')
                     
                     objects.tokens.push(new Token(effects.festiveNymphBlessing.tokenLife,center,'festiveNymphBlessing'))
                 }else{
@@ -15872,6 +15878,9 @@ function BeeSwarmSimulator(DATA){
                 loots+='magicBean,'.repeat(((MATH.random(3,7)*decay))|0)
                 loots+='oil,'.repeat(((MATH.random(3,7)*decay))|0)
                 loots+='glue,'.repeat(((MATH.random(3,7)*decay))|0)
+
+                // At most one Night Bell token from a Coconut Crab
+                if(Math.random()<1-Math.pow(1-0.05,player.lootLuck)) loots+='nightBell,'
 
                 loots=loots.substring(0,loots.length-1).split(',')
 
@@ -16460,6 +16469,8 @@ function BeeSwarmSimulator(DATA){
                     let specialDropRoll=Math.random()
                     tt=specialDropRoll<0.08?'starTreat':specialDropRoll<0.18?'starJelly':'glitter'
                 }
+
+                if(Math.random()<0.05) tt='nightBell'
 
                 objects.tokens.push(new LootToken(30,[fieldInfo[this.field].x+this.x,fieldInfo[this.field].y+1,fieldInfo[this.field].z+this.z],tt,1,false,'Fireflies'))
 
@@ -24161,7 +24172,7 @@ function BeeSwarmSimulator(DATA){
                 }
                 if(tickets)
                     items.ticket.amount+=tickets
-                out.addMessage('🏅You received the '+info.name+' Badge - '+out.badgeRankNames[rank]+'🏅',[255,230,0])
+                out.addMessage('🏅 You received the '+info.name+' Badge - '+out.badgeRankNames[rank]+' 🏅',[255,230,0])
                 if(tickets)
                     out.addMessage('+'+tickets+' Tickets',[255,226,8])
                 playEffectSound('Badge',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
@@ -27402,7 +27413,7 @@ function BeeSwarmSimulator(DATA){
                     if(windShrineDonations[out.shrineIndex].item==='strawberry'&&player.extraInfo.beesmasMachines&&player.extraInfo.beesmasMachines.spiritBear){
                         
                         let c=[255,100,100]
-                        out.addMessage('❤Happy Galentines Day!❤',c)
+                        out.addMessage('❤ Happy Galentines Day! ❤',c)
                         out.addMessage('+1 Present (from Galentine Shrine)',c,'Galentine Shrine')
                         out.addMessage('+10 Jelly Beans (from Galentine Shrine)',c,'Galentine Shrine')
                         out.addMessage('+5 Purple Potions (from Galentine Shrine)',c,'Galentine Shrine')
@@ -27449,7 +27460,7 @@ function BeeSwarmSimulator(DATA){
 
                             objects.mobs.push(new Cloud(_fields,(Math.random()*fieldInfo[_fields].width)|0,(Math.random()*fieldInfo[_fields].length)|0,5*60,true))
                             
-                            window.setTimeout(()=>player.addMessage('☁️A Wild Windy Bee has appeared!☁️',[160,160,160]),750)
+                            window.setTimeout(()=>player.addMessage('☁️ A Wild Windy Bee has appeared! ☁️',[160,160,160]),750)
 
                         break
 
@@ -28513,7 +28524,7 @@ function BeeSwarmSimulator(DATA){
                         player.addEffect('pepperPatchBoost',false,false,undefined,3)
                         player.addMessage('Activated x3 "Pepper Patch Boost"')
                         addReward([['glitter',3],['snowflake',25]],'Spirit Bear')
-                        player.addMessage('❄️Spirit Bear summoned a snow storm!❄️',[200,200,255])
+                        player.addMessage('❄️ Spirit Bear summoned a snow storm! ❄️',[200,200,255])
                         player.startSnowStorm()
                     }
                 ]

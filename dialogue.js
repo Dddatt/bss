@@ -1582,7 +1582,7 @@ window.dialogue_spiritBear_beesmas=function(player,items){
         "Certainly looks like a girly child's room.",
         "Anyways, you can donate some strawberries to the Galentine Shrine and you'll recieve some bonus gifts and Galentine Blessing!",
         "Now, have my rewards:",
-        function(){addReward([['honey',200000000],['ticket',10],['gingerbreadBear',5],['glitter',5],['swirledWax',3],['whiteBalloon',3]]);player.addMessage('❄️Spirit Bear has summoned a Snow Storm!❄️',[200,200,255]);player.startSnowStorm()},
+        function(){addReward([['honey',200000000],['ticket',10],['gingerbreadBear',5],['glitter',5],['swirledWax',3],['whiteBalloon',3]]);player.addMessage('❄️ Spirit Bear has summoned a Snow Storm! ❄️',[200,200,255]);player.startSnowStorm()},
 
         "You're all set! Meanwhile, you can do the other NPC's Beesmas quests!",
         "Come back to give everyone presents!"
