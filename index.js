@@ -686,7 +686,7 @@ function BeeSwarmSimulator(DATA){
         let iconCode=_svgs[i]
             .replace(/<text[\s\S]*?<\/text>/g,'')
             .replace(/^<svg id="[^"]*"[^>]*>/,'')
-            .replace(/<\/svg>$/,'')
+            .replace(/<\/svg>\s*$/,'')
             .replace(/<rect width=["']200["'] height=["']70["'][^>]*><\/rect>/,'')
             .replace(/<rect width=["']70["'] height=["']70["'][^>]*><\/rect>/,'')
 
