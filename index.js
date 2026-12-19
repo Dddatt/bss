@@ -710,6 +710,28 @@ function BeeSwarmSimulator(DATA){
         return parseFloat(textElement.getAttribute('font-size'))||16
     }
 
+    // Sets an icon's amount label and shrinks it until it fits the 30px box.
+    function fitAmountText(textElement,text,maxWidth=27.5){
+
+        if(!textElement) return
+
+        text=text===undefined||text===null?'':text+''
+
+        textElement.textContent=text
+
+        if(textElement._baseFontSize===undefined)
+            textElement._baseFontSize=getSVGTextFontSize(textElement)
+
+        let fontSize=textElement._baseFontSize
+
+        if(text){
+            let width=measureTextWidth(text,fontSize+'px Average Sans')
+            if(width>maxWidth) fontSize=Math.max(5,fontSize*maxWidth/width)
+        }
+
+        textElement.style.fontSize=fontSize+'px'
+    }
+
     function getSVGDimension(svg,name,fallback){
 
         let value=svg.getAttribute(name)
@@ -25400,7 +25422,7 @@ function BeeSwarmSimulator(DATA){
                     out.effects[found].cooldown=effects[type].maxCooldown
                     
                     if(!effects[type].isPassive&&!effects[type].hideAmount)
-                        effects[type].amount.textContent=player.effects[found].amount>1?'x'+player.effects[found].amount:''
+                        fitAmountText(effects[type].amount,player.effects[found].amount>1?'x'+player.effects[found].amount:'')
 
                     if(!(effects[type].maxAmount>1&&out.effects[found].amount>previousAmount))
                         out.reorderEffectIcon(type)
@@ -25415,7 +25437,7 @@ function BeeSwarmSimulator(DATA){
                 })
                 
                 if(!effects[type].isPassive&&!effects[type].hideAmount)
-                    effects[type].amount.textContent=player.effects[player.effects.length-1].amount>1?'x'+player.effects[player.effects.length-1].amount:''
+                    fitAmountText(effects[type].amount,player.effects[player.effects.length-1].amount>1?'x'+player.effects[player.effects.length-1].amount:'')
             }
             
             effects[type].svg.style.display='inline'
@@ -37257,7 +37279,7 @@ function BeeSwarmSimulator(DATA){
                     
                     if(e.currentCooldown>0){
                         
-                        e.amount.textContent=(e.currentCooldown|0)+'s'
+                        fitAmountText(e.amount,(e.currentCooldown|0)+'s')
                         effects[player.effects[i].type].cooldown.setAttribute('height',30)
                         e.currentVal=0
                         e.startVal=player.stats[e.triggerType]
@@ -37266,7 +37288,7 @@ function BeeSwarmSimulator(DATA){
                         
                         effects[player.effects[i].type].cooldown.setAttribute('height',0)
                         e.currentVal=player.stats[e.triggerType]-e.startVal
-                        e.amount.textContent=e.currentVal
+                        fitAmountText(e.amount,e.currentVal)
                         
                         if(e.currentVal>=e.triggerVal){
                             
@@ -37299,13 +37321,13 @@ function BeeSwarmSimulator(DATA){
                     
                     if(!effects[player.effects[i].type].hideAmount){
 
-                        effects[player.effects[i].type].amount.textContent=player.effects[i].amount>1?'x'+player.effects[i].amount:''
+                        fitAmountText(effects[player.effects[i].type].amount,player.effects[i].amount>1?'x'+player.effects[i].amount:'')
                         
                         if(effects[player.effects[i].type].amountFromCooldown){
                             
                             player.effects[i].amount=player.effects[i].cooldown/effects[player.effects[i].type].maxCooldown
                             
-                            effects[player.effects[i].type].amount.textContent=((player.effects[i].amount*100+1)|0)+'%'
+                            fitAmountText(effects[player.effects[i].type].amount,((player.effects[i].amount*100+1)|0)+'%')
                             
                         }
 
