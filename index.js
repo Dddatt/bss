@@ -705,6 +705,15 @@ function BeeSwarmSimulator(DATA){
         return _textMeasureContext.measureText(text).width
     }
 
+    // Trim floating point noise (1.1500000000000001) from tooltip numbers.
+    function roundTooltipNumbers(text){
+
+        return text.replace(/\d+\.\d{5,}/g,function(n){
+
+            return (Math.round(parseFloat(n)*100)/100).toString()
+        })
+    }
+
     function getSVGTextFontSize(textElement){
 
         let style=textElement.getAttribute('style')||'',
@@ -8083,7 +8092,7 @@ function BeeSwarmSimulator(DATA){
                 }
             }
             
-            let m=effects[i].getMessage(player.effects[index].amount,'\n'),_i=m.indexOf('\n')
+            let m=roundTooltipNumbers(effects[i].getMessage(player.effects[index].amount,'\n')),_i=m.indexOf('\n')
             if(!effects[i].amountFromCooldown&&player.effects[index].amount!==1&&!effects[i].isPassive)
                 m=_i<0?m+' (x'+player.effects[index].amount+')':m.substr(0,_i)+' (x'+player.effects[index].amount+')'+m.substr(_i,m.length)
             _i=m.indexOf('\n')
@@ -10570,7 +10579,7 @@ function BeeSwarmSimulator(DATA){
 
         itemSVGCode[id]="<svg style=\"pointer-events:none;width:70px;height:70px;transform:SCALE\">"+eggIconCode+beeIconMarkup+"<title>"+beeName+" Bee Egg</title></svg>"
 
-        pages[0].innerHTML+="<svg id='"+id+"' style='width:200px;height:70px;cursor:pointer;border-radius:5px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>"+beeName+" Bee Egg</text><text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc1+"</text><text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc2+"</text><text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+article+" "+beeName+" Bee!</text>"+eggIconCode+beeIconMarkup+"<text id='"+id+"_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>"
+        pages[0].innerHTML+="<svg id='"+id+"' style='width:200px;height:70px;cursor:pointer;border-radius:5px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>"+beeName+" Bee Egg</text><text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc1+"</text><text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+eggDesc2+"</text><text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>"+article+" "+beeName+" Bee!</text>"+eggIconCode+beeIconMarkup+"<text id='"+id+"_amount' x='65' y='65' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>"
 
         fitSVGDescriptions(pages[0].lastElementChild)
 
@@ -27121,8 +27130,9 @@ function BeeSwarmSimulator(DATA){
 
                             let req=out.quests[i].req[j],
                                 amountDone=MATH.constrain(out.stats[req[0]]-req[2],0,req[1]),
+                                reqCompleted=(out.stats[req[0]]-req[2])/req[1]>=1,
                                 isNectarTime=/^(hours|minutes)Of.*Nectar$/.test(req[0]),
-                                progressText=isNectarTime?MATH.doTime(amountDone*(req[0].indexOf('hoursOf')===0?3600:60)):MATH.addCommas(Math.floor(amountDone).toString()),
+                                progressText=reqCompleted?'Complete':isNectarTime?MATH.doTime(amountDone*(req[0].indexOf('hoursOf')===0?3600:60)):MATH.addCommas(Math.floor(amountDone).toString()),
                                 c=MATH.doStatGrammar(req[0])+' '+MATH.addCommas(req[1].toString())+' '+(req[1]>1&&MATH.doStatGrammar(req[0])==='Defeat'?MATH.doPlural(MATH.doGrammar(req[0])):MATH.doGrammar(req[0]))+'<br>('+progressText
 
                             s+="<div style='border-radius:3px;width:calc(100% - 10px);margin-top:0px;margin-bottom:5px;background-color:"+(festiveColor?"rgb(255,80,80)":"rgb(255,0,0)")+";color:black;font-family:Average Sans;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:"+(100-Math.min((amountDone/req[1])*100,100))+"%;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:0px;bottom:0px'>"+c+")</div><u style='color:rgb(0,0,0,0)'>"+c+"</u></div>"
