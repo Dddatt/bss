@@ -24406,20 +24406,18 @@ function BeeSwarmSimulator(DATA){
                 n=Math.floor(n)
                 return n<1000?n.toString():MATH.abvNumber(n.toString()).replace(/\.0([KMBTQ])$/,'$1')
             }
-            let fmtBonus=function(v,oper){
+            let fmtTier=function(v,oper){
                 if(oper==='*') return '+'+Math.round((v-1)*1000)/10+'%'
-                v=Math.round(v*100)/100
-                let parts=v.toString().split('.')
-                return '+'+MATH.addCommas(parts[0])+(parts[1]?'.'+parts[1]:'')
+                return '+'+(v<1000?(Math.round(v*100)/100).toString():fmtNumber(v))
             }
             let s=''
             for(let i in out.badgeTypes){
                 let type=out.badgeTypes[i],info=out.badgeInfo[type],progress=out.getBadgeProgress(type),rank=out.getBadgeRank(type),rankName=out.badgeRankNames[rank],isMax=rank===out.badgeRankNames.length-1,color=out.badgeRankColors[rank],textColor=out.badgeTextColor(color),target=isMax?progress:info.thresholds[rank],percent=isMax?100:Math.min(Math.round(progress/target*1000)/10,100),barText=MATH.addCommas(Math.floor(progress).toString())+(isMax?'':'/'+MATH.addCommas(target.toString()))+' '+info.unit,tiers='',bgColor=color.map(v=>Math.round(255-(255-v)*0.2))
-                for(let t=0;t<info.thresholds.length;t++)
-                    tiers+="<span class='badgeTier"+(progress>=info.thresholds[t]?" done":"")+(t===rank-1?" current":"")+"'>"+fmtNumber(info.thresholds[t])+"</span>"
+                for(let t=0;t<info.values.length;t++)
+                    tiers+="<span class='badgeTier"+(t<rank-1?" done":"")+(t===rank-1?" current":"")+"'>"+fmtTier(info.values[t],info.oper)+"</span>"
                 s+="<div class='badgeCardWrap'><div class='uiCard badgeCard' style='background-color:rgb("+bgColor.join(',')+");font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'>"
                     +"<div class='badgeCardHeader'><span class='badgeCardTitle'>"+info.name+"</span><span class='badgeRankChip' style='background-color:rgb("+color.join(',')+");color:"+textColor+"'>"+rankName+"</span></div>"
-                    +"<div class='badgeCardBonus'>Badge Bonus: "+(rank>0?fmtBonus(info.values[rank-1],info.oper)+' '+MATH.doGrammar(info.stat):'None yet')+"</div>"
+                    +"<div class='badgeCardBonus'>Badge Bonus: "+MATH.doGrammar(info.stat)+"</div>"
                     +"<div class='badgeTierRow'>"+tiers+"</div>"
                     +"<div style='border-radius:3px;width:calc(100% - 10px);margin-top:0px;margin-bottom:5px;background-color:rgb(255,0,0);color:black;font-family:Average Sans;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:"+(100-percent)+"%;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:0px;bottom:0px'>"+barText+"</div><u style='color:rgb(0,0,0,0)'>"+barText+"</u></div>"
                     +"<p style='font-size:2px;margin:0'><br></p></div></div>"
