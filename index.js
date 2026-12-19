@@ -680,12 +680,17 @@ function BeeSwarmSimulator(DATA){
         itemSVGCode[name+'_description'].shift()
         itemSVGCode[name+'_description']=itemSVGCode[name+'_description'].join(' ')
         
-        // The amount label is the last child of the item svg so it paints
-        // over the artwork; drop it before extracting the icon itself.
-        let iconCode=_svgs[i].replace(/<text id=['"][^'"]*_amount['"][^>]*><\/text>/,'')
+        // Build the bare item icon: drop the outer svg tag, every text label
+        // and the 200x70 / 70x70 background rects, no matter where the labels
+        // sit in the markup.
+        let iconCode=_svgs[i]
+            .replace(/<text[\s\S]*?<\/text>/g,'')
+            .replace(/^<svg id="[^"]*"[^>]*>/,'')
+            .replace(/<\/svg>$/,'')
+            .replace(/<rect width=["']200["'] height=["']70["'][^>]*><\/rect>/,'')
+            .replace(/<rect width=["']70["'] height=["']70["'][^>]*><\/rect>/,'')
 
-        itemSVGCode[name]=iconCode.split('></text>')
-        itemSVGCode[name]='<svg style="pointer-events:none;width:70px;height:70px;transform:SCALE">'+(itemSVGCode[name][itemSVGCode[name].length-1]).substr(0,itemSVGCode[name][itemSVGCode[name].length-1].indexOf('</svg>'))+'<title>'+MATH.doGrammar(name)+'</title></svg>'
+        itemSVGCode[name]='<svg style="pointer-events:none;width:70px;height:70px;transform:SCALE">'+iconCode+'<title>'+MATH.doGrammar(name)+'</title></svg>'
     }
 
     let _textMeasureContext=null,_lastBeequipPageHTML=null
