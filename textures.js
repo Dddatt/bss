@@ -4165,6 +4165,43 @@
 
         tex_ctx.restore()
         tex_ctx.setTransform(1,0,0,1,0,0)
+
+        // Map Corruption token icon (effects.mapCorruption.u/v point to cols 10-11, row 15)
+        tex_ctx.translate(128*10,128*15)
+        tex_ctx.fillStyle='rgb(10,10,10)'
+        tex_ctx.fillRect(0,0,256,128)
+        tex_ctx.save()
+        tex_ctx.translate(128,64)
+        tex_ctx.fillStyle='rgb(255,0,200)'
+        tex_ctx.beginPath()
+        tex_ctx.arc(0,0,44,0,7)
+        tex_ctx.fill()
+        tex_ctx.fillStyle='rgb(0,0,0)'
+        tex_ctx.beginPath()
+        tex_ctx.arc(-16,-11,6.5,0,7)
+        tex_ctx.fill()
+        tex_ctx.beginPath()
+        tex_ctx.arc(16,-11,6.5,0,7)
+        tex_ctx.fill()
+        tex_ctx.strokeStyle='rgb(0,0,0)'
+        tex_ctx.lineWidth=8
+        tex_ctx.lineCap='round'
+        tex_ctx.beginPath()
+        tex_ctx.moveTo(-22,10)
+        tex_ctx.bezierCurveTo(-12,28,12,28,22,10)
+        tex_ctx.stroke()
+        tex_ctx.fillStyle='rgb(0,255,255)'
+        tex_ctx.fillRect(-70,-14,26,6)
+        tex_ctx.fillRect(38,20,30,6)
+        tex_ctx.fillStyle='rgb(255,0,200)'
+        tex_ctx.fillRect(-80,30,22,6)
+        tex_ctx.fillRect(44,-30,24,6)
+        tex_ctx.fillStyle='rgb(120,0,120)'
+        tex_ctx.fillRect(-60,-40,10,10)
+        tex_ctx.fillRect(56,34,8,8)
+        tex_ctx.fillRect(-46,44,6,6)
+        tex_ctx.restore()
+        tex_ctx.setTransform(1,0,0,1,0,0)
     }
     
     window.textures_bees=function(tex_ctx){

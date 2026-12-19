@@ -303,34 +303,23 @@
         margin-top:0;
     }
 
-    /* Badge cards: warm parchment panel with a two-tone chocolate bevel,
-       a rank tag, tier chips and a green/red progress bar. */
+    /* Badge cards reuse the standard card frame; only the inner bits
+       (rank tag and tier chips) need their own styling. */
     .badgesPage .badgeCardWrap {
-        padding-bottom:5px;
-    }
-
-    .badgesPage .badgeCard {
-        box-sizing:border-box;
-        background-color:rgb(255,243,214);
-        border:2px solid;
-        border-color:rgb(138,102,64) rgb(74,44,18) rgb(74,44,18) rgb(138,102,64);
-        border-radius:8px;
-        padding:5px 6px 6px;
-        box-shadow:inset 0 0 0 1px rgb(255,250,235);
-        color:rgb(43,28,12);
-        font-family:'Average Sans',sans-serif;
-        text-align:left;
+        padding-bottom:3px;
     }
 
     .badgesPage .badgeCardHeader {
         display:flex;
         align-items:center;
+        justify-content:center;
         gap:5px;
+        padding-top:3px;
         line-height:17px;
     }
 
     .badgesPage .badgeCardTitle {
-        font-size:16px;
+        font-size:17px;
         font-weight:bold;
     }
 
@@ -339,22 +328,22 @@
         font-weight:bold;
         line-height:13px;
         padding:0 5px;
-        border:2px solid rgb(58,36,16);
+        border:2px solid;
+        border-color:var(--ui-bevel-light) var(--ui-bevel-dark) var(--ui-bevel-dark) var(--ui-bevel-light);
         border-radius:3px;
-        box-shadow:inset 1px 1px 0 rgba(255,255,255,0.5),inset -1px -1px 0 rgba(0,0,0,0.25);
     }
 
     .badgesPage .badgeCardBonus {
-        font-size:10px;
+        font-size:11px;
         font-weight:bold;
-        margin:1px 0 3px 1px;
-        color:rgb(74,49,23);
+        margin:0 0 3px;
+        color:rgb(50,50,50);
     }
 
     .badgesPage .badgeTierRow {
         display:flex;
         gap:2px;
-        margin-bottom:4px;
+        margin:0 5px 5px;
     }
 
     .badgesPage .badgeTier {
@@ -368,51 +357,17 @@
         background-color:rgb(201,201,201);
         color:rgb(85,85,85);
         border:1px solid;
-        border-color:rgb(238,238,238) rgb(138,138,138) rgb(138,138,138) rgb(238,238,238);
+        border-color:var(--ui-bevel-light) var(--ui-bevel-dark) var(--ui-bevel-dark) var(--ui-bevel-light);
         border-radius:2px;
     }
 
     .badgesPage .badgeTier.done {
         background-color:rgb(164,242,106);
         color:rgb(29,58,10);
-        border-color:rgb(216,255,184) rgb(79,154,42) rgb(79,154,42) rgb(216,255,184);
     }
 
     .badgesPage .badgeTier.current {
         background-color:rgb(126,240,63);
-        border-color:rgb(230,255,210) rgb(63,138,31) rgb(63,138,31) rgb(230,255,210);
-    }
-
-    .badgesPage .badgeProgress {
-        position:relative;
-        box-sizing:border-box;
-        min-height:19px;
-        border-radius:5px;
-        overflow:hidden;
-        background-color:rgb(242,105,92);
-        border:1px solid rgba(120,45,35,0.55);
-        box-shadow:inset 0 1px 2px rgba(90,30,20,0.35);
-    }
-
-    .badgesPage .badgeProgressFill {
-        position:absolute;
-        left:0;
-        top:0;
-        bottom:0;
-        background-color:rgb(124,240,92);
-        border-right:1px solid rgba(30,110,20,0.35);
-    }
-
-    .badgesPage .badgeProgressText {
-        position:relative;
-        z-index:1;
-        padding:2px 3px;
-        text-align:center;
-        font-size:10px;
-        font-weight:bold;
-        line-height:13px;
-        color:rgb(28,28,28);
-        text-shadow:0 1px 0 rgba(255,255,255,0.4);
     }
 
     .saveActionButton,.beequipActionButton {
@@ -3169,7 +3124,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Used in the Robo</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Challenge. Removed when</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>the challenge ends.</text>
-            <text id='cog_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(35,35) scale(1.2,1.2)'>
             
@@ -3180,7 +3135,7 @@
             <circle cx='0' cy='0' r='5' fill='rgb(50,50,50)'></circle>
             
             </g>
-        </svg>
+        <text id='cog_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='ticket' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -3189,14 +3144,14 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Ticket</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Used to activate and</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>purchase special things!</text>
-            <text id='ticket_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(35,35) scale(1,0.6)'>
             <path fill='rgb(255, 200, 5)' stroke='black' stroke-width='2' d='M -15 -20L 15 -20C16 -15 15 -15 20 -15L20 15C15 15 15 15 15 20L-15 20C-15 15 -15 15 -20 15L-20 -15C-15 -15 -15 -15 -15 -20'></path>
             <path stroke='rgb(255,0,0)' fill='rgb(0,0,0,0)' stroke-width='1' d='M-15 -11L15 -11L15 11L-15 11L-15 -11M11 -11L11 11M-11 -11L-11 11'></path>
             <path stroke='rgb(255,0,0)' fill='rgb(0,0,0,0)' stroke-width='2' d='M-3 -7L-3 -0M3 -7L3 -0M-3 3L0 7L3 3'></path>
             </g>
-        </svg>
+        <text id='ticket_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='snowflake' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3206,7 +3161,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Sends a cool breeze,</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>granting buffs.</text>
             <text x='118' y='65' style='font-family:Average Sans;font-size:8px;' fill='rgb(90,210,255)' text-anchor='left'>[Melts after Beesmas!]</text>
-            <text id='snowflake_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <g transform='translate(35,35) scale(0.8,0.8) rotate(8)'>
                 <g fill='rgb(0,0,0,0)' stroke='black' stroke-width='4'>
                     <path d='M0 0L0 15L6 21M0 15L-6 21L0 15L0 26M0 2L5 7L0 13L-5 7L0 2M0 11L6 16M0 11L-6 16' transform='rotate(0)'></path>
@@ -3226,7 +3181,7 @@
                 </g>
             
             </g>
-        </svg>
+        <text id='snowflake_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='sprinklerBuilder' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3236,7 +3191,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Use while standing in</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>flowers to place a</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Sprinkler.</text>
-            <text id='sprinklerBuilder_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
 
             <g transform='translate(35,36)'>
                 <path d='M-25 -9 C -28 -6 -27.5 -2 -24.5 -2 C -21.5 -2 -22 -6 -25 -9 Z' fill='rgb(100,200,255)' stroke='black' stroke-width='1.25'></path>
@@ -3252,7 +3207,7 @@
                 <rect x='11' y='-11' width='5' height='4' fill='rgb(150,150,150)' stroke='black' stroke-width='1.5'></rect>
                 <rect x='-5' y='-2' width='10' height='27' fill='rgb(175,175,175)' stroke='black' stroke-width='2'></rect>
             </g>
-        </svg>
+        <text id='sprinklerBuilder_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='gumdrops' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3263,10 +3218,10 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>field to cover flowers</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>in goo, giving bonus</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>honey.</text>
-            <text id='gumdrops_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <path fill='rgb(255,100,255)' stroke='black' stroke-width='2' d='M30 60C 26 25 64 25 60 60C55 67 35 67 30 60' transform='translate(10,-6) scale(0.75,0.75)'></path>
             <path fill='rgb(0,255,100)' stroke='black' stroke-width='2' d='M30 60C 26 25 64 25 60 60C55 67 35 67 30 60' transform='translate(-7,3) scale(0.75,0.75)'></path><circle cx='49' cy='36' r='0.25' stroke='rgb(255,255,255)'></circle><circle cx='43' cy='24' r='0.25' stroke='rgb(255,255,255)'></circle><circle cx='50' cy='29' r='0.25' stroke='rgb(255,255,255)'></circle><circle cx='42' cy='32' r='0.25' stroke='rgb(255,255,255)'></circle><circle cx='41' cy='39' r='0.25' stroke='rgb(255,255,255)'></circle><circle cx='38' cy='27' r='0.25' stroke='rgb(255,255,255)'></circle><circle cx='25' cy='32' r='0.75' stroke='rgb(255,255,255)'></circle><circle cx='33' cy='40' r='0.75' stroke='rgb(255,255,255)'></circle><circle cx='28' cy='46' r='0.75' stroke='rgb(255,255,255)'></circle><circle cx='21' cy='40' r='0.75' stroke='rgb(255,255,255)'></circle><circle cx='27' cy='38' r='0.75' stroke='rgb(255,255,255)'></circle>
-        </svg>
+        <text id='gumdrops_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='coconut' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3277,9 +3232,9 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>field. Catch it to</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>convert pollen into</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>honey tokens.</text>
-            <text id='coconut_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <circle fill='rgb(160,80,20)' cx='35' cy='35' r='15' stroke='black' stroke-width='2'></circle><circle fill='rgb(70,20,0)' cx='43' cy='35' r='2.5'></circle><circle fill='rgb(70,20,0)' cx='36' cy='27' r='2.5'></circle><circle fill='rgb(70,20,0)' cx='33' cy='37' r='2.5'></circle>
-        </svg>
+        <text id='coconut_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='stinger' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3288,12 +3243,12 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Stinger</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants your bees 1.5x</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>attack for 30 seconds.</text>
-            <text id='stinger_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <g transform='translate(0,-2) scale(0.9,0.9)'>
             <path stroke='black' stroke-width='2' fill='rgb(255,255,255)' d='M30 20L50 50C 73 53 13 71 30 54z'></path><path stroke='black' stroke-width='1' fill='rgb(0,0,0,0)' d='M 48 51 C 42 56 39 55 33 56'></path>
             <path stroke='rgb(0,0,0,0.1)' stroke-width='6' fill='rgb(255,255,255,0)' d='M 31 24L33 55L26 60'></path><path stroke='black' stroke-width='1' fill='rgb(0,0,0,0)' d='M 48 51 C 42 56 39 55 33 56'></path>
             </g>
-        </svg>
+        <text id='stinger_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='microConverter' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3302,7 +3257,7 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Micro Converter</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Instantly converts all</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>pollen in your bag.</text>
-            <text id='microConverter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='scale(0.65,0.65) translate(17,23)'>
             <path stroke='black' stroke-width='1.5' fill='rgb(255,255,255)' d='M 15 20 C 2 20 2 50 15 50L 23 50 C 9 50 9 20 23 20z'></path>
@@ -3322,7 +3277,7 @@
             </g>
             
             
-        </svg>
+        <text id='microConverter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='honeysuckle' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3332,7 +3287,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Makes bees convert</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>pollen when your bag is</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>full.</text>
-            <text id='honeysuckle_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform=' scale(0.567,0.675) translate(51,28)'>
             
@@ -3348,7 +3303,7 @@
             </g>
             
             
-        </svg>
+        <text id='honeysuckle_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='whirligig' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3358,7 +3313,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Swiftly carries you and</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>your bees back to the</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>hive!</text>
-            <text id='whirligig_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(-7,12) rotate(-20)'>
             
@@ -3370,7 +3325,7 @@
             </g>
             
             
-        </svg>
+        <text id='whirligig_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='fieldDice' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3380,7 +3335,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Boosts a random field,</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>granting +100% pollen</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 15 minutes.</text>
-            <text id='fieldDice_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(0,-3)'>
             <g transform='translate(0,-4)'>
@@ -3421,7 +3376,7 @@
             </g>
             </g>
             
-        </svg>
+        <text id='fieldDice_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='smoothDice' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3431,7 +3386,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Boosts 2 random fields,</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>granting +200% pollen</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 15 minutes.</text>
-            <text id='smoothDice_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(14,0) rotate(-5) scale(0.85,0.85)'>
                 
@@ -3512,7 +3467,7 @@
                 </g>
             </g>
             
-        </svg>
+        <text id='smoothDice_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='loadedDice' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3523,7 +3478,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>pollen for 15 mins.</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Biased to the field</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>you're in.</text>
-            <text id='loadedDice_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(14,-3) rotate(-7) scale(0.8,0.8)'>
                 <g transform='translate(0,-4) scale(1,1)'>
@@ -3642,7 +3597,7 @@
                 </g>
             </g>
             
-        </svg>
+        <text id='loadedDice_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='jellyBeans' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3652,7 +3607,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Scatters various buff-</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>granting beans on nearby</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>flowers.</text>
-            <text id='jellyBeans_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(52,33) rotate(-14) scale(0.7,0.9)'>
             
@@ -3682,7 +3637,7 @@
             
             </g>
             
-        </svg>
+        <text id='jellyBeans_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='redExtract' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3691,14 +3646,14 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Red Extract</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants 1.25x red pollen</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 10 minutes.</text>
-            <text id='redExtract_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <g transform='translate(0,4)'>
             <path d='M 47 17L 45 42L 37 47L 23 40L 29 16' fill='rgb(0,0,0,0.1)' stroke='rgb(0,0,0)' stroke-width='1.5'></path>
             <path d='M 45 34L 45 42L 37 47L 23 40L 26 30' fill='rgb(200,0,0)'></path>
             <rect x='31' y='2' width='19' height='10' fill='rgb(100,100,100' rx='2' transform='rotate(11)'></rect>
             <path d='M 48 12L 45 42L 37 47L 39 10' fill='rgb(0,0,0,0.5)'></path></g>
             
-        </svg>
+        <text id='redExtract_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='blueExtract' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3707,7 +3662,7 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Blue Extract</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants 1.25x blue pollen</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 10 minutes.</text>
-            <text id='blueExtract_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(0,4)'>
             <path d='M 47 17L 45 42L 37 47L 23 40L 29 16' fill='rgb(0,0,0,0.1)' stroke='rgb(0,0,0)' stroke-width='1.5'></path>
@@ -3715,7 +3670,7 @@
             <rect x='31' y='2' width='19' height='10' fill='rgb(100,100,100' rx='2' transform='rotate(11)'></rect>
             <path d='M 48 12L 45 42L 37 47L 39 10' fill='rgb(0,0,0,0.5)'></path></g>
             
-        </svg>
+        <text id='blueExtract_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='glitter' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3725,7 +3680,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Boosts the field you're</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>in, giving +100% pollen</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 15 minutes.</text>
-            <text id='glitter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <g transform='scale(0.9,0.9) translate(3,-3)'>
             <path fill='rgb(251, 237, 255)' d='M 35 39 C 68 14 77 80 33 48'></path>
             <path fill='rgb(204, 228, 255)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M 29 21 C 55 23 41 39 50 50C 53 68 33 51 37 54C 33 44 8 37 29 21' transform='translate(-27,26) scale(1.1,1.175) rotate(-38)'></path>
@@ -3735,7 +3690,7 @@
             <path stroke='rgb(250, 239, 142)' fill='rgb(0,0,0,0)' stroke-width='5' d='M 20 40 C 14 26 24 25 26 23'></path>
             </g>
             
-        </svg>
+        <text id='glitter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='glue' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3745,13 +3700,13 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants 1.25x pollen from</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>bees and tools for 10</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>minutes.</text>
-            <text id='glue_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <rect x='33' y='16' rx='6' width='20' height='30' fill='rgb(255,255,255)' stroke='rgb(0,0,0)' stroke-width='1.5' transform='translate(0,-5) rotate(15)'></rect>
             <rect x='39.5' y='6' rx='1' width='8' height='10' fill='rgb(255,150,0)' stroke='rgb(0,0,0)' stroke-width='1.5' transform='translate(0,-5) rotate(15)'></rect>
             <path fill='rgb(255,30,255)' d='M10 10L20 10L10 25Z' transform='translate(0,-5) rotate(15) translate(28,12)'></path>
             <path fill='rgb(25,255,100)' d='M10 10L20 10L10 25Z' transform='translate(0,-5) translate(44,62) rotate(195)'></path>
             
-        </svg>
+        <text id='glue_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='oil' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3761,7 +3716,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants 1.05x bee and</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>player speed for 10</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>minutes.</text>
-            <text id='oil_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <path fill='rgb(255,255,120)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 55C17 54 17 36 28 30C 31 28 31 21 30 20' transform='translate(0,0)'></path>
             <path fill='rgb(255,255,120)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 55C17 54 17 36 28 30C 31 28 31 21 30 20' transform='scale(-1,1) translate(-70,0)'></path>
             <path fill='rgb(255,255,120)' d='M35 55L31 27L40 27Z' transform='translate(0,0)'></path>
@@ -3769,7 +3724,7 @@
             <rect x='21' y='38' width='28' height='6'rx='3' fill='rgb(150,70,0)' transform='translate(0,0)'></rect>
             <circle cx='35' cy='40' r='5' fill='rgb(255,255,255)'></circle>
             
-        </svg>
+        <text id='oil_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='enzymes' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3780,7 +3735,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>and 10% instant</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>conversion for 10</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>minutes.</text>
-            <text id='enzymes_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path d='M20 45 C20 30 50 30 50 45M20 45L20 47C20 60 50 60 50 47 L50 45' fill='rgb(100,255,100)' stroke='rgb(0,0,0)' strokeWeight='1.5' transform='translate(36,-15) scale(0.9,0.9) rotate(25)'></path>
             
@@ -3790,7 +3745,7 @@
             
             <path d='M20 45 C20 30 50 30 50 45M20 45L20 47C20 60 50 60 50 47 L50 45' fill='rgb(0,0,0,0.2)' transform='translate(52,5) scale(0.7,0.5) rotate(44)'></path>
             
-        </svg>
+        <text id='enzymes_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='tropicalDrink' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3800,12 +3755,12 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants 1.25x white</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>pollen and 5% critical</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>chance for 10 minutes.</text>
-            <text id='tropicalDrink_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <path d='M15 30C15 60 60 60 60 30C 60 15 15 15 15 30' fill='rgb(163, 90, 18)' stroke='rgb(0,0,0)'stroke-width='1.5'></path>
             <path d='M20 30C20 42 55 42 55 30C 55 20 20 20 20 30' fill='rgb(255,255,210)' stroke='rgb(0,0,0)'stroke-width='1.5'></path>
             <path d='M 44 37L 39 38L 48 12L 60 7L 61 11L 52 15Z' fill='rgb(235, 112, 235)' stroke='rgb(0,0,0)'stroke-width='1.5'></path>
             
-        </svg>
+        <text id='tropicalDrink_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='purplePotion' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3815,12 +3770,12 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants better stats of</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>glue and extracts for 10</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>minutes.</text>
-            <text id='purplePotion_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <path d='M50 50L 20 50L 32 25L32 15L37 15L37 25Z' fill='rgb(0,0,0,0.3)' stroke='rgb(0,0,0)' strokeWeight='1.5' transform='rotate(15) translate(10,-8)'></path>
             <path d='M50 50L 20 50L 27 38L43 38Z' fill='rgb(200,0,200)' transform='rotate(15) translate(10,-8)'></path>
             <rect x='30.5' y='10' width='8' height='6' transform='rotate(15) translate(10,-8)'></rect>
             
-        </svg>
+        <text id='purplePotion_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='superSmoothie' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -3830,7 +3785,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants improved buffs of</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>all items for 10</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>minutes.</text>
-            <text id='superSmoothie_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <path d='M 20 45C20 55 50 55 50 45L 50 35 L20 35' fill='rgb(50,255,50)' transform='translate(0,3)'></path>
             <path d='M 50 43C 56 40 57 41 59 35' stroke-width='5' fill='rgb(0,0,0,0)' stroke='rgb(50,255,50)' transform='translate(0,3)'></path>
             <path d='M20 45C20 55 50 55 50 45C65 45 65 20 50 20C50 10 20 10 20 20Z' fill='rgb(0,0,0,0)' stroke='rgb(0,0,0)' stroke-width='1.5' transform='translate(0,3)'></path>
@@ -3840,7 +3795,7 @@
             <circle cx='35' cy='37.4' r='6' fill='rgb(255,0,50)'></circle>
             <path d='M36 32C 30 30 30 35 35 35C 37 35 37 39 32 38' stroke='rgb(255,255,255)' stroke-width='2' fill='rgb(0,0,0,0)' transform='translate(0,3)'></path>
             
-        </svg>
+        <text id='superSmoothie_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='magicBean' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3849,7 +3804,7 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Magic Bean</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Plants a random sprout</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>in the field you're in.</text>
-            <text id='magicBean_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(29,46) scale(-1.2,1.1) rotate(-8)'>
             
@@ -3865,7 +3820,7 @@
             
             </g>
             
-        </svg>
+        <text id='magicBean_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='festiveBean' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3874,7 +3829,7 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Festive Bean</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Plants a festive sprout</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>in the field you're in.</text>
-            <text id='festiveBean_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(29,46) scale(-1.2,1.1) rotate(-8)'>
             
@@ -3889,7 +3844,7 @@
             
             </g>
             
-        </svg>
+        <text id='festiveBean_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='cloudVial' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -3899,7 +3854,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Summons a cloud on the</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>field you're in, lasting</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 3 mins.</text>
-            <text id='cloudVial_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(36,33) rotate(-7)'>
             <path stroke='black' stroke-width='1.5' fill='rgb(0,0,0,0.25)' d='M-10 -15L10 -15C10 -1 15 -14 15 15C15 25 -15 25 -15 15C-15 -15 -10 -1 -10 -15'></path>
@@ -3928,7 +3883,7 @@
             
             <path stroke='rgb(58, 127, 207)' stroke-width='2.5' fill='rgb(0,0,0,0)' d='M-12 -6C-12 -5 12 -5 12 -6M6 -6C 16 2 1 0 11 7'></path>
             </g>
-        </svg>
+        <text id='cloudVial_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='nightBell' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
 
@@ -3938,7 +3893,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Summons nighttime. A Moon</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>sprout and Rogue Vicious</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Bee are guaranteed to appear.</text>
-            <text id='nightBell_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
 
                 <g transform='translate(32,40) rotate(-14) scale(0.7)'>
 
@@ -3964,7 +3919,7 @@
                 </g>
 
                 </g>
-        </svg>
+        <text id='nightBell_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='antPass' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -3973,7 +3928,7 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Ant Pass</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants you adamission to</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>the Ant Challenge once.</text>
-            <text id='antPass_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(35,35)'>
             <path fill='rgb(255, 255, 160)' stroke='black' stroke-width='2' d='M -20 -15L 15 -15L 20 -10L 20 10L 15 15L-20 15L-20 -15'></path>
@@ -3984,7 +3939,7 @@
             <circle cx='4' cy='0' r='2' fill='rgb(255,40,40)'></circle>
             
             </g>
-        </svg>
+        <text id='antPass_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='roboPass' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -3993,7 +3948,7 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Robo Pass</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants you admission to</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>the Robo Challenge once.</text>
-            <text id='roboPass_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(35,35)'>
             <path fill='rgb(255, 255, 160)' stroke='black' stroke-width='2' d='M -20 -15L 15 -15L 20 -10L 20 10L 15 15L-20 15L-20 -15'></path>
@@ -4011,7 +3966,7 @@
             <rect x='-2.5' y='-9' fill='rgb(100,150,100)' width='5' height='4' transform='rotate(310)'></rect>
             
             </g>
-        </svg>
+        <text id='roboPass_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='translator' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4021,7 +3976,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A device used to</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>decipher languages you</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>don't understand.</text>
-            <text id='translator_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='scale(-1,1) rotate(-45) scale(1,1.3) rotate(58) scale(1,1) translate(-28,37) scale(0.9,0.9)'>
 
@@ -4038,7 +3993,7 @@
             <path fill='rgb(230,60,50)' stroke='black' stroke-width='3' d='M -20 0L0 -15L20 0L0 15z' transform='scale(0.2,0.2) translate(6,28)'></path>
             
             </g>
-        </svg>
+        <text id='translator_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='present' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
         
@@ -4049,7 +4004,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>gift. Exchange it with</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>an NPC for Beesmas</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>prizes!</text>
-            <text id='present_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(36,25) scale(1.2,1.2)'>
                 <path fill='rgb(255,0,0)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M0 -13L15 -5L16 18L0 26L-16 18L-16 -5z'></path>
@@ -4077,7 +4032,7 @@
                     </g>
                 </g>
             </g>
-        </svg>
+        <text id='present_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='spiritPetal' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4087,7 +4042,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A delicate flower petal</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>used for crafting</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>powerful rare items.</text>
-            <text id='spiritPetal_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='scale(1.1,1.1) translate(-5,3)'>
             <path fill='rgb(219, 206, 222)' stroke='black' stroke-width='1.7' d='M 20 39C 30 42 44 48 57 27C 41 9 25 15 20 39'></path>
@@ -4098,7 +4053,7 @@
             <path stroke='white' stroke-width='1.75' d='M-3 2L3 0M-1 -2L1 4' transform='translate(42,41) rotate(23) scale(1.1,1.1)'></path>
             <path stroke='white' stroke-width='1.75' d='M-3 2L3 0M-1 -2L1 4' transform='translate(23,35) rotate(20) scale(1.3,1.3)'></path>
             
-        </svg>
+        <text id='spiritPetal_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='treat' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4107,13 +4062,13 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Treat</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>10.</text>
-            <text id='treat_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path d='M 26 40C 14 39 4 12 30 28C 35 1 45 12 50 26C 68 10 73 31 60 41C 67 58 51 74 41 52C 37 58 2 74 26 40' stroke='rgb(0,0,0)' fill='rgb(138, 88, 18)' stroke-width='2' transform='scale(0.9,0.9) translate(-5,0)'></path>
             
             <path d='M 27 27L 29 34M 37 27L 39 34M 30 39 L 35 42L40 37' stroke='rgb(255,255,255)' fill='rgb(0,0,0,0)' stroke-width='2'></path>
             
-        </svg>
+        <text id='treat_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='starTreat' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4123,7 +4078,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>1,000 and makes it</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>gifted.</text>
-            <text id='starTreat_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path d='M 26 40C 14 39 4 12 30 28C 35 1 45 12 50 26C 68 10 73 31 60 41C 67 58 51 74 41 52C 37 58 2 74 26 40' stroke='rgb(0,0,0)' fill='rgb(186, 157, 54)' stroke-width='2' transform='scale(0.9,0.9) translate(-2,0)'></path>
             
@@ -4131,7 +4086,7 @@
             
             <path d='M 31 14L 32 21M 52 23L 46 28M 44 52L 42 45M 16 50L 22 43M 13 25L 19 29' stroke='rgb(240, 255, 145)' fill='rgb(0,0,0,0)' stroke-width='2' transform='translate(2,0)'></path>
             
-        </svg>
+        <text id='starTreat_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='atomicTreat' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4141,7 +4096,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>1,000 and causes a</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>mutation.</text>
-            <text id='atomicTreat_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path d='M 26 40C 14 39 4 12 30 28C 35 1 45 12 50 26C 68 10 73 31 60 41C 67 58 51 74 41 52C 37 58 2 74 26 40' stroke='rgb(0,0,0)' fill='rgb(118, 191, 105)' stroke-width='2' transform='scale(0.9,0.9) translate(-1,0)'></path>
             
@@ -4155,7 +4110,7 @@
             <circle cx='45' cy='40' fill='rgb(230,230,230)' r='2'></circle>
             <circle cx='30' cy='39' fill='rgb(230,230,230)' r='2'></circle>
             
-        </svg>
+        <text id='atomicTreat_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='blueberry' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4164,12 +4119,12 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Blueberry</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>25.</text>
-            <text id='blueberry_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <circle cx='16' cy='47' r='17' stroke='rgb(0,0,0)' strokeWeight='1.5' fill='rgb(88, 88, 219)' transform='scale(1,0.9) rotate(-26)'></circle>
             <circle cx='16' cy='47' r='7' fill='rgb(32, 32, 150)' transform='scale(1,0.7) rotate(-26)'></circle>
             
-        </svg>
+        <text id='blueberry_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='strawberry' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4178,12 +4133,12 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Strawberry</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>25.</text>
-            <text id='strawberry_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <path stroke='rgb(0,0,0)' stroke-width='1.5' fill='rgb(255,0,25)' d='M 24 27 L 46 22C 83 11 41 71 42 61C 20 39 15 36 24 27' transform='translate(7,3) scale(0.7,0.8)'></path>
             <path stroke='rgb(0,200,0)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 38 24 C 37 16 34 16 24 11M 38 24 C 43 16 34 16 38 6M 38 24 C 37 16 21 16 24 21M 38 24 C 46 16 46 16 45 8' transform='translate(7,3) scale(0.7,0.8)'></path>
             <circle cx='35' cy='35' fill='rgb(250,170,100)' r='1'></circle><circle cx='27' cy='29' fill='rgb(250,170,100)' r='1'></circle><circle cx='35' cy='25' fill='rgb(250,170,100)' r='1'></circle><circle cx='40' cy='42' fill='rgb(250,170,100)' r='1'></circle><circle cx='43' cy='36' fill='rgb(250,170,100)' r='1'></circle><circle cx='41' cy='28' fill='rgb(250,170,100)' r='1'></circle><circle cx='31' cy='40' fill='rgb(250,170,100)' r='1'></circle>
             
-        </svg>
+        <text id='strawberry_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='pineapple' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4192,10 +4147,10 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Pineapple</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>25.</text>
-            <text id='pineapple_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <path transform='scale(1.1,1.1) translate(-10,-5)'stroke='rgb(0,0,0)' stroke-width='1.5' fill='rgb(255,255,25)' d='M37 20L50 25L60 45C 56 52 43 53 34 49L 22 43Z' ></path><path fill='rgb(0,0,0,0.1)' d='M50 25L60 45C 56 52 43 53 34 49Z' transform='scale(1.1,1.1) translate(-10,-5)'></path><path stroke='white' stroke-width='3' d='M38 22L30 35'transform='scale(1.1,1.1) translate(-10,-5)'></path><path stroke='rgb(0,0,0,0.3)' stroke-width='2' d='M35 35 L 38 30M 45 52 L 46 45M 51 51 L 50 45M 58 48 L 54 44' transform='scale(1.1,1.1) translate(-10,-5)'></path>
             
-        </svg>
+        <text id='pineapple_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='sunflowerSeed' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4204,12 +4159,12 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Sunflower Seed</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>25.</text>
-            <text id='sunflowerSeed_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <path stroke='rgb(0,0,0)' stroke-width='1.5' fill='rgb(252,231,202)' d='M37 20C 8 36 11 46 20 50C 44 63 43 31 37 20' transform='translate(5,0)'></path>
             
             <path stroke='rgb(98,99,90)' stroke-width='3' fill='rgb(0,0,0,0)' d='M37 20C 25 36 20 46 20 50M37 20C 14 36 17 46 20 50M37 20C 38 36 36 58 20 50M37 20C 36 36 20 49 20 50' transform='translate(5,0)'></path>
             
-        </svg>
+        <text id='sunflowerSeed_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='bitterberry' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4219,7 +4174,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>100 and has a chance to</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>mutate it.</text>
-            <text id='bitterberry_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='scale(0.85,0.85) translate(6,7)'>
             
@@ -4233,7 +4188,7 @@
             
             </g>
             
-        </svg>
+        <text id='bitterberry_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='neonberry' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4243,7 +4198,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>500 and makes it</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>radioactive.</text>
-            <text id='neonberry_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='scale(0.825,0.825) translate(8,8)'>
             
@@ -4257,7 +4212,7 @@
             
             </g>
             
-        </svg>
+        <text id='neonberry_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='moonCharm' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4267,14 +4222,14 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>250. Also used to make</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>special items.</text>
-            <text id='moonCharm_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='scale(1.2,1.2) translate(14,16) rotate(-24)'>
             <path stroke='black' stroke-width='1.5' fill='rgb(237, 255, 102)' d='M 22 26C -7 39 -4 -3 19 8C 13 5 5 25 22 26' ></path>
             
             </g>
             
-        </svg>
+        <text id='moonCharm_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='gingerbreadBear' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
         
@@ -4284,7 +4239,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>250 and has a 1% chance</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>to turn it gifted.</text>
-            <text id='gingerbreadBear_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <g transform='translate(35,35) scale(0.8,0.8) rotate(-15)'>
                 <path stroke='rgb(0,0,0)' stroke-width='1.5' d='M3 -6L -9 -6C -29 -14 -28 8 -15 5C -9 5 -12 3 -15 12C -31 28 -12 29 -9 26C -4 25 0 14 0 18' fill='rgba(177,116,71)'></path>
                 <path stroke='rgb(0,0,0)' stroke-width='1.5' d='M3 -6L -9 -6C -29 -14 -28 8 -15 5C -9 5 -12 3 -15 12C -31 28 -12 29 -9 26C -4 25 0 14 0 18' fill='rgba(177,116,71)' transform='scale(-1,1)'></path>
@@ -4302,7 +4257,7 @@
                 <circle fill='rgb(255,60,60)'cx='0' cy='-9' r='2'></circle>
             </g>
             
-        </svg>
+        <text id='gingerbreadBear_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='agedGingerbreadBear' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4313,7 +4268,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>5,000 and has a 3%</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>chance to turn it</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>gifted.</text>
-            <text id='agedGingerbreadBear_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <g transform='translate(35,35) scale(0.8,0.8) rotate(-15)'>
                 <path stroke='rgb(0,0,0)' stroke-width='1.5' d='M3 -6L -9 -6C -29 -14 -28 8 -15 5C -9 5 -12 3 -15 12C -31 28 -12 29 -9 26C -4 25 0 14 0 18' fill='rgba(177,116,71)'></path>
                 <path stroke='rgb(0,0,0)' stroke-width='1.5' d='M3 -6L -9 -6C -29 -14 -28 8 -15 5C -9 5 -12 3 -15 12C -31 28 -12 29 -9 26C -4 25 0 14 0 18' fill='rgba(177,116,71)' transform='scale(-1,1)'></path>
@@ -4331,7 +4286,7 @@
                 <circle fill='rgb(255,60,60)'cx='0' cy='-9' r='2'></circle>
             </g>
             
-        </svg>
+        <text id='agedGingerbreadBear_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='redDrive' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -4342,7 +4297,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>capacity, and bee attack</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 3 minutes in the</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Robo Challenge.</text>
-            <text id='redDrive_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(35,29)'>
             <path fill='rgb(100,100,100)' stroke='black' stroke-width='2' d='M -20 0L0 -15L20 0L0 15z'></path>
@@ -4357,7 +4312,7 @@
             <rect x='-7' y='14' width='4' height='8' fill='rgb(255,220,50,0.9)' rx='2'></rect>
             
             </g>
-        </svg>
+        <text id='redDrive_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='whiteDrive' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -4368,7 +4323,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>capacity, and bee attack</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 3 minutes in the</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Robo Challenge.</text>
-            <text id='whiteDrive_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(35,29)'>
             <path fill='rgb(100,100,100)' stroke='black' stroke-width='2' d='M -20 0L0 -15L20 0L0 15z'></path>
@@ -4383,7 +4338,7 @@
             <rect x='-7' y='14' width='4' height='8' fill='rgb(255,220,50,0.9)' rx='2'></rect>
             
             </g>
-        </svg>
+        <text id='whiteDrive_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='blueDrive' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -4394,7 +4349,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>capacity, and bee attack</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 3 minutes in the</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Robo Challenge.</text>
-            <text id='blueDrive_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(35,29)'>
             <path fill='rgb(100,100,100)' stroke='black' stroke-width='2' d='M -20 0L0 -15L20 0L0 15z'></path>
@@ -4409,7 +4364,7 @@
             <rect x='-7' y='14' width='4' height='8' fill='rgb(255,220,50,0.9)' rx='2'></rect>
             
             </g>
-        </svg>
+        <text id='blueDrive_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='glitchedDrive' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -4420,7 +4375,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>and bee attack for 3</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>minutes in the Robo</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Challenge.</text>
-            <text id='glitchedDrive_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(35,29)'>
             <path fill='rgb(100,100,100)' stroke='black' stroke-width='2' d='M -20 0L0 -15L20 0L0 15z'></path>
@@ -4445,7 +4400,7 @@
             <rect x='-7' y='14' width='4' height='8' fill='rgb(255,220,50,0.9)' rx='2'></rect>
             
             </g>
-        </svg>
+        <text id='glitchedDrive_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='comfortingVial' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4454,7 +4409,7 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Comforting Vial</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants 1 hour of</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Comforting Nectar.</text>
-            <text id='comfortingVial_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(36,31) scale(0.85,0.85) rotate(-31)'>
             <path stroke='black' stroke-width='2' fill='rgb(0,0,0,0.25)' d='M-6 -15L5 -15C 5 9 13 -1 15 11C 16 15 13 20 13 20C10 30 -10 30 -13 20C -13 20 -16 15 -15 11C -13 -1 -5 9 -5 -15'></path>
@@ -4468,7 +4423,7 @@
             
             <path fill='rgb(30,30,30)' d='M 22 26C -2 39 0 -1 19 8C 13 5 5 25 22 24' transform='translate(-5,6) scale(0.8,0.75) scale(0.65,0.65)'></path>
             </g>
-        </svg>
+        <text id='comfortingVial_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='invigoratingVial' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4477,7 +4432,7 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Invigorating Vial</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants 1 hour of</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Invigorating Nectar.</text>
-            <text id='invigoratingVial_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(36,31) scale(0.85,0.85) rotate(-31)'>
             <path stroke='black' stroke-width='2' fill='rgb(0,0,0,0.25)' d='M-6 -15L5 -15C 5 9 13 -1 15 11C 16 15 13 20 13 20C10 30 -10 30 -13 20C -13 20 -16 15 -15 11C -13 -1 -5 9 -5 -15'></path>
@@ -4493,7 +4448,7 @@
             <path stroke='rgb(250, 97, 97)' stroke-width='3' d='M15 19 L15 30' transform='translate(-8,7) scale(0.8,0.75) scale(0.75,0.75)'></path>
             
             </g>
-        </svg>
+        <text id='invigoratingVial_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='motivatingVial' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4502,7 +4457,7 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Motivating Vial</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants 1 hour of</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Motivating Nectar.</text>
-            <text id='motivatingVial_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(36,31) scale(0.85,0.85) rotate(-31)'>
             <path stroke='black' stroke-width='2' fill='rgb(0,0,0,0.25)' d='M-6 -15L5 -15C 5 9 13 -1 15 11C 16 15 13 20 13 20C10 30 -10 30 -13 20C -13 20 -16 15 -15 11C -13 -1 -5 9 -5 -15'></path>
@@ -4521,7 +4476,7 @@
             </g>
             
             </g>
-        </svg>
+        <text id='motivatingVial_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='refreshingVial' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4530,7 +4485,7 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Refreshing Vial</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants 1 hour of</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Refreshing Nectar.</text>
-            <text id='refreshingVial_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(36,31) scale(0.85,0.85) rotate(-31)'>
             <path stroke='black' stroke-width='2' fill='rgb(0,0,0,0.25)' d='M-6 -15L5 -15C 5 9 13 -1 15 11C 16 15 13 20 13 20C10 30 -10 30 -13 20C -13 20 -16 15 -15 11C -13 -1 -5 9 -5 -15'></path>
@@ -4549,7 +4504,7 @@
             </g>
             
             </g>
-        </svg>
+        <text id='refreshingVial_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='satisfyingVial' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4558,7 +4513,7 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Satisfying Vial</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants 1 hour of</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Satisfying Nectar.</text>
-            <text id='satisfyingVial_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(36,31) scale(0.85,0.85) rotate(-31)'>
             <path stroke='black' stroke-width='2' fill='rgb(0,0,0,0.25)' d='M-6 -15L5 -15C 5 9 13 -1 15 11C 16 15 13 20 13 20C10 30 -10 30 -13 20C -13 20 -16 15 -15 11C -13 -1 -5 9 -5 -15'></path>
@@ -4576,7 +4531,7 @@
             </g>
             
             </g>
-        </svg>
+        <text id='satisfyingVial_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='pinkBalloon' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
         
@@ -4587,14 +4542,14 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>storing 1x your</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>capacity. Boosts pollen</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 2x.</text>
-            <text id='pinkBalloon_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <g transform='scale(2,2) translate(6,0)'>
                 <path stroke='rgb(0,0,0)' stroke-width='3' d='M13 18C 1 26 23 21 8.5 29' fill='rgba(0,0,0,0)'></path>
                 <path stroke='rgb(200,200,200)' stroke-width='1' d='M13 18C 1 26 23 21 9 29' fill='rgba(0,0,0,0)'></path>
                 <circle cx='12' cy='12' r='7'fill='rgb(245, 110, 227)'stroke='rgb(0,0,0)' stroke-width='1'></circle>
             </g>
             
-        </svg>
+        <text id='pinkBalloon_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='redBalloon' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4605,14 +4560,14 @@
             <text x='75' y='38' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>storing 5x your capacity.</text>
             <text x='75' y='47' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>Boosts pollen by 1.5x</text>
             <text x='75' y='56' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>(1.75x if red pollen).</text>
-            <text id='redBalloon_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <g transform='scale(2,2) translate(6,0)'>
                 <path stroke='rgb(0,0,0)' stroke-width='3' d='M13 18C 1 26 23 21 8.5 29' fill='rgba(0,0,0,0)'></path>
                 <path stroke='rgb(200,200,200)' stroke-width='1' d='M13 18C 1 26 23 21 9 29' fill='rgba(0,0,0,0)'></path>
                 <circle cx='12' cy='12' r='7'fill='rgb(255, 0, 0)'stroke='rgb(0,0,0)' stroke-width='1'></circle>
             </g>
             
-        </svg>
+        <text id='redBalloon_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         <svg id='whiteBalloon' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
@@ -4622,14 +4577,14 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>storing 10x your</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>capacity. Boosts pollen</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 1.75x (2x if white).</text>
-            <text id='whiteBalloon_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <g transform='scale(2,2) translate(6,0)'>
                 <path stroke='rgb(0,0,0)' stroke-width='3' d='M13 18C 1 26 23 21 8.5 29' fill='rgba(0,0,0,0)'></path>
                 <path stroke='rgb(200,200,200)' stroke-width='1' d='M13 18C 1 26 23 21 9 29' fill='rgba(0,0,0,0)'></path>
                 <circle cx='12' cy='12' r='7'fill='rgb(232, 232, 232)'stroke='rgb(0,0,0)' stroke-width='1'></circle>
             </g>
             
-        </svg>
+        <text id='whiteBalloon_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='blackBalloon' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4640,14 +4595,14 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>storing 25x your</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>capacity. Boosts pollen</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 4x.</text>
-            <text id='blackBalloon_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <g transform='scale(2,2) translate(6,0)'>
                 <path stroke='rgb(0,0,0)' stroke-width='3' d='M13 18C 1 26 23 21 8.5 29' fill='rgba(0,0,0,0)'></path>
                 <path stroke='rgb(200,200,200)' stroke-width='1' d='M13 18C 1 26 23 21 9 29' fill='rgba(0,0,0,0)'></path>
                 <circle cx='12' cy='12' r='7'fill='rgb(94, 94, 94)'stroke='rgb(0,0,0)' stroke-width='1'></circle>
             </g>
             
-        </svg>
+        <text id='blackBalloon_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='softWax' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -4658,7 +4613,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>beeswax. Guaranteed to</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>slightly improve a</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>beequip.</text>
-            <text id='softWax_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(-4,-2)'>
             <path fill='#fbefb8' stroke='black' stroke-width='1.5' d='M 54 54 C 48 64 23 58 23 52C 20 45 28 49 25 42C 23 40 27 32 29 33C 31 33 27 27 32 25C 45 21 25 23 47 25C 54 30 49 26 53 32C 48 39 57 34 52 42C 58 49 53 44 54 54'></path>
@@ -4668,7 +4623,7 @@
             <path fill='rgb(0,0,0,0)' stroke='rgb(255, 255, 255)' stroke-width='3' d='M 36 20 C 32 19 42 22 40 30' transform='translate(1,0)'></path>
             </g>
             
-        </svg>
+        <text id='softWax_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='hardWax' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -4678,7 +4633,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A firm hunk of beeswax.</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Has a 60% chance to</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>improve a beequip.</text>
-            <text id='hardWax_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(-4,-2)'>
             <path fill='#e26a3a' stroke='black' stroke-width='1.5' d='M 56 54 L 49 58L 33 58L 25 54L 25 42L 28 35L 28 23L 38 15L 46 18L 52 24L 52 35L 56 47L 56 55' transform='scale(0.9,0.9) translate(4,4)'></path>
@@ -4688,7 +4643,7 @@
             <path fill='rgb(0,0,0,0)' stroke='rgb(255, 255, 255)' stroke-width='3' d='M 36 20 C 32 19 42 22 40 30' transform='translate(0,-5)'></path>
             </g>
             
-        </svg>
+        <text id='hardWax_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='causticWax' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -4699,7 +4654,7 @@
             <text x='75' y='38' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>a 25% chance to greatly</text>
             <text x='75' y='47' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>improve and a 75% chance</text>
             <text x='75' y='56' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>to destroy a beequip.</text>
-            <text id='causticWax_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(-4,-2)'>
             <path fill='#7cec88' stroke='black' stroke-width='1.5' d='M 54 54 C 48 64 23 58 23 52C 23 45 28 49 25 37C 23 31 28 28 27 26C 23 18 49 16 50 26C 48 36 54 31 53 40C 53 50 58 44 54 54'></path>
@@ -4709,7 +4664,7 @@
             <path fill='rgb(0,0,0,0)' stroke='rgb(255, 255, 255)' stroke-width='3' d='M 36 20 C 32 19 42 22 40 30' transform='translate(0,-4)'></path>
             </g>
             
-        </svg>
+        <text id='causticWax_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='swirledWax' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -4719,7 +4674,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A spiraled hunk of wax.</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Used to redetermine the</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>stats of a beequip.</text>
-            <text id='swirledWax_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(-4,-2)'>
             <path fill='rgb(255,255,120)' stroke='black' stroke-width='1.5' d='M 54 54 C 31 64 23 58 24 52C 24 43 28 49 25 37C 23 31 28 28 27 26C 23 18 49 16 50 26C 48 36 54 31 51 40C 53 50 57 44 54 54'></path>
@@ -4731,7 +4686,7 @@
             <path fill='rgb(0,0,0,0)' stroke='rgb(0,0,0,0.3)' stroke-width='2' d='M 31 54 C 26 51 27 44 35 46C 40 48 31 51 33 50' transform=' translate(0,109) scale(1.4,1.4) rotate(-114)'></path>
             </g>
             
-        </svg>
+        <text id='swirledWax_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='turpentine' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4741,7 +4696,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A strong solvent that</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>can remove all waxes</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>from a bee's beequip.</text>
-            <text id='turpentine_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(36,33) scale(0.85,0.85)'>
             <path stroke='black' stroke-width='1.5' fill='rgb(186, 128, 41)' d='M-10 -15L10 -15C 21 -9 19 -4 15 15C15 25 -15 25 -15 15C-19 -4 -21 -9 -10 -15' transform='scale(0.9,1)'></path>
@@ -4749,7 +4704,7 @@
             <path stroke='rgb(200,0,0)' stroke-width='6' fill='rgb(0,0,0,0)' d='M -16 0 C -10 3 10 3 16 0'></path>
             <path stroke='rgb(255,180,0)' stroke-width='3' fill='rgb(0,0,0,0)' d='M -5 -3 C -10 3 8 -8 5 -2M 0 -3 C 0 5 3 -2 -1 9'></path>
             </g>
-        </svg>
+        <text id='turpentine_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='basicEgg' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4758,13 +4713,13 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Basic Egg</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a basic</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>bee.</text>
-            <text id='basicEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             <path fill='rgb(255,255,0)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path>
             <path fill='rgb(0,0,0)' d='M20 30 C 20 40 50 40 50 30L50 40C50 50 20 50 20 40'></path>
             
             <path fill='rgb(0,0,0,0.3)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path>
             
-        </svg>
+        <text id='basicEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='silverEgg' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4774,12 +4729,12 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a rare,</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>epic, legendary, or</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>mythic bee.</text>
-            <text id='silverEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path fill='rgb(200,200,200)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path stroke='rgb(255,255,255)' stroke-width='2' fill='rgb(0,0,0,0)' d='M 25 25C 25 25 40 25 40 18M 22 34C 25 35 40 35 47 28M 22 44C 25 45 40 45 49 38M 28 52C 25 53 40 53 47 47'></path>
             
             <path fill='rgb(0,0,0,0.3)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path>
-        </svg>
+        <text id='silverEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='goldEgg' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4790,13 +4745,13 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>legendary, or mythic</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>bee.</text>
             
-            <text id='goldEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path fill='rgb(255,220,70)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path stroke='rgb(235,205,0)' stroke-width='2' fill='rgb(0,0,0,0)' d='M 25 25C 25 25 40 25 40 18M 22 34C 25 35 40 35 47 28M 22 44C 25 45 40 45 49 38M 28 52C 25 53 40 53 47 47'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26'></path>
             <path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(52,17) rotate(100) scale(0.5,0.5)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(20,22) rotate(28) scale(0.5,0.5)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(57,52) rotate(168) scale(0.5,0.5)'></path>
             
             <path fill='rgb(0,0,0,0.2)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path>
-        </svg>
+        <text id='goldEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='diamondEgg' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4806,13 +4761,13 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a legendary</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>or mythic bee.</text>
             
-            <text id='diamondEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path fill='rgb(200,255,255)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26'></path>
             <path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(52,17) rotate(100) scale(0.5,0.5)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(20,22) rotate(28) scale(0.5,0.5)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(57,52) rotate(168) scale(0.5,0.5)'></path><path fill='rgb(0,0,0,0.08)' d='M35 26C 28 30 28 45 35 45M35 26C 42 30 42 45 35 45'></path>
             
             <path fill='rgb(0,0,0,0.2)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path>
-        </svg>
+        <text id='diamondEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='mythicEgg' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4822,7 +4777,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a mythic</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>bee.</text>
             
-            <text id='mythicEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path fill='rgb(163, 91, 218)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26'></path>
             <path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(49,17) rotate(100) scale(0.35,0.35)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(22,20) rotate(28) scale(0.35,0.5)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(57,52) rotate(168) scale(0.45,0.45)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(25,59) rotate(263) scale(0.35,0.35)'></path>
@@ -4831,7 +4786,7 @@
             <text fill='rgb(255,255,255)' x='29' y='51' style='font-family:Average Sans' transform='scale(1,0.8)'>M</text>
             
             <path fill='rgb(0,0,0,0.3)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path>
-        </svg>
+        <text id='mythicEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='giftedSilverEgg' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4841,7 +4796,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a gifted</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>rare, epic, legendary,</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>or mythic bee.</text>
-            <text id='giftedSilverEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path fill='rgb(200,200,200)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path stroke='rgb(255,255,255)' stroke-width='2' fill='rgb(0,0,0,0)' d='M 25 25C 25 25 40 25 40 18M 22 34C 25 35 40 35 47 28M 22 44C 25 45 40 45 49 38M 28 52C 25 53 40 53 47 47'></path>
             
@@ -4849,7 +4804,7 @@
             
             <path fill='rgb(255, 255, 89)' d='M5.71,16.85L8.23,26.33L0.00,21.00L-8.23,26.33L-5.71,16.85L-13.31,10.67L-3.53,10.15L-0.00,1.00L3.53,10.15L13.31,10.67L5.71,16.85z' transform='translate(36,28) scale(0.6,0.6)' stroke='black' stroke-width='1.5'></path>
             
-        </svg>
+        <text id='giftedSilverEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='giftedGoldEgg' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4859,7 +4814,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a gifted</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>epic, legendary, or</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>mythic bee.</text>            
-            <text id='giftedGoldEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path fill='rgb(255,220,70)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path stroke='rgb(235,205,0)' stroke-width='2' fill='rgb(0,0,0,0)' d='M 25 25C 25 25 40 25 40 18M 22 34C 25 35 40 35 47 28M 22 44C 25 45 40 45 49 38M 28 52C 25 53 40 53 47 47'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26'></path>
             <path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(52,17) rotate(100) scale(0.5,0.5)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(20,22) rotate(28) scale(0.5,0.5)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(57,52) rotate(168) scale(0.5,0.5)'></path>
@@ -4868,7 +4823,7 @@
             
             <path fill='rgb(255, 255, 89)' d='M5.71,16.85L8.23,26.33L0.00,21.00L-8.23,26.33L-5.71,16.85L-13.31,10.67L-3.53,10.15L-0.00,1.00L3.53,10.15L13.31,10.67L5.71,16.85z' transform='translate(36,29) scale(0.6,0.6)' stroke='black' stroke-width='1.5'></path>
             
-        </svg>
+        <text id='giftedGoldEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='giftedDiamondEgg' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4878,14 +4833,14 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a gifted</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>legendary or mythic bee.</text>
             
-            <text id='giftedDiamondEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path fill='rgb(200,255,255)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26'></path>
             <path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(52,17) rotate(100) scale(0.5,0.5)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(20,22) rotate(28) scale(0.5,0.5)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(57,52) rotate(168) scale(0.5,0.5)'></path><path fill='rgb(0,0,0,0.08)' d='M35 26C 28 30 28 45 35 45M35 26C 42 30 42 45 35 45'></path>
             
             <path fill='rgb(0,0,0,0.2)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path>
             <path fill='rgb(255, 255, 89)' d='M5.71,16.85L8.23,26.33L0.00,21.00L-8.23,26.33L-5.71,16.85L-13.31,10.67L-3.53,10.15L-0.00,1.00L3.53,10.15L13.31,10.67L5.71,16.85z' transform='translate(36,28) scale(0.6,0.6)' stroke='black' stroke-width='1.5'></path>
-        </svg>
+        <text id='giftedDiamondEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='giftedMythicEgg' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4895,7 +4850,7 @@
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a gifted</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>mythic bee.</text>
             
-            <text id='giftedMythicEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path fill='rgb(163, 91, 218)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26'></path>
             <path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(49,17) rotate(100) scale(0.35,0.35)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(22,20) rotate(28) scale(0.35,0.5)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(57,52) rotate(168) scale(0.45,0.45)'></path><path stroke='rgb(255,255,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 35 18C 30 20 28 22 27 26M 25 16C 30 20 28 22 37 26' transform='translate(25,59) rotate(263) scale(0.35,0.35)'></path>
@@ -4903,7 +4858,7 @@
             
             <path fill='rgb(0,0,0,0.3)' d='M47 25C 57 56 35 60 23 50C 32 48 41 50 50 35'></path>
             <path fill='rgb(255, 255, 89)' d='M5.71,16.85L8.23,26.33L0.00,21.00L-8.23,26.33L-5.71,16.85L-13.31,10.67L-3.53,10.15L-0.00,1.00L3.53,10.15L13.31,10.67L5.71,16.85z' transform='translate(36,28) scale(0.65,0.65)' stroke='black' stroke-width='1.5'></path>
-        </svg>
+        <text id='giftedMythicEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='starEgg' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4912,7 +4867,7 @@
             <text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Star Egg</text>
             <text x='75' y='32' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into any</text>
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>non-owned gifted bee.</text>
-            <text id='starEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path fill='rgb(250,250,250)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path>
             
@@ -4920,7 +4875,7 @@
             
             <path fill='rgb(255, 255, 89)' d='M5.71,16.85L8.23,26.33L0.00,21.00L-8.23,26.33L-5.71,16.85L-13.31,10.67L-3.53,10.15L-0.00,1.00L3.53,10.15L13.31,10.67L5.71,16.85z' transform='translate(36,28) scale(0.6,0.6)' stroke='black' stroke-width='1.5'></path>
             
-        </svg>
+        <text id='starEgg_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
             
         <svg id='royalJelly' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4931,7 +4886,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>random rare, epic,</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>legendary, or mythic</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>bee.</text>
-            <text id='royalJelly_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='scale(1.1,1.1) translate(-6,-6)'>
             <rect x='25' y='30' width='25' height='25' rx='6' fill='rgb(94, 235, 214)' stroke='black' stroke-width='1.5'></rect>
@@ -4942,7 +4897,7 @@
             <circle cx='48' cy='23' r='3' fill='rgb(245, 229, 12)' stroke='black' stroke-width='1.5'></circle>
             <circle cx='37' cy='15' r='3.5' fill='rgb(245, 229, 12)' stroke='black' stroke-width='1.5'></circle>
             </g>
-        </svg>
+        <text id='royalJelly_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='starJelly' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4953,7 +4908,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>random gifted rare,</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>epic, legendary, or</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>mythic bee.</text>
-            <text id='starJelly_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='scale(1.1,1.1) translate(-6,-6)'>
             <rect x='25' y='30' width='25' height='25' rx='6' fill='rgb(94, 235, 214)' stroke='black' stroke-width='1.5'></rect>
@@ -4963,7 +4918,7 @@
             <circle cx='37' cy='15' r='3.5' fill='rgb(245, 229, 12)' stroke='black' stroke-width='1.5'></circle>
             <path fill='rgb(255, 255, 89)' d='M5.71,16.85L8.23,26.33L0.00,21.00L-8.23,26.33L-5.71,16.85L-13.31,10.67L-3.53,10.15L-0.00,1.00L3.53,10.15L13.31,10.67L5.71,16.85z' transform='translate(38,33) scale(0.6,0.6)' stroke='black' stroke-width='1.5'></path>
             </g>
-        </svg>
+        <text id='starJelly_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='paperPlanter' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -4974,7 +4929,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>that grows in 10</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>minutes, giving rewards</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>and nectar boosts.</text>
-            <text id='paperPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(-2,12)'>
             
@@ -4990,7 +4945,7 @@
             
             </g>
             
-        </svg>
+        <text id='paperPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='plasticPlanter' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -5001,7 +4956,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>grows in 17 minutes,</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>giving rewards and</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>nectar boosts.</text>
-            <text id='plasticPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(-4,1)'>
             
@@ -5011,7 +4966,7 @@
             
             </g>
             
-        </svg>
+        <text id='plasticPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='candyPlanter' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -5022,7 +4977,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>about 25 minutes, giving</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>rewards and nectar</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>boosts.</text>
-            <text id='candyPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(-4,1)'>
             
@@ -5036,7 +4991,7 @@
             
             </g>
             
-        </svg>
+        <text id='candyPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
         
         <svg id='redClayPlanter' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -5047,7 +5002,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>faster by red flowers,</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>granting rewards and</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>nectar boosts.</text>
-            <text id='redClayPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(-4,1)'>
             
@@ -5060,7 +5015,7 @@
             </g>
             
             
-        </svg>
+        <text id='redClayPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='blueClayPlanter' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -5071,7 +5026,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>faster by blue flowers.</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>granting rewards and</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>nectar boosts.</text>
-            <text id='blueClayPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(-4,1)'>
             
@@ -5083,7 +5038,7 @@
             <circle cx='42' cy='46' r='2' fill='rgb(0,0,0,0.3)'></circle><circle cx='51' cy='43' r='2' fill='rgb(0,0,0,0.3)'></circle>
             </g>
             
-        </svg>
+        <text id='blueClayPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='tackyPlanter' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -5094,7 +5049,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>faster in the starting</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>zone. Grants rewards and</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>nectar boosts.</text>
-            <text id='tackyPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(-2,2) rotate(-4)'>
             
@@ -5107,7 +5062,7 @@
             <circle cx='35' cy='25' r='1.5' fill='rgb(220,0,0)' transform='scale(1,2)'></circle><circle cx='23' cy='25' r='1' fill='rgb(220,0,0)' transform='scale(1,2)'></circle><circle cx='47' cy='25' r='1' fill='rgb(220,0,0)' transform='scale(1,2)'></circle>
             </g>
             
-        </svg>
+        <text id='tackyPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='pesticidePlanter' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -5118,7 +5073,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>faster in the 5 bee</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>zone. Gives rewards and</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>nectar boosts.</text>
-            <text id='pesticidePlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(14,18)'>
             
@@ -5147,7 +5102,7 @@
             </g>
             <circle fill='rgb(0,0,0,0.3)' cx='21' cy='-4' r='5' transform='scale(1,0.6)'></circle>
             </g>
-        </svg>
+        <text id='pesticidePlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='petalPlanter' style='width:200px;height:70px;cursor:pointer;border-radius:5px'>
             
@@ -5158,7 +5113,7 @@
             <text x='75' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>faster by white flowers.</text>
             <text x='75' y='52' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Gives rewards and nectar</text>
             <text x='75' y='62' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>boosts.</text>
-            <text id='petalPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <g transform='translate(0,-4)'>
             
@@ -5171,7 +5126,7 @@
             
             </g>
             
-        </svg>
+        <text id='petalPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
         <svg id='plentyPlanter' style='width:200px;height:70px;cursor:pointer;border-radius:5px;'>
             
@@ -5182,7 +5137,7 @@
             <text x='75' y='38' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>faster in end-game fields.</text>
             <text x='75' y='47' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>Gives many rare rewards</text>
             <text x='75' y='56' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>and nectar boosts.</text>
-            <text id='plentyPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
+            
             
             <path stroke='black' stroke-width='1.5' fill='rgb(255, 210, 0)' d='M 25 51 C 20 54 40 54 40 50C 37 46 35 42 37 33C 44 34 51 27 51 20C 42 9 14 14 13 20C 13 27 19 35 25 33C 31 36 28 51 24 52'></path>
             <path stroke='black' stroke-width='1.5' fill='rgb(0,0,0,0)' d='M 14 23C 5 18 6 36 17 31M 50 23C 60 18 55 37 46 31'></path>
@@ -5192,7 +5147,7 @@
             
             <circle cx='32' cy='36' r='13' stroke-width='7' stroke='rgb(102, 179, 242)' fill='rgb(135, 110, 0)' transform='scale(1,0.4)'></circle>
             
-        </svg>
+        <text id='plentyPlanter_amount' x='62' y='62' style='font-family:Average Sans;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text></svg>
 
     </div>
 
