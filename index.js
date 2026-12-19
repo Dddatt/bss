@@ -2256,12 +2256,15 @@ function BeeSwarmSimulator(DATA){
 
             minX:-8.5-3,maxX:-8.5+3,minY:12,maxY:18,minZ:-40-3,maxZ:-40+3,contactFunc:function(player){
                 
-                if(items.gummyBeeEgg.amount)
-                    if(!player.lastGummyBeeMessage||TIME-player.lastGummyBeeMessage>3){
+                if(!player.lastGummyBeeMessage||TIME-player.lastGummyBeeMessage>3){
 
-                        player.lastGummyBeeMessage=TIME
+                    player.lastGummyBeeMessage=TIME
+
+                    if(player.getBadgeRank('goo')<2)
+                        player.addMessage('Only Goo Hotshots can hear Gummy Bee...',[0,200,100])
+                    else if(items.gummyBeeEgg.amount)
                         player.addMessage('Gummy Bee wants Gumdrops!',[0,200,100])
-                    }
+                }
             }
         },
 
@@ -24394,6 +24397,21 @@ function BeeSwarmSimulator(DATA){
             return rank
         }
 
+        // Whether the player has bought at least one item from the Gummy Lair
+        // shop. Wearing it is not required.
+        out.ownsGummyItem=function(){
+            let gummyNames=['gummyMask','gummyBoots','gummyBaller'],
+                lairItems=shops.lair&&shops.lair.items
+            if(lairItems)
+                for(let i in lairItems)
+                    if(lairItems[i].owned&&gummyNames.indexOf(lairItems[i].name)>-1)
+                        return true
+            for(let i in out.currentGear)
+                if(gummyNames.indexOf(out.currentGear[i])>-1)
+                    return true
+            return false
+        }
+
         // Header text has to stay readable on both the white Junior band and
         // the darker bronze/silver ones.
         out.badgeTextColor=function(c){
@@ -24713,6 +24731,11 @@ function BeeSwarmSimulator(DATA){
         out.onStartChat=function(i){
 
             out.questCompletionDialogue=false
+
+            // Gummy Bear only offers his Beesmas quest to players who already
+            // own one of his lair's gummy items.
+            if(i==='gummyBear'&&out.beesmasDiag==='_beesmas'&&!player.ownsGummyItem())
+                out.beesmasDiag=''
 
             // Talking to Robo Bear during a challenge restarts its music,
             // since it stops each time a round's requirements are completed.

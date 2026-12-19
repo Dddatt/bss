@@ -2744,19 +2744,32 @@ window.dialogue_gummyBear=function(player,items,NPCs){
     
     return function(diff){
 
-        return [
-            "What's sweeter than honey?",
-            "Glorious gumdrops... they're just the start!",
-            "A sweet and sour, ooey-gooey universe...",
-            "Can't you see it too?",
-            "...",
-            "What's that Gummy Bee?",
-            "(Gummy Bee's invisible ghostly presense whipsers from somewhere nearby)",
-            "They're not seeing clearly?",
-            "YOU'RE ALWAYS RIGHT!",
-            "GOO-dbye, beekeeper... HAH!",
-            function(){player.body.position.y=-1000;window.setTimeout(()=>{player.updateHive()},2000)}
-        ]
+        let ownsGummyItem=player.ownsGummyItem&&player.ownsGummyItem(),
+
+            dialogue=[
+                "What's sweeter than honey?",
+                "Glorious gumdrops... they're just the start!",
+                "A sweet and sour, ooey-gooey universe...",
+                "Can't you see it too?",
+                "...",
+                "What's that Gummy Bee?",
+                "(Gummy Bee's invisible ghostly presense whipsers from somewhere nearby)",
+                "They're not seeing clearly?",
+                "YOU'RE ALWAYS RIGHT!",
+                "GOO-dbye, beekeeper... HAH!"
+            ]
+
+        // Without any Gummy Lair gear he swallows the player. Owning even one
+        // piece (worn or not) lets the player talk to him safely.
+        dialogue.push(function(){
+
+            if(!ownsGummyItem){
+                player.body.position.y=-1000
+                window.setTimeout(()=>{player.updateHive()},2000)
+            }
+        })
+
+        return dialogue
     }
 }
 
