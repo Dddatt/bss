@@ -4082,8 +4082,8 @@
         tex_ctx.setTransform(1,0,0,1,0,0)
     
 
-        // Night Bell token icon (items.nightBell.u/v point to cols 8-9, row 15)
-        tex_ctx.translate(128*8,128*15)
+        // Night Bell token icon (items.nightBell.u/v point to col 4, row 15)
+        tex_ctx.translate(128*4,128*15)
         tex_ctx.save()
         tex_ctx.translate(115,68)
         tex_ctx.scale(1.9,1.9)
