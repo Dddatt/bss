@@ -312,9 +312,9 @@
     .badgesPage .badgeCardHeader {
         display:flex;
         align-items:center;
-        justify-content:center;
+        justify-content:flex-start;
         gap:5px;
-        padding-top:3px;
+        padding:3px 5px 0;
         line-height:17px;
     }
 
@@ -324,9 +324,16 @@
     }
 
     .badgesPage .badgeRankChip {
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        box-sizing:border-box;
+        height:18px;
+        position:relative;
+        top:1px;
         font-size:10px;
         font-weight:bold;
-        line-height:13px;
+        line-height:1;
         padding:0 5px;
         border:2px solid;
         border-color:var(--ui-bevel-light) var(--ui-bevel-dark) var(--ui-bevel-dark) var(--ui-bevel-light);
